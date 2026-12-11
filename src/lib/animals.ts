@@ -2,13 +2,6 @@ import type { Animal } from '../data/schema';
 import { animals, placeById, plannedPlaceIds } from './data';
 import { get, K, type AnimalSeen } from './store';
 
-export const groupMeta: Record<Animal['group'], { label: string; emoji: string }> = {
-  mammals: { label: 'Звери', emoji: '🐘' },
-  reptiles: { label: 'Рептилии', emoji: '🐢' },
-  birds: { label: 'Птицы', emoji: '🦚' },
-  sea: { label: 'В море', emoji: '🐠' },
-  other: { label: 'Букашки и лягушки', emoji: '🦋' },
-};
 
 export type Family = Animal['family'];
 

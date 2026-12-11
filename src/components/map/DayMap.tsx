@@ -16,14 +16,17 @@ export function RouteLayer({ day, routeKey, onPick }: { day: Pick<DayPlan, 'step
   const unique = [...new Set(order)];
   return (
     <>
-      {route?.features.length ? (
-        route.features.map((f, i) => (
+      {/* Дороги из готового маршрута; отрезки, которых в нём нет (например, добавленная йога), — пунктиром напрямую. */}
+      {order.slice(1).map((to, i) => {
+        const from = order[i];
+        const f = route?.features.find((x) => x.properties.from === from && x.properties.to === to);
+        return f ? (
           <Polyline key={i} positions={f.geometry.coordinates.map(([lng, lat]) => [lat, lng] as [number, number])}
             pathOptions={{ color: '#e8684a', weight: 5, opacity: 0.9 }} />
-        ))
-      ) : (
-        <Polyline positions={pts} pathOptions={{ color: '#e8684a', weight: 4, dashArray: '8 10', opacity: 0.85 }} />
-      )}
+        ) : (
+          <Polyline key={i} positions={[pts[i], pts[i + 1]]} pathOptions={{ color: '#e8684a', weight: 4, dashArray: '8 10', opacity: 0.85 }} />
+        );
+      })}
       {unique.map((id) => {
         const p = getPlace(id)!;
         return (

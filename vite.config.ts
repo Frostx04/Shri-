@@ -8,6 +8,7 @@ const base = process.env.BASE_PATH ?? '/Shri-/';
 
 export default defineConfig({
   base,
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     tailwindcss(),

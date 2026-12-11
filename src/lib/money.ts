@@ -9,8 +9,6 @@ export function fmtNum(n: number): string {
 
 export const fmtLkr = (n: number) => `${fmtNum(n)}${nbsp}₨`;
 export const fmtUsd = (n: number) => `$${fmtNum(n)}`;
-export const lkrToUsd = (lkr: number, rate = DEFAULT_RATE) => lkr / rate;
-export const usdToLkr = (usd: number, rate = DEFAULT_RATE) => usd * rate;
 
 type Range = [number, number] | undefined;
 
@@ -51,9 +49,4 @@ export function midLkr(lkr: Range, usd: Range, rate = DEFAULT_RATE): number {
   if (lkr) return (lkr[0] + lkr[1]) / 2;
   if (usd) return ((usd[0] + usd[1]) / 2) * rate;
   return 0;
-}
-export function rangeLkr(lkr: Range, usd: Range, rate = DEFAULT_RATE): [number, number] {
-  if (lkr) return lkr;
-  if (usd) return [usd[0] * rate, usd[1] * rate];
-  return [0, 0];
 }

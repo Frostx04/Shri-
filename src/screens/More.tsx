@@ -41,6 +41,7 @@ function Menu() {
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-center text-sm text-soft">Версия от {new Date(__BUILD_TIME__).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · обновляется сама</p>
     </div>
   );
 }

@@ -14,12 +14,12 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
   const cls = compact ? 'btn min-h-10 px-3 text-sm' : 'btn';
   return (
     <>
-      <div className="flex flex-wrap gap-1.5">
+      <div className={`flex gap-1.5 ${compact ? 'flex-nowrap' : 'flex-wrap'}`}>
         <button className={`${cls} ${addTo ? 'bg-[var(--accent)] text-white' : ''}`} onClick={(e) => { e.preventDefault(); setPick(true); }}>
-          <CalendarPlus size={16} /> {addTo ? `В плане ${formatShort(addTo)}` : 'В план на день…'}
+          <CalendarPlus size={16} /> {addTo ? `В плане ${formatShort(addTo)}` : compact ? 'В план' : 'В план на день…'}
         </button>
         <button className={`${cls} ${wish ? 'bg-[var(--color-coral)] text-white' : ''}`} aria-pressed={!!wish} onClick={(e) => { e.preventDefault(); setWish(wish ? null : true); }}>
-          <Heart size={16} className={wish ? 'fill-current' : ''} /> {wish ? 'В вишлисте' : 'В следующий раз'}
+          <Heart size={16} className={wish ? 'fill-current' : ''} /> {wish ? (compact ? 'Хотим' : 'В вишлисте') : compact ? 'Потом' : 'В следующий раз'}
         </button>
       </div>
       <Sheet open={pick} onClose={() => setPick(false)} label="Выбрать день">

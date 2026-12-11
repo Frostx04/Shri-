@@ -17,6 +17,7 @@ import { AnimalScale } from '../components/AnimalScale';
 import { tripAnimals, seenCount } from '../lib/animals';
 import { aheadPlaces, highlights, HighlightCard } from './Ahead';
 import { allBookings, urgency } from '../lib/bookings';
+import { tileList, photoList, routeList, cachedCount } from '../lib/offline';
 import type { BookingStatus } from '../lib/store';
 
 const { start, end } = info.trip;
@@ -84,6 +85,32 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
         </div>
       )}
     </button>
+  );
+}
+
+/** Готово ли приложение к поездке без интернета: доля скачанных тайлов карты и фото. */
+function OfflineReady() {
+  const [pct, setPct] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const need = tileList().length + photoList().length + routeList().length;
+      const have = (await cachedCount('osm-tiles')) + (await cachedCount('photos'));
+      if (alive) setPct(Math.min(100, Math.round((have / Math.max(1, need)) * 100)));
+    })().catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  if (pct === null) return null;
+  if (pct >= 95) return <p className="mt-3 text-center text-sm font-semibold text-[var(--color-jungle)]">✓ Карта и фото скачаны — работает без интернета</p>;
+  return (
+    <Link to="/more/settings" className="card mt-3 flex items-center gap-3 p-3">
+      <span className="text-2xl" aria-hidden>📥</span>
+      <span className="min-w-0 flex-1">
+        <b className="block leading-snug">Скачать карту и фото для офлайна</b>
+        <span className="text-sm text-soft">Сейчас готово {pct}% — лучше докачать дома по Wi-Fi</span>
+      </span>
+      <span className="text-accent">→</span>
+    </Link>
   );
 }
 
@@ -187,7 +214,7 @@ export default function Calendar() {
         <h1 className="text-[2.1rem] leading-tight">Шри-Ланка {info.trip.travelers.join(' и ')}</h1>
       </header>
 
-      {phase === 'before' && <><Countdown /><NextBooking today={today} /></>}
+      {phase === 'before' && <><Countdown /><NextBooking today={today} /><OfflineReady /></>}
       {phase !== 'before' && (
         <div className="card flex items-center gap-4 p-4">
           <ProgressRing done={tp.done} total={tp.total} />

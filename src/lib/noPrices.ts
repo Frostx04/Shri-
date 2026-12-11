@@ -18,4 +18,3 @@ export function stripPriceList(items: string[]): string[] {
   return items.map(stripPrices).filter((s) => s.length > 2);
 }
 
-export const hasMoney = (s: string) => MONEY.test(s);

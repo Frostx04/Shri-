@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Marker, Popup, useMap } from 'react-leaflet';
+import { Marker, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { Cluster } from './Cluster';
 import L from 'leaflet';
 import { LocateFixed, Navigation, SlidersHorizontal, X } from 'lucide-react';
 import type { Category, Tier } from '../../data/schema';
@@ -44,6 +45,37 @@ function LocateButton() {
   );
 }
 
+/** Подписи пинов показываем только вблизи, чтобы не загромождать карту. */
+function useZoom() {
+  const map = useMap();
+  const [z, setZ] = useState(map.getZoom());
+  useMapEvents({ zoomend: () => setZ(map.getZoom()) });
+  return z;
+}
+
+function PlaceMarkers({ list }: { list: typeof places }) {
+  const z = useZoom();
+  return (
+    <Cluster>
+      {list.map((p) => (
+        <Marker key={p.id} position={p.coords!} icon={placeIcon(p, { visited: isVisited(p.id), dim: p.avoid })} zIndexOffset={tierZ(p)}>
+          {z >= 15 && <Tooltip permanent direction="bottom" offset={[0, 14]} className="map-label">{p.name.split(/ [—:(] /)[0]}</Tooltip>}
+          <Popup>
+            <div className="w-56">
+              <div className="mb-1 flex gap-1"><TierBadge tier={p.tier} /></div>
+              <b className="text-base">{p.emoji} {p.name}</b>
+              <div className="mt-2 flex gap-1.5">
+                <Link to={`/place/${p.id}`} className="btn min-h-9 flex-1 px-2 text-sm">Карточка</Link>
+                <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary min-h-9 flex-1 px-2 text-sm"><Navigation size={14} /> Доехать</a>
+              </div>
+            </div>
+          </Popup>
+        </Marker>
+      ))}
+    </Cluster>
+  );
+}
+
 type Seen = 'all' | 'yes' | 'no';
 const cats = (Object.keys(categoryMeta) as Category[]).filter((c) => places.some((p) => p.category === c && p.coords));
 
@@ -79,20 +111,7 @@ export default function MapView() {
     <div className="relative h-[calc(100dvh-60px-env(safe-area-inset-bottom))]">
       <MapBase className="h-full w-full" bounds={dayPlan ? undefined : nearby}>
         {dayPlan && <RouteLayer day={dayPlan} routeKey={dayRouteKey(dayPlan.date)} />}
-        {shown.filter((p) => !(dayPlan && (dayIds?.has(p.id) || p.id === 'hotel'))).map((p) => (
-          <Marker key={p.id} position={p.coords!} icon={placeIcon(p, { visited: isVisited(p.id), dim: p.avoid })} zIndexOffset={tierZ(p)}>
-            <Popup>
-              <div className="w-56">
-                <div className="mb-1 flex gap-1"><TierBadge tier={p.tier} /></div>
-                <b className="text-base">{p.emoji} {p.name}</b>
-                <div className="mt-2 flex gap-1.5">
-                  <Link to={`/place/${p.id}`} className="btn min-h-9 flex-1 px-2 text-sm">Карточка</Link>
-                  <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary min-h-9 flex-1 px-2 text-sm !text-white"><Navigation size={14} /> Доехать</a>
-                </div>
-              </div>
-            </Popup>
-          </Marker>
-        ))}
+        <PlaceMarkers list={shown.filter((p) => !(dayPlan && (dayIds?.has(p.id) || p.id === 'hotel')))} />
         {dayPlan && <Marker position={hotel.coords!} icon={placeIcon(hotel)} zIndexOffset={1000} />}
         <LocateButton />
       </MapBase>

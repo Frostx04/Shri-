@@ -1,5 +1,5 @@
 import type { Place, MessageTemplate } from '../data/schema';
-import { places, daysForPlace, templates, templateById } from './data';
+import { places, daysForPlace, templateById } from './data';
 import { addDays, diffDays } from './time';
 import type { BookingStatus } from './store';
 
@@ -45,4 +45,3 @@ export function urgency(b: Booking, status: BookingStatus, today: string): Urgen
   return 'later';
 }
 
-export const unlinkedTemplates = () => templates.filter((t) => !places.some((p) => p.messageTemplateId === t.id) && !t.id.endsWith('-car'));

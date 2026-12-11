@@ -1,7 +1,5 @@
 import type { Place } from '../data/schema';
 import { tierMeta, stomachMeta, categoryMeta } from '../lib/meta';
-import { useSettings } from '../lib/settings';
-import { formatCost } from '../lib/money';
 
 export function TierBadge({ tier }: { tier: Place['tier'] }) {
   return <span className={`chip ${tierMeta[tier].className}`}>{tierMeta[tier].short}</span>;
@@ -22,14 +20,3 @@ export function CategoryBadge({ category }: { category: Place['category'] }) {
   );
 }
 
-export function Cost({ lkr, usd, className = '' }: { lkr?: [number, number]; usd?: [number, number]; className?: string }) {
-  const { settings } = useSettings();
-  const c = formatCost(lkr, usd, settings.rate);
-  if (!c) return null;
-  return (
-    <span className={className}>
-      <span className="font-bold">{c.main}</span>
-      {c.sub && <span className="text-soft"> ({c.sub})</span>}
-    </span>
-  );
-}

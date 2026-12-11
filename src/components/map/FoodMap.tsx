@@ -8,6 +8,7 @@ import { stomachMeta } from '../../lib/meta';
 import { gmapsLink } from '../../lib/links';
 import { isVisited } from '../../lib/progress';
 import { useStoreVersion } from '../../lib/store';
+import { Cluster } from './Cluster';
 import { MapBase, placeIcon } from './MapBase';
 import { StomachBadge } from '../Badges';
 
@@ -35,6 +36,7 @@ export default function FoodMap({ list }: { list: Place[] }) {
   return (
     <div className="relative">
       <MapBase className="h-[52dvh] w-full" bounds={bounds}>
+        <Cluster radius={36}>
         {pts.map((p) => (
           <Marker key={p.id} position={p.coords!} icon={foodIcon(p, isVisited(p.id))} zIndexOffset={p.avoid ? 0 : p.inPlan ? 800 : 400}>
             <Popup>
@@ -51,6 +53,7 @@ export default function FoodMap({ list }: { list: Place[] }) {
             </Popup>
           </Marker>
         ))}
+        </Cluster>
         <Marker position={hotel.coords!} icon={placeIcon(hotel)} zIndexOffset={1000} />
       </MapBase>
       <details className="absolute right-2 top-2 z-[500] rounded-xl bg-[var(--surface)] text-[0.7rem] font-semibold shadow">

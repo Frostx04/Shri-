@@ -7,10 +7,11 @@ export interface Settings {
   devDate: string | null;    // «как будто сегодня» — для проверки
   syncCode: string;          // код поездки (этап 8)
   device: string;            // имя устройства
+  sun: boolean;              // крупно и контрастно — на ярком солнце
 }
 
 const KEY = 'sl-settings';
-const defaults: Settings = { rate: info.trip.lkrPerUsd, devDate: null, syncCode: '', device: '' };
+const defaults: Settings = { rate: info.trip.lkrPerUsd, devDate: null, syncCode: '', device: '', sun: false };
 
 function load(): Settings {
   try {
@@ -27,6 +28,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(load);
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* приватный режим */ }
+    document.documentElement.classList.toggle('sun', settings.sun);
   }, [settings]);
   return <SettingsCtx.Provider value={{ settings, update: (p) => setSettings((s) => ({ ...s, ...p })) }}>{children}</SettingsCtx.Provider>;
 }

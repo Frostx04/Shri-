@@ -3,7 +3,7 @@
  * Хранится в IndexedDB как пары key → { v, t, d } (значение, время изменения, устройство).
  * Last-write-wins по t — это же используется для синхронизации и импорта.
  */
-import { createStore, entries, set as idbSet, del as idbDel, clear as idbClear } from 'idb-keyval';
+import { createStore, entries, set as idbSet, clear as idbClear } from 'idb-keyval';
 import { useSyncExternalStore } from 'react';
 
 export interface Entry<T = unknown> { v: T | null; t: number; d: string }
@@ -107,8 +107,6 @@ export function useValue<T>(key: string): [T | undefined, (v: T | null | undefin
   return [get<T>(key), (v) => set(key, v)];
 }
 
-export const isLoaded = () => loaded;
-export const _rawDelete = (k: string) => { data.delete(k); if (idb) idbDel(k, idb); emit(); };
 
 /* ——— Ключи ——— */
 export const K = {
