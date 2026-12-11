@@ -30,7 +30,6 @@ export const familyMeta: Record<Family, { label: string; emoji: string; color: s
   sea: { label: 'В море', emoji: '🐠', color: '#1d6fa8', blurb: 'Рыбки, крабы, осьминоги и даже киты', cover: 'reef-fish' },
   bugs: { label: 'Букашки', emoji: '🦋', color: '#b08a2e', blurb: 'Бабочки-гиганты, светлячки и пиявки', cover: 'birdwing' },
   frogs: { label: 'Лягушки', emoji: '🐸', color: '#3f8f3f', blurb: 'Квакши, жабы и лесные лягушки', cover: 'tree-frog' },
-  friends: { label: 'Друзья из приюта', emoji: '🐶', color: '#e8684a', blurb: 'Собаки и кошки Animal SOS — их можно гладить!', cover: 'sos-dogs' },
 };
 export const familyOrder = Object.keys(familyMeta) as Family[];
 export const familyAnimals = (f: Family) => animals.filter((a) => a.family === f);

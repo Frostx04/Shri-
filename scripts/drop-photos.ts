@@ -1,5 +1,5 @@
 /**
- * Убрать неудачные фото: npm run drop-photos -- sinharaja:3 lagoon:1,3 animal:sos-dogs:2
+ * Убрать неудачные фото: npm run drop-photos -- sinharaja:3 lagoon:1,3 animal:peacock:2
  * Номера — порядковые (1 = первое фото в данных). Файлы удаляются, запись из data — тоже.
  */
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';

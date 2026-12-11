@@ -69,6 +69,6 @@
 
 **Проверено (точка = конкретный объект OSM):** 50 мест, `coordsVerified: true`.
 
-**Приблизительно (в OSM нет объекта — сверить в Google Maps на месте):** thalaramba, lagoon, fireflies, sinharaja, animal-sos, crocodiles, snake-farm, wewurukannala, nuwara-eliya, horton-plains, minneriya, kitulgala, wilpattu.
+**Приблизительно (в OSM нет объекта — сверить в Google Maps на месте):** thalaramba, lagoon, fireflies, sinharaja, crocodiles, snake-farm, wewurukannala, nuwara-eliya, horton-plains, minneriya, kitulgala, wilpattu.
 
 **Без точки на карте:** quinta, imc-clinic, cafe-extreme, bamboo-hut, mirissa-inn, concept-la-mer, giragala, duck-lake, solt, curry-gedara, tuana.

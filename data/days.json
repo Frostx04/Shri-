@@ -231,20 +231,13 @@
     "title": "Юг за один день",
     "emoji": "🏰",
     "mood": "active",
-    "doorTeaser": "Котики и собаки, белый чай, форт и дикобразы",
+    "doorTeaser": "Белый чай, форт и дикобразы",
     "steps": [
       {
-        "time": "09:30",
+        "time": "11:00",
         "title": "Выезд, машина на весь день",
         "kind": "move",
         "transport": "car_day"
-      },
-      {
-        "time": "10:30",
-        "title": "Animal SOS — гладим собак и кошек",
-        "kind": "activity",
-        "placeId": "animal-sos",
-        "durationMin": 60
       },
       {
         "time": "12:00",

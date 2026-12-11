@@ -19,7 +19,7 @@ describe('travel', () => {
     const { order, numbers } = dayStops(d, getPlace);
     expect(order[0]).toBe('hotel');
     expect(order[order.length - 1]).toBe('hotel');
-    expect(numbers.get('animal-sos')).toBe(1);
+    expect(numbers.get('handunugoda')).toBe(1);
     expect(numbers.has('hotel')).toBe(false);
   });
   it('arrival day starts from airport', () => {

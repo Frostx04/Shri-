@@ -439,39 +439,6 @@
     "family": "predators"
   },
   {
-    "id": "sos-dogs",
-    "name": "Собаки и кошки Animal SOS",
-    "latin": "Canis familiaris",
-    "emoji": "🐶",
-    "group": "mammals",
-    "where": [
-      "animal-sos"
-    ],
-    "chance": "high",
-    "note": "Гладим спасённых — тут можно!",
-    "photoQuery": "happy dog shelter|dog puppy portrait",
-    "photos": [
-      {
-        "src": "photos/animals/sos-dogs/1.webp",
-        "thumb": "photos/animals/sos-dogs/1-thumb.webp",
-        "author": "Steve @ the alligator farm",
-        "license": "CC BY-SA 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/28171941@N04/2930489477",
-        "provider": "openverse"
-      },
-      {
-        "src": "photos/animals/sos-dogs/2.webp",
-        "thumb": "photos/animals/sos-dogs/2-thumb.webp",
-        "author": "Steve @ the alligator farm",
-        "license": "CC BY-SA 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/28171941@N04/2841061494",
-        "provider": "openverse"
-      }
-    ],
-    "photoSource": "openverse",
-    "family": "friends"
-  },
-  {
     "id": "green-turtle",
     "name": "Зелёная черепаха",
     "latin": "Chelonia mydas",

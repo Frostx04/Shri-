@@ -693,57 +693,6 @@
     "photoQuery": "Elephant Transit Home Udawalawe|Elephant Transit Home"
   },
   {
-    "id": "animal-sos",
-    "name": "Animal SOS: приют собак и кошек",
-    "nameLocal": "Animal SOS Sri Lanka Ahangama",
-    "category": "animals",
-    "tier": "top",
-    "emoji": "🐶",
-    "coords": [
-      5.985,
-      80.375
-    ],
-    "coordsVerified": false,
-    "gmapsQuery": "Animal SOS Sri Lanka Ahangama, Sri Lanka",
-    "why": [
-      "Спасённых собак и кошек можно гладить — единственное место, где гладим (животные привиты)"
-    ],
-    "howToGet": "В сторону Галле, Ахангама. Первая точка дня по югу, машина на день.",
-    "transport": "car_day",
-    "whatToDo": [
-      "Экскурсия ~1 час",
-      "Привезти корм или рис"
-    ],
-    "whenToCome": "Экскурсии Пн, Вт, Чт, Пт, Сб в 10:30 (сверить на сайте)",
-    "bring": [
-      "Корм или рис для собак",
-      "Закрытая обувь"
-    ],
-    "pitfalls": [
-      "Расписание может меняться — сверить на сайте"
-    ],
-    "contacts": [
-      {
-        "kind": "site",
-        "value": "https://animalsos-sl.com"
-      }
-    ],
-    "photos": [],
-    "sources": "TripAdvisor 5/5, 2025–2026",
-    "costLkr": [
-      0,
-      0
-    ],
-    "region": "Мирисса",
-    "inPlan": true,
-    "messageTemplateId": "south-car",
-    "bookAhead": {
-      "daysBefore": 1,
-      "note": "Машину на день заказать вечером 18.03 на ресепшне, цену договорить заранее. Сам приют без брони — экскурсия в 10:30"
-    },
-    "photoQuery": "rescued dogs shelter|happy dog shelter"
-  },
-  {
     "id": "handunugoda",
     "name": "Чайное поместье Handunugoda",
     "nameLocal": "Handunugoda Tea Estate",
@@ -764,7 +713,7 @@
     "whatToDo": [
       "Экскурсия и дегустация"
     ],
-    "whenToCome": "После Animal SOS, до обеда",
+    "whenToCome": "До обеда, первая остановка дня",
     "bring": [],
     "pitfalls": [],
     "contacts": [

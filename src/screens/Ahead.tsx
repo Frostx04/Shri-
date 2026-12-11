@@ -27,7 +27,7 @@ export function highlights(n = 8): Place[] {
 }
 
 const THEMES: { title: string; emoji: string; cats: Category[]; blurb: string }[] = [
-  { title: 'Звери', emoji: '🐘', cats: ['animals'], blurb: 'Черепахи, слонята, крокодилы и приют' },
+  { title: 'Звери', emoji: '🐘', cats: ['animals'], blurb: 'Черепахи, слонята и крокодилы' },
   { title: 'Море и пляжи', emoji: '🏝️', cats: ['beach'], blurb: 'Бухты, рифы и тихие пляжи' },
   { title: 'Природа', emoji: '🌿', cats: ['nature'], blurb: 'Тропический лес, лагуна, светлячки' },
   { title: 'Культура и чай', emoji: '🛕', cats: ['culture', 'shop'], blurb: 'Форт Галле, чайное поместье, маяк' },
