@@ -15,6 +15,7 @@ import { Confetti } from '../components/Confetti';
 import { ProgressRing } from '../components/ProgressRing';
 import { AnimalScale } from '../components/AnimalScale';
 import { tripAnimals, seenCount } from '../lib/animals';
+import { aheadPlaces, highlights, HighlightCard } from './Ahead';
 
 const { start, end } = info.trip;
 const ARRIVAL = lkDateTime(start, '16:35');
@@ -81,6 +82,27 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
         </div>
       )}
     </button>
+  );
+}
+
+function AheadTeaser() {
+  const n = aheadPlaces().length;
+  return (
+    <section className="-mx-4 mt-4">
+      <Link to="/ahead" className="mb-2 flex items-end justify-between px-4">
+        <span>
+          <span className="block font-display text-[1.35rem] leading-tight">✨ Что нас ждёт</span>
+          <span className="text-sm text-soft">{n} {plural(n, 'место', 'места', 'мест')}, кого встретим и настроение каждого дня</span>
+        </span>
+        <span className="shrink-0 text-sm font-bold text-accent">всё →</span>
+      </Link>
+      <div className="flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+        {highlights().map((p) => <HighlightCard key={p.id} p={p} />)}
+        <Link to="/ahead" className="grid aspect-[3/4] w-40 shrink-0 snap-start place-items-center rounded-[22px] border-2 border-dashed border-[var(--line)] p-3 text-center font-bold text-accent">
+          Смотреть всё<br />→
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -152,6 +174,8 @@ export default function Calendar() {
         </div>
       )}
 
+      <AheadTeaser />
+
       <Link to="/animals" className="jungle-bg leaf-pattern relative mt-3 block overflow-hidden rounded-[22px] p-4 text-white shadow-md" aria-label="Зверушки: шкала">
         <p className="mb-1 flex items-center justify-between font-bold"><span className="font-display text-xl">🐾 Зверушки</span><span className="text-sm">альбом →</span></p>
         <div className="rounded-2xl bg-surface p-3 text-[var(--fg)]"><AnimalScale seen={seenCount(tripAnimals())} total={tripAnimals().length} compact /></div>
@@ -161,7 +185,7 @@ export default function Calendar() {
         {days.map((d) => <Door key={d.date} day={d} state={stateOf(d)} onTap={(el) => openDay(d, el)} />)}
       </div>
       <p className="mt-3 text-center text-sm text-soft">
-        {phase === 'before' ? 'Дверки откроются в свой день. Можно подглядеть — нажмите на дверку.' : 'Нажмите на дверку, чтобы открыть план дня.'}
+        {phase === 'before' ? 'Дверки откроются в свой день — там план по часам. Что увидим, уже можно смотреть в «Что нас ждёт».' : 'Нажмите на дверку, чтобы открыть план дня.'}
       </p>
 
       {(phase === 'after' || today === end) && (

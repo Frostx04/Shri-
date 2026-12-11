@@ -9,6 +9,7 @@ import PlaceCard from './screens/PlaceCard';
 import More from './screens/More';
 import Itinerary from './screens/Itinerary';
 import ImportScreen from './screens/ImportScreen';
+import Ahead from './screens/Ahead';
 import { AnimalsHub, AnimalFamily } from './screens/Animals';
 import { useEffect } from 'react';
 import { useSettings } from './lib/settings';
@@ -22,6 +23,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Calendar />} />
         <Route path="today" element={<Today />} />
+        <Route path="ahead" element={<Ahead />} />
         <Route path="day/:date" element={<Day />} />
         <Route path="map" element={<MapScreen />} />
         <Route path="places" element={<Places />} />

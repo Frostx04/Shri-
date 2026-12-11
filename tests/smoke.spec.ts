@@ -51,3 +51,12 @@ test('йога утром: кнопка добавляет и убирает ш�
   await page.goto('./#/day/2027-03-15');
   await expect(page.getByRole('button', { name: '+ Йога утром' })).toHaveCount(0);
 });
+
+test('«Что нас ждёт»: витрина с главного экрана', async ({ page }) => {
+  await page.goto('./#/');
+  await page.getByRole('link', { name: /Что нас ждёт/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Что нас ждёт');
+  await expect(page.getByRole('heading', { name: /Главное/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Кого встретим/ })).toBeVisible();
+  await expect(page.getByText('Форт Галле').first()).toBeVisible();
+});
