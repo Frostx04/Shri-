@@ -38,3 +38,16 @@ test('карточка места и каталог', async ({ page }) => {
   await expect(page.getByText('Подводные камни')).toBeVisible();
   await expect(page.getByRole('link', { name: /В WhatsApp/ })).toHaveAttribute('href', /wa\.me\/94767908897\?text=/);
 });
+
+test('йога утром: кнопка добавляет и убирает шаг, на Пойю есть подсказка', async ({ page }) => {
+  await page.goto('./#/day/2027-03-21');
+  await expect(page.getByText('Пойя — буддийский праздник, медитация в тему')).toBeVisible();
+  await page.getByRole('button', { name: '+ Йога утром' }).click();
+  await expect(page.getByRole('heading', { name: 'Йога утром' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Йога утром' })).toBeVisible();
+  await page.getByRole('button', { name: '✕ Убрать' }).click();
+  await expect(page.getByRole('heading', { name: 'Йога утром' })).toHaveCount(0);
+  await page.goto('./#/day/2027-03-15');
+  await expect(page.getByRole('button', { name: '+ Йога утром' })).toHaveCount(0);
+});

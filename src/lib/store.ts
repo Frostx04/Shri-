@@ -126,6 +126,7 @@ export const K = {
   opened: (date: string) => `opened:${date}`,                   // true — дверка открыта, конфетти уже было
   photos: (placeId: string) => `photos:${placeId}`,             // string[] id фото (локально)
   animal: (id: string) => `animal:${id}`,                       // AnimalSeen
+  extra: (date: string, id: string) => `extra:${date}:${id}`,   // true — свой шаг в дне (например, йога утром)
 };
 
 export interface Visit { at: string }

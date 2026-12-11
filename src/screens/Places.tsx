@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import type { Place, Category, Tier } from '../data/schema';
-import { places, daysForPlace, hotel } from '../lib/data';
+import { places, daysForPlace, hotel, info } from '../lib/data';
 import { categoryMeta, tierMeta, stomachMeta } from '../lib/meta';
 import { haversineKm } from '../lib/geo';
 import { formatShort } from '../lib/time';
@@ -60,7 +60,7 @@ export default function Places() {
 
   const list = useMemo(() => {
     const ql = q.trim().toLowerCase();
-    let l = places.filter((p) => p.region === 'Мирисса' && p.category !== 'food' || p.inPlan);
+    let l = places.filter((p) => p.region === 'Мирисса' && p.category !== 'food' || p.inPlan || p.category === 'yoga');
     if (cat) l = l.filter((p) => p.category === cat);
     if (tier) l = l.filter((p) => p.tier === tier);
     if (ql) l = l.filter((p) => [p.name, p.nameLocal, p.region, p.cuisine, ...p.why].join(' ').toLowerCase().includes(ql));
@@ -120,6 +120,12 @@ export default function Places() {
       {view === 'food' && <FoodView q={q} />}
       {view === 'country' && <CountryView q={q} />}
       {view === 'trip' && <>
+      {cat === 'yoga' && !!info.yogaTips?.length && (
+        <section className="mx-4 mt-2 rounded-2xl border border-[#7a6cc4]/40 bg-[#7a6cc4]/10 p-3 text-sm">
+          <h2 className="mb-1 text-lg">🧘 Советы по йоге</h2>
+          <ul className="list-disc space-y-1 pl-5">{info.yogaTips.map((t) => <li key={t}>{t}</li>)}</ul>
+        </section>
+      )}
       <ul className="space-y-2.5 px-4 pt-2">
         {normal.map((p) => <li key={p.id}><PlaceRow p={p} /></li>)}
       </ul>

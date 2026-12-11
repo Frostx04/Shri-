@@ -7,6 +7,7 @@ export const categoryMeta: Record<Category, { label: string; color: string; emoj
   culture: { label: 'Культура', color: '#8a5cb8', emoji: '🛕' },
   food: { label: 'Еда', color: '#e8684a', emoji: '🍽️' },
   spa: { label: 'СПА', color: '#c25b8f', emoji: '💆' },
+  yoga: { label: 'Йога', color: '#7a6cc4', emoji: '🧘' },
   shop: { label: 'Покупки', color: '#b08a2e', emoji: '🛍️' },
   hotel: { label: 'Отель', color: '#1d5f8a', emoji: '🏨' },
   airport: { label: 'Аэропорт', color: '#5b6b78', emoji: '✈️' },

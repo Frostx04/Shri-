@@ -5,7 +5,7 @@ export const Transport = z.enum([
   'walk', 'tuktuk', 'taxi_app', 'tuktuk_wait', 'car_day', 'car_halfday', 'operator_pickup', 'transfer',
 ]);
 export const Category = z.enum([
-  'beach', 'animals', 'nature', 'culture', 'food', 'spa', 'shop', 'hotel', 'airport', 'medical',
+  'beach', 'animals', 'nature', 'culture', 'food', 'spa', 'yoga', 'shop', 'hotel', 'airport', 'medical',
 ]);
 const Range = z.tuple([z.number(), z.number()]);
 
@@ -153,6 +153,7 @@ export const Info = z.object({
   emergency: z.array(z.object({ name: z.string(), phone: z.string(), note: z.string().optional() })),
   links: z.record(z.string(), z.string()),
   regions: z.array(z.string()),
+  yogaTips: z.array(z.string()).optional(),
 });
 
 export type Tier = z.infer<typeof Tier>;

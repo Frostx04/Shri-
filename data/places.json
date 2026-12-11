@@ -4185,5 +4185,204 @@
     "costNote": "TODO",
     "checkedAt": "2026-11-13",
     "photoQuery": "Nallur Kandaswamy|Jaffna"
+  },
+  {
+    "coords": [
+      5.94585,
+      80.46259
+    ],
+    "coordsVerified": true,
+    "whatToDo": [
+      "Утреннее занятие хатха/виньяса для начинающих",
+      "Буддийская медитация",
+      "Спросить про полдня «Ashram Life»: йога на рассвете, пранаяма, медитация, ланкийский бранч"
+    ],
+    "whenToCome": "Утро 7:00–9:00 или вечер 16:00–17:30 (расписание старое — TODO: уточнить)",
+    "bring": [
+      "Удобная одежда",
+      "Вода",
+      "Репеллент (на вечернее занятие — комары)",
+      "Коврик обычно дают — TODO: уточнить"
+    ],
+    "pitfalls": [
+      "Расписание на март 2027 — TODO: уточнить в WhatsApp заранее",
+      "Вечером комары"
+    ],
+    "contacts": [
+      {
+        "kind": "whatsapp",
+        "value": "+94775173612",
+        "label": "Chanaka Rukshan"
+      },
+      {
+        "kind": "email",
+        "value": "booking.rukshanyoga@gmail.com"
+      },
+      {
+        "kind": "site",
+        "value": "https://www.rukshanyoga.net"
+      }
+    ],
+    "photos": [],
+    "id": "rukshan-yoga",
+    "name": "Rukshan Yoga — йога и медитация у местного учителя",
+    "nameLocal": "Rukshan Yoga Studio Mirissa",
+    "category": "yoga",
+    "tier": "top",
+    "emoji": "🧘",
+    "why": [
+      "Местный учитель Чанака Рукшан: ведущий йога-передачи на ТВ Шри-Ланки, автор книг, практикует с 1997, студия с 2015",
+      "Зал на холме в лесу с видом на океан",
+      "Каждое утро разное занятие: медитация, дыхание (пранаяма), асаны и рассказ о философии йоги",
+      "Есть буддийская медитация и звуковая терапия — то, чего нет в студиях иностранцев"
+    ],
+    "howToGet": "Rukshan Yoga Road, Мирисса. Тук-тук от отеля ~5 мин, или PickMe.",
+    "transport": "tuktuk",
+    "travelTimeMin": 5,
+    "costLkr": [
+      1800,
+      3000
+    ],
+    "costNote": "Разовое занятие с человека: старый прайс 1 800 ₨ (~$5,5), сейчас вероятно ~3 000 ₨ (~$9) — TODO: уточнить. Ретрит 6 дней $350.",
+    "rating": {
+      "source": "BookRetreats",
+      "value": 4.76,
+      "count": 233
+    },
+    "messageTemplateId": "yoga-rukshan",
+    "sources": "BookRetreats, Retreat.guru, balancegurus.com, vymaps (2018), Villanovo — проверено 12.2026; координаты — OpenStreetMap",
+    "region": "Мирисса",
+    "inPlan": false,
+    "gmapsQuery": "Rukshan Yoga Studio Mirissa, Sri Lanka"
+  },
+  {
+    "coords": null,
+    "coordsVerified": false,
+    "whatToDo": [],
+    "whenToCome": "TODO: уточнить расписание",
+    "bring": [],
+    "pitfalls": [
+      "Преподаватели иностранцы, не местная традиция"
+    ],
+    "contacts": [],
+    "photos": [],
+    "id": "mira-mirissa",
+    "name": "MiRA Mirissa — йога, ледяная ванна",
+    "nameLocal": "MiRA Mirissa",
+    "category": "yoga",
+    "tier": "good",
+    "emoji": "🧘",
+    "why": [
+      "Утренние и закатные занятия, можно прийти разово",
+      "Ледяная ванна, коворкинг"
+    ],
+    "howToGet": "Matara Rd, центр Мириссы — пешком от отеля",
+    "transport": "walk",
+    "costLkr": [
+      3000,
+      3000
+    ],
+    "costNote": "Ориентир ~3 000 ₨ (~$9) — TODO: уточнить",
+    "sources": "Сайт MiRA, Hostelworld — 2026",
+    "region": "Мирисса",
+    "inPlan": false,
+    "gmapsQuery": "MiRA Mirissa, Sri Lanka"
+  },
+  {
+    "coords": null,
+    "coordsVerified": false,
+    "whatToDo": [],
+    "whenToCome": "TODO: уточнить расписание",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "id": "surf-yoga-mirissa",
+    "name": "Surf & Yoga Mirissa",
+    "nameLocal": "Surf & Yoga Mirissa",
+    "category": "yoga",
+    "tier": "optional",
+    "emoji": "🧘",
+    "why": [
+      "В третьей бухте Мириссы — тихий конец пляжа"
+    ],
+    "howToGet": "Пешком/тук-тук по пляжу",
+    "transport": "walk",
+    "costNote": "TODO: уточнить",
+    "sources": "BookYogaRetreats",
+    "region": "Мирисса",
+    "inPlan": false,
+    "gmapsQuery": "Surf & Yoga Mirissa, Sri Lanka"
+  },
+  {
+    "coords": [
+      5.96436,
+      80.40258
+    ],
+    "coordsVerified": true,
+    "whatToDo": [],
+    "whenToCome": "TODO: уточнить расписание",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "id": "me-yoga-villa",
+    "name": "ME Yoga Villa, Велигама",
+    "nameLocal": "ME Yoga Villa Weligama",
+    "category": "yoga",
+    "tier": "optional",
+    "emoji": "🧘",
+    "why": [
+      "Зал на крыше с видом на джунгли",
+      "Разовые занятия для любого уровня: хатха, инь, аэройога"
+    ],
+    "howToGet": "Тук-тук/PickMe 10–15 мин",
+    "transport": "tuktuk",
+    "costLkr": [
+      3000,
+      3000
+    ],
+    "costNote": "~3 000 ₨ — TODO: уточнить",
+    "sources": "BookRetreats; координаты — OpenStreetMap",
+    "region": "Юг",
+    "inPlan": false,
+    "gmapsQuery": "ME Yoga Villa Weligama, Sri Lanka"
+  },
+  {
+    "coords": [
+      5.96305,
+      80.70773
+    ],
+    "coordsVerified": true,
+    "whatToDo": [],
+    "whenToCome": "Виньяса 7:30 Пн–Сб, по воскресеньям somatic flow",
+    "bring": [],
+    "pitfalls": [
+      "~40 мин от отеля — только если едете в Хирикетию"
+    ],
+    "contacts": [],
+    "photos": [],
+    "id": "dots-bay-house",
+    "name": "Dots Bay House, Хирикетия",
+    "nameLocal": "Dots Bay House Hiriketiya",
+    "category": "yoga",
+    "tier": "optional",
+    "emoji": "🧘",
+    "why": [
+      "Зал на втором этаже среди деревьев",
+      "Виньяса 7:30 Пн–Сб, по воскресеньям мягкий somatic flow"
+    ],
+    "howToGet": "Хирикетия, ~40 мин от отеля — TODO: уточнить, на чём ехать",
+    "transport": "taxi_app",
+    "costLkr": [
+      3000,
+      3000
+    ],
+    "costNote": "3 000 ₨ (~$10)",
+    "sources": "girlonazebra.com; координаты — OpenStreetMap",
+    "region": "Юг",
+    "inPlan": false,
+    "distanceKm": 40,
+    "gmapsQuery": "Dots Bay House Hiriketiya, Sri Lanka"
   }
 ]

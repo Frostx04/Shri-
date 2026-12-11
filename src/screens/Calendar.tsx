@@ -7,6 +7,7 @@ import { moodMeta } from '../lib/meta';
 import { countdown, lkDateTime, plural, weekdayShort, dayOfMonth, formatDayRu, diffDays } from '../lib/time';
 import { useNow, useToday } from '../lib/settings';
 import { dayProgress, tripProgress } from '../lib/progress';
+import { withExtras } from '../lib/extras';
 import { tripSummary } from '../lib/summary';
 import { get, set, K, useStoreVersion } from '../lib/store';
 import { Sheet } from '../components/Sheet';
@@ -48,7 +49,7 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
   useStoreVersion();
   const mood = moodMeta[day.mood];
   const opened = state === 'past' || (state === 'today' && !!get(K.opened(day.date)));
-  const prog = dayProgress(day);
+  const prog = dayProgress(withExtras(day));
   const isHome = day.date === end;
   const special = specialDay(day.date);
   return (

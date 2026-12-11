@@ -18,6 +18,7 @@ import { AnimalChips } from '../components/AnimalChips';
 import { useOwnPhotos } from '../lib/photos';
 import { dayPlaceIds } from '../lib/data';
 import { DayMapSlot } from './daySlots';
+import { extrasForDate, withExtras } from '../lib/extras';
 
 const DEFAULT_WEATHER = 'Март в Мириссе: +29…31°, жарко и влажно, море тёплое. Возможен короткий ливень после обеда.';
 
@@ -77,8 +78,9 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
   );
 }
 
-export function DayView({ day, back = true }: { day: DayPlan; back?: boolean }) {
-  const [note, setNote] = useValue<string>(K.dayNote(day.date));
+export function DayView({ day: base, back = true }: { day: DayPlan; back?: boolean }) {
+  const [note, setNote] = useValue<string>(K.dayNote(base.date));
+  const day = withExtras(base);
   const idx = days.findIndex((d) => d.date === day.date);
   const prev = days[idx - 1], next = days[idx + 1];
   const special = specialDay(day.date);
@@ -121,6 +123,7 @@ export function DayView({ day, back = true }: { day: DayPlan; back?: boolean }) 
             <b>Запасной план:</b> {stripPrices(day.backupNote)}
           </div>
         )}
+        <ExtraButtons date={day.date} />
         {!hasBeach && <p className="flex gap-2 rounded-2xl bg-[var(--accent)]/12 p-3 text-sm"><Waves size={18} className="shrink-0 text-accent" /> Сегодня без пляжа — вечером бассейн в отеле.</p>}
       </div>
 
@@ -153,6 +156,33 @@ export function DayView({ day, back = true }: { day: DayPlan; back?: boolean }) 
       <div className="mt-4 flex justify-center">
         <Link to={`/map?day=${day.date}`} className="btn"><MapPin size={18} /> Этот день на большой карте</Link>
       </div>
+    </div>
+  );
+}
+
+function ExtraButtons({ date }: { date: string }) {
+  const opts = extrasForDate(date);
+  return <>{opts.map((o) => <ExtraButton key={o.id} date={date} o={o} />)}</>;
+}
+
+function ExtraButton({ date, o }: { date: string; o: ReturnType<typeof extrasForDate>[number] }) {
+  const [on, setOn] = useValue<boolean>(K.extra(date, o.id));
+  const hint = o.dates[date].hint;
+  const p = getPlace(o.step.placeId);
+  return (
+    <div className="rounded-2xl border border-[#7a6cc4]/40 bg-[#7a6cc4]/10 p-3 text-sm">
+      <div className="flex items-center gap-2">
+        <span className="text-xl" aria-hidden>🧘</span>
+        <div className="min-w-0 flex-1">
+          <b>{on ? `${o.label} добавлена` : `${o.label}?`}</b>
+          <p className="text-soft">{o.step.time}–{addMinutes(o.step.time, o.step.durationMin ?? 0)} · {p?.nameLocal ?? p?.name}</p>
+        </div>
+        <button onClick={() => setOn(on ? null : true)} aria-pressed={!!on}
+          className="btn min-h-10 shrink-0 px-3 text-sm" style={on ? undefined : { background: '#7a6cc4', color: '#fff', borderColor: '#7a6cc4' }}>
+          {on ? '✕ Убрать' : `+ ${o.label}`}
+        </button>
+      </div>
+      {hint && <p className="mt-1.5 font-semibold text-[#5b4fa3] dark:text-[#c4bbf2]">🌕 {hint}</p>}
     </div>
   );
 }
