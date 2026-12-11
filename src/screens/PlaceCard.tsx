@@ -62,7 +62,7 @@ export default function PlaceCard() {
       <div className="relative">
         <Gallery place={p} />
         <button onClick={() => (window.history.length > 1 ? window.history.back() : (location.hash = '/places'))}
-          className="safe-top absolute left-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur" aria-label="Назад">
+          style={{ top: 'calc(env(safe-area-inset-top) + 0.75rem)' }} className="absolute left-3 grid h-11 w-11 place-items-center rounded-full bg-black/40 text-white backdrop-blur" aria-label="Назад">
           <ChevronLeft size={26} />
         </button>
       </div>
@@ -88,13 +88,11 @@ export default function PlaceCard() {
         )}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a className="btn btn-primary" href={gmapsLink(p)} target="_blank" rel="noreferrer"><Navigation size={18} /> Маршрут</a>
-          <a className="btn" href={gmapsSearch(p.gmapsQuery)} target="_blank" rel="noreferrer"><MapPin size={18} /> В Google Maps</a>
+          <a className="btn" href={gmapsSearch(p.gmapsQuery)} target="_blank" rel="noreferrer"><MapPin size={18} /> Google Maps</a>
         </div>
         {!p.inPlan && !p.avoid && p.category !== 'food' && <div className="mt-2"><PlanButtons place={p} /></div>}
         {!p.coordsVerified && p.coords && <p className="mt-1.5 text-xs text-soft">Координаты приблизительные — проверяем.</p>}
       </header>
-
-      <VisitedBlock place={p} />
 
       {p.avoid && (
         <div className="mx-4 mt-3 rounded-2xl border-2 border-[#e05a5a] bg-[#e05a5a]/10 p-3 font-semibold text-[#c23a3a]">
@@ -114,6 +112,8 @@ export default function PlaceCard() {
           {p.distanceKm != null && <span className="chip">~{p.distanceKm} км{p.driveHours ? ` · ${p.driveHours} ч` : ''}</span>}
         </div>
       </Block>
+
+      <VisitedBlock place={p} />
 
       {p.category !== 'hotel' && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
 

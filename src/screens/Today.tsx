@@ -19,13 +19,15 @@ export default function Today() {
       {before ? (
         <div className="space-y-3 px-4">
           <p className="text-lg">До вылета {n} {plural(n, 'день', 'дня', 'дней')}. А пока — готовимся:</p>
+          <Link to="/ahead" className="card block p-4"><b>✨ Что нас ждёт</b><p className="text-soft">Места, звери и настроение каждого дня</p></Link>
           <Link to="/more/bookings" className="card block p-4"><b>✍️ Брони</b><p className="text-soft">Кому и когда писать: ближайшие дедлайны</p></Link>
           <Link to={`/day/${first.date}`} className="card block overflow-hidden">
-            <div className="p-4 text-white" style={{ background: moodMeta[first.mood].bg }}>
+            <div className="p-4" style={{ background: moodMeta[first.mood].bg, color: moodMeta[first.mood].fg }}>
               <p className="font-semibold opacity-90">Первый день · {formatDayRu(first.date)}</p>
               <p className="font-display text-2xl">{first.emoji} {first.title}</p>
             </div>
           </Link>
+          <Link to="/more/emergency" className="card block p-4"><b>🚑 Экстренные номера</b><p className="text-soft">Скорая, полиция, клиника рядом с отелем</p></Link>
           <Link to="/more/safety" className="card block p-4"><b>🛟 Правила и безопасность</b><p className="text-soft">Прочитать до поездки</p></Link>
         </div>
       ) : (

@@ -16,11 +16,11 @@ export function AnimalChips({ placeIds, title = 'Кого можно встре�
   const seen = list.filter((a) => seenOf(a.id)).length;
   return (
     <section className="px-4 py-3">
-      <div className="mb-2 flex items-baseline justify-between">
+      <div className="mb-2 flex items-baseline justify-between gap-2">
         <h2 className="text-[1.15rem]">🐾 {title}</h2>
-        <Link to="/animals" className="text-sm font-bold text-accent">{seen}/{list.length} →</Link>
+        <Link to="/animals" className="shrink-0 whitespace-nowrap text-sm font-bold text-accent">{seen}/{list.length} →</Link>
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <div className="-mx-4 flex items-start gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {list.map((a) => {
           const s = !!seenOf(a.id);
           return (
@@ -30,7 +30,7 @@ export function AnimalChips({ placeIds, title = 'Кого можно встре�
                   : <div className="grid h-full w-full place-items-center bg-surface-2 text-4xl">{a.emoji}</div>}
                 {s && <span className="pop absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-[var(--color-jungle)] text-white"><Check size={15} strokeWidth={3.5} /></span>}
               </div>
-              <span className="mt-1 block text-[0.75rem] font-semibold leading-tight">{a.name}</span>
+              <span className="mt-1 line-clamp-2 block min-h-[2.1em] text-[0.75rem] font-semibold leading-tight">{a.name}</span>
             </button>
           );
         })}

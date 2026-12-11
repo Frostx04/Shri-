@@ -30,7 +30,7 @@ function Row({ b, today }: { b: Booking; today: string }) {
         <p className={`mt-2 font-semibold ${u === 'overdue' ? 'text-[#c23a3a]' : ''}`}>
           {u === 'overdue' && <AlertCircle size={16} className="mr-1 inline" />}
           Написать до {formatDayRu(b.deadline)}
-          {u !== 'done' && <span className="font-normal text-soft"> · {left < 0 ? `просрочено на ${-left} ${plural(-left, 'день', 'дня', 'дней')}` : left === 0 ? 'сегодня!' : `через ${left} ${plural(left, 'день', 'дня', 'дней')}`}</span>}
+          {u !== 'done' && <span className="font-normal text-soft"> · {left < 0 ? `просрочено на ${-left} ${plural(-left, 'день', 'дня', 'дней')}` : left === 0 ? 'сегодня!' : <span className="whitespace-nowrap">{`через ${left} ${plural(left, 'день', 'дня', 'дней')}`}</span>}</span>}
         </p>
         <p className="mt-1 text-sm">{stripPrices(b.note)}</p>
         {b.templates.length > 0 && (

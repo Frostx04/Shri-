@@ -32,9 +32,9 @@ export const transportMeta: Record<Transport, { label: string; emoji: string }> 
 };
 
 export const moodMeta: Record<DayPlan['mood'], { label: string; bg: string; fg: string }> = {
-  active: { label: 'Активный', bg: 'linear-gradient(150deg,#ff9a76,#e8684a)', fg: '#fff' },
-  easy: { label: 'Лёгкий', bg: 'linear-gradient(150deg,#5fd0c4,#0f8b8d)', fg: '#fff' },
-  rest: { label: 'Отдых', bg: 'linear-gradient(150deg,#9bd88a,#2f7d4a)', fg: '#fff' },
+  active: { label: 'Активный', bg: 'linear-gradient(150deg,#e8684a,#bf4528)', fg: '#fff' },
+  easy: { label: 'Лёгкий', bg: 'linear-gradient(150deg,#13908f,#0a5f61)', fg: '#fff' },
+  rest: { label: 'Отдых', bg: 'linear-gradient(150deg,#3f8f55,#245f38)', fg: '#fff' },
   travel: { label: 'Дорога', bg: 'linear-gradient(150deg,#ffd27a,#e0a12c)', fg: '#3b2a00' },
 };
 

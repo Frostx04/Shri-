@@ -11,7 +11,7 @@ export default function Settings() {
       <PageHeader back="/more" title="Настройки" />
       {settingsExtraSections.map((S, i) => <S key={i} />)}
 
-      <Section title="Проверка: «как будто сегодня»">
+      <Section title="Посмотреть приложение «как будто сегодня»">
         <div className="card p-4">
           <select value={settings.devDate ?? ''} onChange={(e) => update({ devDate: e.target.value || null })}
             className="min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 font-semibold" aria-label="Подменить дату">

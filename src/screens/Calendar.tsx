@@ -16,6 +16,8 @@ import { ProgressRing } from '../components/ProgressRing';
 import { AnimalScale } from '../components/AnimalScale';
 import { tripAnimals, seenCount } from '../lib/animals';
 import { aheadPlaces, highlights, HighlightCard } from './Ahead';
+import { allBookings, urgency } from '../lib/bookings';
+import type { BookingStatus } from '../lib/store';
 
 const { start, end } = info.trip;
 const ARRIVAL = lkDateTime(start, '16:35');
@@ -82,6 +84,26 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
         </div>
       )}
     </button>
+  );
+}
+
+/** До поездки: ближайшее «кому написать» из броней. */
+function NextBooking({ today }: { today: string }) {
+  const open = allBookings()
+    .map((b) => ({ b, u: urgency(b, get<BookingStatus>(K.booking(b.place.id)) ?? 'none', today) }))
+    .filter((x) => x.u === 'overdue' || x.u === 'soon')
+    .sort((a, b) => a.b.deadline.localeCompare(b.b.deadline));
+  if (!open.length) return null;
+  const first = open[0].b;
+  return (
+    <Link to="/more/bookings" className="card mt-3 flex items-center gap-3 p-3">
+      <span className="text-2xl" aria-hidden>✍️</span>
+      <span className="min-w-0 flex-1">
+        <b className="block leading-snug">Пора написать: {first.place.name.split(/ [—:] /)[0]}</b>
+        <span className="text-sm text-soft">{open.length > 1 ? `и ещё ${open.length - 1} — ` : ''}все брони и шаблоны сообщений</span>
+      </span>
+      <span className="text-accent">→</span>
+    </Link>
   );
 }
 
@@ -165,7 +187,7 @@ export default function Calendar() {
         <h1 className="text-[2.1rem] leading-tight">Шри-Ланка {info.trip.travelers.join(' и ')}</h1>
       </header>
 
-      {phase === 'before' && <Countdown />}
+      {phase === 'before' && <><Countdown /><NextBooking today={today} /></>}
       {phase !== 'before' && (
         <div className="card flex items-center gap-4 p-4">
           <ProgressRing done={tp.done} total={tp.total} />

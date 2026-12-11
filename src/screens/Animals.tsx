@@ -84,7 +84,7 @@ export function AnimalsHub() {
         <div className="hang right-20 top-0" style={{ ['--vine' as string]: '14px', animationDelay: '-1.4s' }}><span className="text-2xl">🦇</span></div>
         <p className="text-sm font-semibold uppercase tracking-wider opacity-85">Альбом наклеек</p>
         <h1 className="text-[2.3rem] leading-tight">Зверушки<br />Шри-Ланки</h1>
-        <p className="mt-1 max-w-[16rem] opacity-90">{animals.length} видов — от гигантских белок до летучих лисиц</p>
+        <p className="mt-1 max-w-[16rem] opacity-90">{animals.length} видов в альбоме, {trip.length} из них — рядом с нашим маршрутом</p>
         <span className="peek bottom-0 left-[62%] text-5xl" aria-hidden>🐿️</span>
       </header>
       <div className="card relative -mt-10 mx-4 p-4"><AnimalScale seen={trip.filter((a) => seenOf(a.id)).length} total={trip.length} /></div>

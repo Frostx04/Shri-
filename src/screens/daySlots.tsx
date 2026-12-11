@@ -14,13 +14,13 @@ export function DayMapSlot({ day }: { day: DayPlan }) {
     document.getElementById(`step-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   return (
-    <div className="relative border-b border-line">
+    <div className="relative flex flex-col border-b border-line">
       {open && (
         <Suspense fallback={<div className="h-[40dvh] animate-pulse bg-surface-2" />}>
           <DayMap day={day} routeKey={dayRouteKey(day.date)} className="h-[40dvh] w-full" onPick={pick} />
         </Suspense>
       )}
-      <button onClick={toggle} className="absolute bottom-0 left-1/2 z-[500] flex -translate-x-1/2 translate-y-1/2 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-bold shadow"
+      <button onClick={toggle} className="relative z-[500] mx-auto -mb-4 mt-2 flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-bold shadow"
         aria-expanded={open}>
         {open ? <><ChevronUp size={16} /> Свернуть карту</> : <><ChevronDown size={16} /> Карта дня</>}
       </button>

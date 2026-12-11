@@ -9,6 +9,7 @@ import { categoryMeta, tierMeta } from '../../lib/meta';
 import { gmapsLink } from '../../lib/links';
 import { formatDayRu, formatShort } from '../../lib/time';
 import { isVisited } from '../../lib/progress';
+import { haversineKm } from '../../lib/geo';
 import { useStoreVersion } from '../../lib/store';
 import { dayRouteKey } from '../../lib/routes';
 import { MapBase, placeIcon, tierZ } from './MapBase';
@@ -71,7 +72,8 @@ export default function MapView() {
   const noCoords = places.filter((p) => !p.coords).length;
   const activeFilters = cat.size + (tier ? 1 : 0) + (seen !== 'all' ? 1 : 0);
   const toggleCat = (c: Category) => setCat((s) => { const n = new Set(s); if (n.has(c)) n.delete(c); else n.add(c); return n; });
-  const nearby = places.filter((p) => p.coords && (p.region === 'Мирисса')).map((p) => p.coords!);
+  // Стартовый вид — окрестности отеля (до 12 км), а не вся страна.
+  const nearby = places.filter((p) => p.coords && hotel.coords && haversineKm(p.coords, hotel.coords) < 12).map((p) => p.coords!);
 
   return (
     <div className="relative h-[calc(100dvh-60px-env(safe-area-inset-bottom))]">

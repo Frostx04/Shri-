@@ -75,7 +75,7 @@ export default function FoodView({ q }: { q: string }) {
           </div>
         </section>
       )}
-      {mode === 'map' && <h2 className="px-4 pt-4 text-lg">Все места</h2>}
+      {mode === 'map' && <h2 className="px-4 pt-4 text-lg">Те же места списком</h2>}
       <ul className="space-y-2.5 px-4 pt-3">
         {good.map((p) => (
           <li key={p.id}>

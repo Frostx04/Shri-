@@ -60,7 +60,7 @@ export function SyncSection() {
               )}
             </>
           ) : (
-            <p className="flex gap-2 text-sm text-soft"><CloudOff size={18} className="shrink-0" /> Синхронизация выключена: при сборке не заданы VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY (см. README). Пока можно переносить прогресс файлом или ссылкой.</p>
+            <p className="flex gap-2 text-sm text-soft"><CloudOff size={18} className="shrink-0" /> Синхронизация между телефонами пока не настроена. Пока можно переносить прогресс файлом или ссылкой.</p>
           )}
         </div>
       </Section>
@@ -72,7 +72,7 @@ export function SyncSection() {
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
           {msg && <p className="break-all rounded-xl bg-surface-2 p-2 text-sm">{msg}</p>}
           <p className="text-xs text-soft">При импорте побеждает более свежая запись — ничего не затрётся старым.</p>
-          <button className="btn mt-2 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
+          <button className="btn mt-6 border border-[#e05a5a]/50 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
             <Trash2 size={18} /> Сбросить прогресс
           </button>
         </div>

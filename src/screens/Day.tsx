@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { Navigation, MessageCircle, Info, ChevronLeft, ChevronRight, CloudSun, Moon, Waves, StickyNote, MapPin } from 'lucide-react';
+import { Navigation, MessageCircle, Info, Siren, ChevronLeft, ChevronRight, CloudSun, Moon, Waves, StickyNote, MapPin } from 'lucide-react';
 import type { DayPlan, Step } from '../data/schema';
 import { dayByDate, days, getPlace, specialDay, templateById, placeById } from '../lib/data';
 import { formatDayRu, formatDuration, addMinutes } from '../lib/time';
@@ -62,14 +62,15 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
           </div>
         </div>
         {showPlaceActions && (
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            <Link to={`/place/${p.id}`} className="btn min-h-10 px-3 text-sm"><Info size={16} /> Карточка</Link>
-            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn min-h-10 px-3 text-sm"><Navigation size={16} /> Maps</a>
+          <div className="mt-2.5 flex items-center gap-1.5">
+            <Link to={`/place/${p.id}`} className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Карточка места" title="Карточка"><Info size={19} /></Link>
+            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Маршрут в Google Maps" title="Маршрут"><Navigation size={19} /></a>
             {tpl && (
-              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn min-h-10 px-3 text-sm">
-                <MessageCircle size={16} /> Написать
+              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Написать в WhatsApp" title="Написать">
+                <MessageCircle size={19} />
               </a>
             )}
+            <span className="flex-1" />
             {p.category !== 'airport' && <VisitToggle placeId={p.id} compact />}
           </div>
         )}
@@ -100,6 +101,7 @@ export function DayView({ day: base, back = true }: { day: DayPlan; back?: boole
             <Link to="/" className="-ml-2 grid h-11 w-11 place-items-center rounded-full bg-black/10" aria-label="К календарю"><ChevronLeft size={26} /></Link>
           ) : <span />}
           <div className="flex gap-1">
+            <Link to="/more/emergency" className="grid h-11 w-11 place-items-center rounded-full bg-black/10" aria-label="Экстренные номера"><Siren size={20} /></Link>
             {prev && <Link to={`/day/${prev.date}`} className="grid h-11 w-11 place-items-center rounded-full bg-black/10" aria-label="Предыдущий день"><ChevronLeft size={22} /></Link>}
             {next && <Link to={`/day/${next.date}`} className="grid h-11 w-11 place-items-center rounded-full bg-black/10" aria-label="Следующий день"><ChevronRight size={22} /></Link>}
           </div>

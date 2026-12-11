@@ -10,7 +10,7 @@ export function OfflineBanner() {
   }, []);
   if (online) return null;
   return (
-    <div className="safe-top sticky top-0 z-[1100] flex items-center justify-center gap-2 bg-[#5c4300] px-3 py-1.5 text-sm font-semibold text-white" role="status">
+    <div className="safe-top-tight sticky top-0 z-[1100] flex items-center justify-center gap-2 bg-[#5c4300] px-3 py-1.5 text-sm font-semibold text-white" role="status">
       <WifiOff size={16} /> Без сети — показываем сохранённое
     </div>
   );

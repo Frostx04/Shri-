@@ -53,12 +53,15 @@ export default function FoodMap({ list }: { list: Place[] }) {
         ))}
         <Marker position={hotel.coords!} icon={placeIcon(hotel)} zIndexOffset={1000} />
       </MapBase>
-      <div className="pointer-events-none absolute right-2 top-2 z-[500] flex flex-col gap-1 rounded-xl bg-surface/90 p-2 text-[0.7rem] font-semibold shadow">
+      <details className="absolute right-2 top-2 z-[500] rounded-xl bg-[var(--surface)] text-[0.7rem] font-semibold shadow">
+        <summary className="grid h-9 min-w-9 cursor-pointer list-none place-items-center px-2 text-sm" aria-label="Легенда">ⓘ</summary>
+        <div className="flex flex-col gap-1 px-2 pb-2">
         {(Object.keys(STOMACH_COLOR) as (keyof typeof STOMACH_COLOR)[]).map((k) => (
           <span key={k} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full" style={{ background: STOMACH_COLOR[k] }} />{stomachMeta[k].label}</span>
         ))}
         <span className="flex items-center gap-1.5"><span className="text-[#f2b544]">★</span> в нашем плане</span>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }

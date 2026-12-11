@@ -92,7 +92,7 @@ export default function Places() {
           {q && <button onClick={() => setQ('')} aria-label="Очистить" className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"><X size={18} /></button>}
         </label>
         {view === 'trip' && <>
-        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none]">
           {cats.filter((c) => places.some((p) => p.category === c)).map((c) => (
             <button key={c} onClick={() => setCat(cat === c ? null : c)}
               className="chip min-h-9" aria-pressed={cat === c}
@@ -102,14 +102,14 @@ export default function Places() {
           ))}
         </div>
         <div className="flex items-center justify-between gap-2 text-sm">
-          <div className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+          <div className="flex min-w-0 gap-1 overflow-x-auto [mask-image:linear-gradient(90deg,#000_85%,transparent)] pr-4 [scrollbar-width:none]">
             {(Object.keys(tierMeta) as Tier[]).map((t) => (
               <button key={t} onClick={() => setTier(tier === t ? null : t)} aria-pressed={tier === t}
                 className={`chip min-h-9 ${tier === t ? tierMeta[t].className + ' border-current' : ''}`}>{tierMeta[t].label}</button>
             ))}
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Сортировка"
-            className="min-h-9 shrink-0 rounded-xl border border-line bg-surface px-1.5 font-semibold">
+            className="min-h-9 w-[7.2rem] shrink-0 rounded-xl border border-line bg-surface px-1.5 font-semibold">
             <option value="day">По дням</option>
             <option value="tier">Топ сначала</option>
             <option value="distance">Ближе</option>

@@ -32,7 +32,8 @@
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
     --line: var(--color-line);
-    --accent: var(--color-ocean);
+    --accent: var(--color-ocean-deep);
+    --on-accent: #fff;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
@@ -44,6 +45,7 @@
       --fg-soft: #a9b9b4;
       --line: #2e403d;
       --accent: #3cc2c4;
+      --on-accent: #06292a;
       color-scheme: dark;
     }
   }
@@ -88,10 +90,12 @@
   transition: transform 0.12s ease, background 0.2s;
   &:active { transform: scale(0.97); }
 }
-@utility btn-primary { background: var(--accent); color: #fff; }
+@utility btn-primary { background: var(--accent); color: var(--on-accent); }
 
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-.safe-top { padding-top: env(safe-area-inset-top); }
+/* Отступ сверху под чёлку + воздух: перекрывает pt-* у шапок (раньше заголовки прилипали к краю). */
+.safe-top { padding-top: calc(env(safe-area-inset-top) + 1rem); }
+.safe-top-tight { padding-top: env(safe-area-inset-top); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -135,7 +139,7 @@
 .leaflet-popup-content-wrapper { border-radius: 16px; }
 .leaflet-popup-content { margin: 12px 14px; font-size: 15px; }
 @media (prefers-color-scheme: dark) {
-  .leaflet-tile-pane { filter: brightness(.75) contrast(1.1) saturate(.8); }
+  .leaflet-tile-pane { filter: brightness(.55) contrast(1.15) saturate(.7); }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--fg); }
   .leaflet-control-attribution { background: rgb(0 0 0 / .5) !important; color: #ccc; }
   .leaflet-control-attribution a { color: #9fd; }

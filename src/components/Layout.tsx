@@ -33,18 +33,18 @@ export default function Layout() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <OfflineBanner />
-      <main className="flex-1 pb-24">
+      <main className="flex-1 pb-28">
         <Outlet />
       </main>
-      <nav aria-label="Основная навигация" className="safe-bottom fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-surface/95 backdrop-blur">
+      <nav aria-label="Основная навигация" className="safe-bottom fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-[var(--surface)] shadow-[0_-4px_16px_rgba(0,0,0,.08)]">
         <ul className="mx-auto flex max-w-xl items-stretch">
           {left.map((t) => <Tab key={t.to} {...t} />)}
           <li className="relative w-[4.6rem] shrink-0">
             <NavLink to="/animals" aria-label="Зверушки"
-              className={`paw-btn absolute left-1/2 top-0 grid h-[3.9rem] w-[3.9rem] -translate-x-1/2 -translate-y-[38%] place-items-center rounded-full text-white transition-transform active:scale-95 ${onAnimals ? 'bg-[var(--color-jungle)]' : 'bg-[var(--color-coral)]'}`}>
-              <PawPrint size={30} strokeWidth={2.2} aria-hidden />
+              className={`paw-btn absolute left-1/2 top-0 grid h-[3.4rem] w-[3.4rem] -translate-x-1/2 -translate-y-[42%] place-items-center rounded-full text-white transition-transform active:scale-95 ${onAnimals ? 'bg-[var(--color-jungle)]' : 'bg-[var(--color-coral)]'}`}>
+              <PawPrint size={27} strokeWidth={2.2} aria-hidden />
             </NavLink>
-            <span className={`absolute inset-x-0 bottom-1.5 text-center text-[0.68rem] font-semibold ${onAnimals ? 'text-[var(--color-jungle)]' : 'text-soft'}`}>Зверушки</span>
+            <span className={`absolute inset-x-0 bottom-[0.55rem] text-center text-[0.68rem] font-semibold ${onAnimals ? 'text-[var(--color-jungle)]' : 'text-soft'}`}>Зверушки</span>
           </li>
           {right.map((t) => <Tab key={t.to} {...t} />)}
         </ul>

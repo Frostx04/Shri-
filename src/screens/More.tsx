@@ -1,5 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import { PawPrint, CalendarCheck, ShieldAlert, Siren, MessageSquareText, Settings as SettingsIcon, Camera, ChevronRight, UtensilsCrossed, Globe2 } from 'lucide-react';
+import { CalendarCheck, ShieldAlert, Siren, MessageSquareText, Settings as SettingsIcon, Camera, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import Messages from './more/Messages';
 import Settings from './more/Settings';
@@ -9,10 +9,7 @@ import Safety from './more/Safety';
 import Emergency from './more/Emergency';
 
 const items = [
-  { to: '/animals', label: 'Зверушки', icon: PawPrint, hint: 'шкала: кого мы уже встретили' },
   { to: 'bookings', label: 'Брони', icon: CalendarCheck, hint: 'кому и когда писать' },
-  { to: '/places?view=food', label: 'Еда', icon: UtensilsCrossed, hint: 'кафе, меню и цены' },
-  { to: '/places?view=country', label: 'Вся Шри-Ланка', icon: Globe2, hint: 'карта страны и мини-маршруты' },
   { to: 'safety', label: 'Правила и безопасность', icon: ShieldAlert, hint: 'океан, бешенство, куда не ехать' },
   { to: 'emergency', label: 'Экстренное', icon: Siren, hint: 'номера и больницы' },
   { to: 'messages', label: 'Сообщения', icon: MessageSquareText, hint: 'все шаблоны' },
