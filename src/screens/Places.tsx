@@ -89,7 +89,7 @@ export default function Places() {
           <Search size={18} className="text-soft" aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: черепахи, кафе, Галле…"
             className="min-h-11 w-full bg-transparent outline-none" aria-label="Поиск мест" />
-          {q && <button onClick={() => setQ('')} aria-label="Очистить"><X size={18} /></button>}
+          {q && <button onClick={() => setQ('')} aria-label="Очистить" className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"><X size={18} /></button>}
         </label>
         {view === 'trip' && <>
         <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">

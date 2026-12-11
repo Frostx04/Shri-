@@ -40,7 +40,7 @@ test('карточка места и каталог', async ({ page }) => {
 });
 
 test('йога утром: кнопка добавляет и убирает шаг, на Пойю есть подсказка', async ({ page }) => {
-  await page.goto('./#/day/2027-03-21');
+  await page.goto('./#/day/2027-03-22');
   await expect(page.getByText('Пойя — буддийский праздник, медитация в тему')).toBeVisible();
   await page.getByRole('button', { name: '+ Йога утром' }).click();
   await expect(page.getByRole('heading', { name: 'Йога утром' })).toBeVisible();

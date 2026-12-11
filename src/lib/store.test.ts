@@ -17,3 +17,16 @@ describe('store last-write-wins', () => {
     expect(merge({ 'visited:y': { v: { at: '2027-03-14' }, t: 2000, d: 'z' } })).toBe(0);
   });
 });
+
+import { K } from './store';
+import { isSynced } from './sync';
+describe('синхронизация', () => {
+  it('все пользовательские ключи синкаются (кроме дверок и фото)', () => {
+    const skip = ['opened', 'photos'];
+    for (const [name, fn] of Object.entries(K)) {
+      if (skip.includes(name)) continue;
+      const key = (fn as (...a: string[]) => string)('2027-03-17', 'yoga');
+      expect(isSynced(key), key).toBe(true);
+    }
+  });
+});

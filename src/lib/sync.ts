@@ -9,7 +9,7 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 export const syncAvailable = !!(URL_ && KEY);
 
 /** Что синкаем: галочки, оценки, заметки, траты, брони, меню, вишлист, увиденные звери. */
-const SYNC_PREFIXES = ['visited:', 'rating:', 'note:', 'spent:', 'expense:', 'booking:', 'bring:', 'menu:', 'wish:', 'addto:', 'animal:'];
+const SYNC_PREFIXES = ['visited:', 'rating:', 'note:', 'spent:', 'expense:', 'booking:', 'bring:', 'menu:', 'wish:', 'addto:', 'animal:', 'extra:'];
 export const isSynced = (key: string) => SYNC_PREFIXES.some((p) => key.startsWith(p));
 
 interface Row { key: string; value: unknown; updated_at: number; device: string }
@@ -36,19 +36,16 @@ function pending(): Set<string> { return new Set(JSON.parse(ls.get(PENDING) ?? '
 function savePending(s: Set<string>) { ls.set(PENDING, JSON.stringify([...s])); }
 
 export async function pull(code: string): Promise<number> {
-  const since = Number(ls.get(LAST_PULL + code) ?? 0);
-  const q = `${URL_}/rest/v1/progress?select=key,value,updated_at,device&trip_code=eq.${encodeURIComponent(code)}&updated_at=gt.${since}&order=updated_at.asc&limit=5000`;
+  // Тянем всё целиком: updated_at — время правки на устройстве, а не время прихода на сервер,
+  // поэтому фильтр «новее последней загрузки» терял правки, сделанные офлайн. Строк сотни, merge идемпотентен.
+  const q = `${URL_}/rest/v1/progress?select=key,value,updated_at,device&trip_code=eq.${encodeURIComponent(code)}&order=updated_at.asc&limit=5000`;
   const res = await fetch(q, { headers: headers(code) });
   if (!res.ok) throw new Error(`pull ${res.status}`);
   const rows: Row[] = await res.json();
   const incoming: Record<string, Entry> = {};
-  let max = since;
-  for (const r of rows) {
-    incoming[r.key] = { v: r.value, t: r.updated_at, d: r.device };
-    max = Math.max(max, r.updated_at);
-  }
+  for (const r of rows) incoming[r.key] = { v: r.value, t: r.updated_at, d: r.device };
   const n = merge(incoming);
-  ls.set(LAST_PULL + code, String(max));
+  ls.set(LAST_PULL + code, String(Date.now()));
   return n;
 }
 
@@ -62,18 +59,32 @@ export async function push(code: string, keys?: string[]): Promise<number> {
   return list.length;
 }
 
+let inFlight = false;
+
 export async function syncNow(code: string, full = false) {
   if (!syncAvailable || !code) return setState({ status: 'off' });
+  if (inFlight) return;
+  inFlight = true;
   setState({ status: 'syncing', error: undefined });
   try {
-    const p = pending();
-    const pushed = await push(code, full ? undefined : [...p]);
-    savePending(new Set());
+    const sent = [...pending()];
+    const pushed = await push(code, full ? undefined : sent);
+    // Убираем из очереди только отправленное: правки, сделанные во время запроса, остаются.
+    const left = pending(); sent.forEach((k) => left.delete(k)); savePending(left);
     const pulled = await pull(code);
     setState({ status: 'idle', lastSync: Date.now(), pulled, pushed });
   } catch (e) {
     setState({ status: 'error', error: navigator.onLine ? (e as Error).message : 'нет сети' });
+  } finally {
+    inFlight = false;
   }
+}
+
+/** После «Сбросить прогресс»: забыть очередь и метки загрузки, чтобы данные снова скачались с сервера. */
+export function resetSyncMarks() {
+  try {
+    for (const k of Object.keys(localStorage)) if (k === PENDING || k.startsWith(LAST_PULL)) localStorage.removeItem(k);
+  } catch { /* */ }
 }
 
 let stop: (() => void) | null = null;
@@ -113,8 +124,14 @@ export function exportData(): ExportFile {
 
 export function importData(json: unknown): number {
   const f = json as ExportFile;
-  if (!f || f.app !== 'sri-lanka-2027' || typeof f.entries !== 'object') throw new Error('Это не файл прогресса поездки');
-  return merge(f.entries);
+  if (!f || f.app !== 'sri-lanka-2027' || !f.entries || typeof f.entries !== 'object') throw new Error('Это не файл прогресса поездки');
+  // Берём только корректные записи и ставим их в очередь синхронизации.
+  const ok: Record<string, Entry> = {};
+  for (const [k, e] of Object.entries(f.entries))
+    if (e && typeof e === 'object' && typeof e.t === 'number' && 'v' in e && e.v !== undefined) ok[k] = { v: e.v, t: e.t, d: typeof e.d === 'string' ? e.d : '' };
+  const n = merge(ok);
+  const p = pending(); Object.keys(ok).filter(isSynced).forEach((k) => p.add(k)); savePending(p);
+  return n;
 }
 
 async function gzip(s: string): Promise<Uint8Array> {

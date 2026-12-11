@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RefreshCw, Download, Upload, Link2, Trash2, Cloud, CloudOff } from 'lucide-react';
 import { Section } from '../../components/ui';
 import { useSettings } from '../../lib/settings';
-import { syncAvailable, startSync, syncNow, getSyncState, onSyncState, randomTripCode, exportData, importData, exportLink, type SyncState } from '../../lib/sync';
+import { syncAvailable, startSync, syncNow, getSyncState, onSyncState, randomTripCode, resetSyncMarks, exportData, importData, exportLink, type SyncState } from '../../lib/sync';
 import { resetAll } from '../../lib/store';
 import { copyText } from '../../components/MessageBox';
 
@@ -72,7 +72,7 @@ export function SyncSection() {
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
           {msg && <p className="break-all rounded-xl bg-surface-2 p-2 text-sm">{msg}</p>}
           <p className="text-xs text-soft">При импорте побеждает более свежая запись — ничего не затрётся старым.</p>
-          <button className="btn mt-2 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); setMsg('Прогресс сброшен'); } }}>
+          <button className="btn mt-2 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
             <Trash2 size={18} /> Сбросить прогресс
           </button>
         </div>

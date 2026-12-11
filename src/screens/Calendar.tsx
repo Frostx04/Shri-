@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Lock, Eye, Check, Plane } from 'lucide-react';
 import type { DayPlan } from '../data/schema';
@@ -109,11 +109,12 @@ function AheadTeaser() {
 function BonusSummary({ upTo }: { upTo: string }) {
   useStoreVersion();
   const s = tripSummary(upTo);
+  const seen = seenCount(tripAnimals());
   const items = [
     ['📍', `${s.places}`, plural(s.places, 'место', 'места', 'мест')],
     ['🛣️', `~${s.km}`, 'км по острову'],
     ['⭐', s.best ? `${s.best.rating}★` : '—', s.best?.place?.name ?? 'лучшая оценка'],
-    ['🐾', `${seenCount()}`, plural(seenCount(), 'зверушка', 'зверушки', 'зверушек')],
+    ['🐾', `${seen}`, plural(seen, 'зверушка', 'зверушки', 'зверушек')],
   ];
   return (
     <div className="grid grid-cols-2 gap-2">
@@ -135,6 +136,8 @@ export default function Calendar() {
   const [peek, setPeek] = useState<DayPlan | null>(null);
   const [peekOpen, setPeekOpen] = useState(false);
   const [confetti, setConfetti] = useState(false);
+  const openTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(openTimer.current), []);
   const phase = today < start ? 'before' : today > end ? 'after' : 'during';
   const tp = tripProgress();
 
@@ -148,7 +151,7 @@ export default function Calendar() {
     el.classList.add('is-open');
     set(K.opened(d.date), true);
     setConfetti(true);
-    setTimeout(() => nav(`/day/${d.date}`), 1500);
+    openTimer.current = setTimeout(() => nav(`/day/${d.date}`), 1500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [today]);
 

@@ -35,11 +35,12 @@ const THEMES: { title: string; emoji: string; cats: Category[]; blurb: string }[
   { title: 'Вкусное', emoji: '🍽️', cats: ['food'], blurb: 'Завтраки, роти и ужин на закате' },
 ];
 
-function Cover({ p, className = '' }: { p: Place; className?: string }) {
+function Cover({ p, className = '', big }: { p: Place; className?: string; big?: boolean }) {
   const ph = p.photos[0];
+  // Для больших карточек — полное фото: превью 400 px на экране с DPR 3 выглядит мыльным.
   return (
     <div className={`overflow-hidden ${className}`}>
-      {ph ? <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Placeholder place={p} size="md" />}
+      {ph ? <img src={photoUrl(big ? ph.src : ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Placeholder place={p} size="md" />}
     </div>
   );
 }
@@ -49,7 +50,7 @@ export function HighlightCard({ p, wide }: { p: Place; wide?: boolean }) {
   const done = isVisited(p.id);
   return (
     <Link to={`/place/${p.id}`} className={`relative block shrink-0 snap-start overflow-hidden rounded-[22px] text-white shadow-md transition-transform active:scale-[0.98] ${wide ? 'aspect-[4/5] w-[72vw] max-w-[300px]' : 'aspect-[3/4] w-40'}`}>
-      <Cover p={p} className="absolute inset-0" />
+      <Cover p={p} big={wide} className="absolute inset-0" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,.78))]" />
       <span className="absolute left-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-xl shadow">{p.emoji ?? categoryMeta[p.category].emoji}</span>
       {done && <span className="absolute right-2.5 top-2.5 flex items-center gap-0.5 rounded-full bg-[var(--color-jungle)] px-2 py-0.5 text-xs font-extrabold"><Check size={12} /> были</span>}
@@ -106,7 +107,7 @@ function AnimalsStrip() {
       <div className="-mb-1 flex snap-x gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
         {list.map((a) => (
           <Link key={a.id} to={`/animals/${a.family}`} className="w-28 shrink-0 snap-start">
-            <AnimalPhoto a={a} className="aspect-square w-28 rounded-[18px] shadow-sm" />
+            <AnimalPhoto a={a} decorative className="aspect-square w-28 rounded-[18px] shadow-sm" />
             <p className="mt-1 text-sm font-bold leading-tight">{a.emoji} {a.name}</p>
             <span className={`mt-0.5 inline-block rounded-full px-1.5 text-[0.7rem] font-bold ${chanceMeta[a.chance].className}`}>{chanceMeta[a.chance].label}</span>
           </Link>

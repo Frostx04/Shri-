@@ -5,7 +5,11 @@ const COLORS = ['#e8684a', '#0f8b8d', '#f2b544', '#2f7d4a', '#ff9ec4', '#5fd0c4'
 /** Лёгкое конфетти на canvas, без библиотек. Уважает prefers-reduced-motion. */
 export function Confetti({ onDone }: { onDone?: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // onDone в ref: новый колбэк на каждом рендере родителя не должен перезапускать анимацию.
+  const done = useRef(onDone);
+  done.current = onDone;
   useEffect(() => {
+    const onDone = () => done.current?.();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { onDone?.(); return; }
     const c = ref.current!, ctx = c.getContext('2d')!;
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -32,6 +36,6 @@ export function Confetti({ onDone }: { onDone?: () => void }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [onDone]);
+  }, []);
   return <canvas ref={ref} className="pointer-events-none fixed inset-0 z-[3000] h-full w-full" aria-hidden />;
 }

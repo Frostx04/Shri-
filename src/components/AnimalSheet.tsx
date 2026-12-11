@@ -10,11 +10,11 @@ import { Sheet } from './Sheet';
 
 const PROVIDER: Record<string, string> = { wikimedia: 'Wikimedia Commons', inaturalist: 'iNaturalist', openverse: 'Flickr / Openverse', google: 'Google Maps', own: 'наше фото' };
 
-export function AnimalPhoto({ a, className = '' }: { a: Animal; className?: string }) {
+export function AnimalPhoto({ a, className = '', decorative }: { a: Animal; className?: string; decorative?: boolean }) {
   const ph = a.photos[0];
   return (
     <div className={`overflow-hidden ${className}`}>
-      {ph ? <img src={photoUrl(ph.thumb ?? ph.src)} alt={a.name} loading="lazy" className="h-full w-full object-cover" />
+      {ph ? <img src={photoUrl(ph.thumb ?? ph.src)} alt={decorative ? '' : a.name} loading="lazy" className="h-full w-full object-cover" />
         : <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_25%,#5fd0c455,transparent_60%),linear-gradient(140deg,#2f7d4a33,#0f8b8d66)] text-5xl" aria-hidden>{a.emoji}</div>}
     </div>
   );
