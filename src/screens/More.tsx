@@ -1,5 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom';
-import { CalendarCheck, ShieldAlert, Siren, MessageSquareText, Settings as SettingsIcon, Camera, ChevronRight } from 'lucide-react';
+import { CalendarCheck, ShieldAlert, Siren, MessageSquareText, Settings as SettingsIcon, Camera, ChevronRight, RefreshCw } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import Messages from './more/Messages';
 import Settings from './more/Settings';
@@ -26,6 +26,16 @@ export const moreRoutes: { path: string; element: React.ReactNode }[] = [
   { path: 'emergency', element: <Emergency /> },
 ];
 
+/** Принудительное обновление: сбросить сохранённую копию приложения (прогресс, фото и карта остаются) и перезагрузить. */
+async function forceUpdate() {
+  try {
+    const regs = (await navigator.serviceWorker?.getRegistrations()) ?? [];
+    await Promise.all(regs.map((r) => r.unregister()));
+    if ('caches' in window) for (const k of await caches.keys()) if (k !== 'photos' && k !== 'osm-tiles') await caches.delete(k);
+  } catch { /* перезагрузим в любом случае */ }
+  location.replace(location.pathname + '?u=' + Date.now() + location.hash);
+}
+
 function Menu() {
   return (
     <div>
@@ -41,7 +51,8 @@ function Menu() {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-center text-sm text-soft">Версия от {new Date(__BUILD_TIME__).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · обновляется сама</p>
+      <div className="mx-4 mt-4"><button className="btn w-full" onClick={forceUpdate}><RefreshCw size={18} /> Обновить приложение</button></div>
+      <p className="mt-2 text-center text-sm text-soft">Версия от {new Date(__BUILD_TIME__).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · обновляется сама</p>
     </div>
   );
 }
