@@ -57,8 +57,8 @@ function BringItem({ placeId, i, label }: { placeId: string; i: number; label: s
   const [on, setOn] = useValue<boolean>(K.bring(placeId, i));
   return (
     <li>
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl bg-surface-2 px-3">
-        <input type="checkbox" checked={!!on} onChange={(e) => setOn(e.target.checked || null)} className="h-5 w-5 accent-[var(--color-jungle)]" />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl bg-surface-2 px-3 py-2">
+        <input type="checkbox" checked={!!on} onChange={(e) => setOn(e.target.checked || null)} className="h-5 w-5 shrink-0 accent-[var(--color-jungle)]" />
         <span className={on ? 'text-soft line-through' : ''}>{label}</span>
       </label>
     </li>

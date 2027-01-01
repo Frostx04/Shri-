@@ -70,7 +70,7 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
   return createPortal(
     <div className="fixed inset-0 z-[2000] flex items-end justify-center" role="dialog" aria-modal aria-label={label}>
       <button className="backdrop absolute inset-0 bg-black/45" onClick={onClose} aria-label="Закрыть" />
-      <div ref={ref} className="sheet safe-bottom relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[24px] bg-[var(--bg)] px-4 pb-6">
+      <div ref={ref} className="sheet relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[24px] bg-[var(--bg)] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
         <div className="sticky top-0 z-10 -mx-4 flex h-11 items-center justify-center rounded-t-[24px] bg-[var(--bg)]">
           <span className="h-1.5 w-12 rounded-full bg-[var(--line)]" aria-hidden />
           <button onClick={onClose} aria-label="Закрыть"

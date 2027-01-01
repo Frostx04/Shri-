@@ -30,7 +30,7 @@ export default function Credits() {
                   {p.photos.map((ph, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm">
                       <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
-                      <span className="min-w-0 flex-1"><b>{ph.author}</b><br /><span className="text-soft">{ph.license}{ph.provider === 'google' ? ' · Google Maps' : ph.provider === 'wikimedia' ? ' · Wikimedia Commons' : ''}</span></span>
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><b>{ph.author}</b><br /><span className="text-soft">{ph.license}{ph.provider === 'google' ? ' · Google Maps' : ph.provider === 'wikimedia' ? ' · Wikimedia Commons' : ''}</span></span>
                       <a href={ph.sourceUrl} target="_blank" rel="noreferrer" aria-label="Источник фото" className="grid h-10 w-10 place-items-center text-accent"><ExternalLink size={18} /></a>
                     </li>
                   ))}
@@ -45,7 +45,7 @@ export default function Credits() {
           {dishes.flatMap((d) => d.photos.map((ph, i) => (
             <li key={d.id + i} className="flex items-center gap-3 p-2.5 text-sm">
               <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
-              <span className="min-w-0 flex-1"><b>{d.name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><b>{d.name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
               <a href={ph.sourceUrl} target="_blank" rel="noreferrer" aria-label="Источник фото" className="grid h-10 w-10 place-items-center text-accent"><ExternalLink size={18} /></a>
             </li>
           )))}
@@ -57,7 +57,7 @@ export default function Credits() {
             {animals.filter((a) => a.photos.length).flatMap((a) => a.photos.map((ph, i) => (
               <li key={a.id + i} className="flex items-center gap-3 p-2.5 text-sm">
                 <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
-                <span className="min-w-0 flex-1"><b>{a.name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><b>{a.name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
                 <a href={ph.sourceUrl} target="_blank" rel="noreferrer" aria-label="Источник фото" className="grid h-10 w-10 place-items-center text-accent"><ExternalLink size={18} /></a>
               </li>
             )))}

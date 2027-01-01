@@ -153,7 +153,7 @@ export default function MapView() {
                 <button key={v} onClick={() => setSeen(v)} className={`min-h-9 rounded-lg ${seen === v ? 'bg-surface shadow-sm' : 'text-soft'}`}>{l}</button>
               ))}
             </div>
-            <p className="text-xs text-soft">На карте {shown.length} мест{noCoords ? ` · ${noCoords} пока без координат` : ''}</p>
+            <p className="text-xs text-soft">На карте: {shown.length}{noCoords ? ` · без точки: ${noCoords}` : ''}</p>
             {activeFilters > 0 && <button className="btn w-full" onClick={() => { setCat(new Set()); setTier(null); setSeen('all'); }}>Сбросить</button>}
           </div>
         )}

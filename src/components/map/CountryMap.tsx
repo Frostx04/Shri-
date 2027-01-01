@@ -1,6 +1,7 @@
 import { Marker, Popup } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
+import { formatDuration } from '../../lib/time';
 import type { Place } from '../../data/schema';
 import { info, hotel } from '../../lib/data';
 import { regionColor, tripTypeMeta } from '../../lib/meta';
@@ -21,7 +22,7 @@ export default function CountryMap({ list }: { list: Place[] }) {
           })}>
           <Popup>
             <b>{p.emoji} {p.name}</b><br />
-            <span>{p.region}{p.distanceKm ? ` · ~${p.distanceKm} км, ${p.driveHours} ч` : ''}</span><br />
+            <span>{p.region}{p.distanceKm ? ` · ~${p.distanceKm} км${p.driveHours ? `, ${formatDuration(Math.round(p.driveHours * 60))}` : ''}` : ''}</span><br />
             <Link to={`/place/${p.id}`}>Карточка →</Link>
           </Popup>
         </Marker>

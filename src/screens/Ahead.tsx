@@ -104,7 +104,7 @@ function AnimalsStrip() {
         </div>
         <Link to="/animals" className="shrink-0 text-sm font-bold text-accent">альбом →</Link>
       </div>
-      <div className="-mb-1 flex snap-x gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
+      <div className="-mb-1 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
         {list.map((a) => (
           <Link key={a.id} to={`/animals/${a.family}`} className="w-28 shrink-0 snap-start">
             <AnimalPhoto a={a} decorative className="aspect-square w-28 rounded-[18px] shadow-sm" />
@@ -169,7 +169,7 @@ export default function Ahead() {
 
       <section className="mt-5">
         <h2 className="mb-2 px-4 text-[1.3rem]">✨ Главное</h2>
-        <div className="flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
+        <div className="flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
           {hl.map((p) => <HighlightCard key={p.id} p={p} wide />)}
         </div>
       </section>

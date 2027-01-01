@@ -6,6 +6,7 @@ import { dishById, dishes, dishesOf, info, places } from '../lib/data';
 import { gmapsSearch } from '../lib/links';
 import { formatSum, lkrToUzs } from '../lib/money';
 import { formatShort } from '../lib/time';
+import { useSession } from '../lib/session';
 import { useToday } from '../lib/settings';
 import { useValue, useStoreVersion, K, get, type DishTried } from '../lib/store';
 import { photoUrl } from './PlaceVisual';
@@ -18,8 +19,8 @@ const GROUPS: [Dish['group'], string][] = [
 ];
 const HEAT = ['не острое', 'чуть пряное', 'острое', 'очень острое'];
 
-function DishPhoto({ d, className = '' }: { d: Dish; className?: string }) {
-  const ph = d.photos[0];
+function DishPhoto({ d, n = 0, className = '' }: { d: Dish; n?: number; className?: string }) {
+  const ph = d.photos[n % Math.max(1, d.photos.length)];
   return (
     <div className={`overflow-hidden ${className}`}>
       {ph ? <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -78,7 +79,7 @@ function DishDetails({ d }: { d: Dish }) {
       {where.length > 0 && (
         <div>
           <p className="mb-1.5 text-sm font-semibold text-soft">Где попробовать</p>
-          <div className="flex flex-wrap gap-1.5">{where.map((p) => <Link key={p.id} to={`/place/${p.id}`} className="chip min-h-9"><MapPin size={14} /> {p.name.split(/[:—]/)[0].trim()}</Link>)}</div>
+          <div className="flex flex-wrap gap-1.5">{where.map((p) => <Link key={p.id} to={`/place/${p.id}`} className="chip min-h-11"><MapPin size={14} /> {p.name.split(/[:—]/)[0].trim()}</Link>)}</div>
         </div>
       )}
       <button onClick={() => setTried(tried ? null : { at: date })} aria-pressed={!!tried}
@@ -93,8 +94,8 @@ function DishDetails({ d }: { d: Dish }) {
 /** Каталог блюд: фото, состав, острота, где попробовать. */
 export function DishesView({ q }: { q: string }) {
   useStoreVersion();
-  const [group, setGroup] = useState<Dish['group'] | null>(null);
-  const [mild, setMild] = useState(false);
+  const [group, setGroup] = useSession<Dish['group'] | null>('dishgroup', null);
+  const [mild, setMild] = useSession('mild', false);
   const [open, setOpen] = useState<Dish | null>(null);
   const list = useMemo(() => {
     const ql = q.trim().toLowerCase();
@@ -105,9 +106,9 @@ export function DishesView({ q }: { q: string }) {
   return (
     <div className="px-4">
       <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
-        <button onClick={() => setMild(!mild)} aria-pressed={mild} className={`chip min-h-9 ${mild ? 'bg-[var(--color-jungle)] text-white' : ''}`}>🙂 Не острое</button>
+        <button onClick={() => setMild(!mild)} aria-pressed={mild} className={`chip min-h-11 ${mild ? 'bg-[var(--color-jungle)] text-white' : ''}`}>🙂 Не острое</button>
         {GROUPS.map(([g, l]) => (
-          <button key={g} onClick={() => setGroup(group === g ? null : g)} aria-pressed={group === g} className={`chip min-h-9 ${group === g ? 'bg-[var(--color-coral)] text-white' : ''}`}>{l}</button>
+          <button key={g} onClick={() => setGroup(group === g ? null : g)} aria-pressed={group === g} className={`chip min-h-11 ${group === g ? 'bg-[var(--color-coral)] text-white' : ''}`}>{l}</button>
         ))}
       </div>
       <p className="py-2 text-sm text-soft">Пробовали {tried} из {dishes.length}. Фраза для официанта: <b>“Not spicy, no chili, please”</b></p>
@@ -126,29 +127,29 @@ export function DishesView({ q }: { q: string }) {
   );
 }
 
-function MenuRow({ m, onOpen }: { m: MenuItem; onOpen: (d: Dish) => void }) {
+function MenuRow({ m, n, onOpen }: { m: MenuItem; n: number; onOpen: (d: Dish) => void }) {
   const d = m.dish ? dishById.get(m.dish) : undefined;
   const body = (
     <>
       {d?.photos[0]
-        ? <DishPhoto d={d} className="h-16 w-16 shrink-0 rounded-xl" />
-        : <span className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-surface-2 text-2xl" aria-hidden>🍽️</span>}
+        ? <DishPhoto d={d} n={n} className="h-14 w-14 shrink-0 rounded-xl" />
+        : <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-surface-2 text-2xl" aria-hidden>🍽️</span>}
       <span className="min-w-0 flex-1">
-        <b className="block leading-tight">{m.nameRu ?? m.name}{m.stomach === 'spicy' && ' 🌶️'}</b>
-        {m.nameRu && <span className="block text-sm text-soft">{m.name}</span>}
+        <span className="flex items-baseline justify-between gap-2">
+          <b className="min-w-0 leading-tight">{m.nameRu ?? m.name}{m.stomach === 'spicy' && ' 🌶️'}</b>
+          {m.priceLkr > 0 && <b className="shrink-0 whitespace-nowrap">{formatSum(lkrToUzs(m.priceLkr, info.trip.uzsPerLkr))}</b>}
+        </span>
+        <span className="flex items-baseline justify-between gap-2 text-sm text-soft">
+          <span className="min-w-0">{m.nameRu && m.name}</span>
+          {m.priceLkr > 0 && <span className="shrink-0 whitespace-nowrap text-xs">{m.priceLkr.toLocaleString('ru-RU')} ₨</span>}
+        </span>
         {m.note && <span className="mt-0.5 block text-sm leading-snug">{m.note}</span>}
       </span>
-      {m.priceLkr > 0 && (
-        <span className="shrink-0 text-right">
-          <b className="block whitespace-nowrap">{formatSum(lkrToUzs(m.priceLkr, info.trip.uzsPerLkr))}</b>
-          <span className="block whitespace-nowrap text-xs text-soft">{m.priceLkr.toLocaleString('ru-RU')} ₨</span>
-        </span>
-      )}
     </>
   );
   return d
-    ? <button onClick={() => onOpen(d)} className="flex w-full items-center gap-3 p-2.5 text-left active:bg-surface-2">{body}</button>
-    : <div className="flex items-center gap-3 p-2.5">{body}</div>;
+    ? <button onClick={() => onOpen(d)} className="flex w-full items-start gap-3 p-2.5 text-left active:bg-surface-2">{body}</button>
+    : <div className="flex items-start gap-3 p-2.5">{body}</div>;
 }
 
 /** Карточка кафе: что хвалят именно здесь, меню с ценами в сумах, блюда с картинками. */
@@ -170,7 +171,7 @@ export function PlaceDishes({ place }: { place: Place }) {
       {menu.length > 0 && (
         <div className="px-4">
           <h3 className="mb-1.5 font-sans font-bold">Меню, цены в сумах</h3>
-          <ul className="card divide-y divide-[var(--line)] overflow-hidden">{menu.map((m) => <li key={m.name}><MenuRow m={m} onOpen={setOpen} /></li>)}</ul>
+          <ul className="card divide-y divide-[var(--line)] overflow-hidden">{menu.map((m, i) => <li key={m.name}><MenuRow m={m} n={menu.slice(0, i).filter((x) => x.dish === m.dish).length} onOpen={setOpen} /></li>)}</ul>
           <p className="mt-1.5 text-sm text-soft">{place.menuNote}. Курс на {formatShort(info.trip.uzsRateAt)}: 1000 ₨ ≈ {formatSum(lkrToUzs(1000, info.trip.uzsPerLkr))}.</p>
           {place.menuUrl && <a className="btn mt-2 w-full" href={place.menuUrl} target="_blank" rel="noreferrer"><ExternalLink size={18} /> Полное меню кафе</a>}
         </div>
@@ -178,7 +179,7 @@ export function PlaceDishes({ place }: { place: Place }) {
       {ds.length > 0 && (
         <>
           {menu.length > 0 && <h3 className="mb-1.5 mt-4 px-4 font-sans font-bold">Ещё здесь подают</h3>}
-          <ul className="flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          <ul className="flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
             {ds.map((d) => <li key={d.id} className="w-40 shrink-0 snap-start"><DishCard d={d} onOpen={() => setOpen(d)} /></li>)}
           </ul>
         </>

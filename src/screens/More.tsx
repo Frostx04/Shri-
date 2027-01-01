@@ -13,7 +13,7 @@ const items = [
   { to: 'safety', label: 'Правила и безопасность', icon: ShieldAlert, hint: 'океан, бешенство, куда не ехать' },
   { to: 'emergency', label: 'Экстренное', icon: Siren, hint: 'номера и больницы' },
   { to: 'messages', label: 'Сообщения', icon: MessageSquareText, hint: 'все шаблоны' },
-  { to: 'settings', label: 'Настройки', icon: SettingsIcon, hint: 'курс, синхронизация, экспорт' },
+  { to: 'settings', label: 'Настройки', icon: SettingsIcon, hint: 'крупный текст, синхронизация, копия' },
   { to: 'credits', label: 'Авторы фото', icon: Camera, hint: 'лицензии' },
 ];
 
@@ -62,7 +62,7 @@ export default function More() {
     <Routes>
       <Route index element={<Menu />} />
       {moreRoutes.map((r) => <Route key={r.path} path={r.path} element={r.element} />)}
-      <Route path="*" element={<PageHeader back="/more" title="Скоро" subtitle="Этот раздел появится на следующих этапах" />} />
+      <Route path="*" element={<PageHeader back="/more" title="Такого раздела нет" />} />
     </Routes>
   );
 }

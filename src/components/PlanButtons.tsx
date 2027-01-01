@@ -3,7 +3,7 @@ import { Heart, CalendarPlus } from 'lucide-react';
 import type { Place } from '../data/schema';
 import { useValue, K } from '../lib/store';
 import { days } from '../lib/data';
-import { formatDayRu, formatShort } from '../lib/time';
+import { formatDayRu, formatDuration, formatShort } from '../lib/time';
 import { Sheet } from './Sheet';
 
 /** «Добавить в план на день…» и «Хочу в следующий раз». */
@@ -15,7 +15,7 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
   return (
     <>
       <div className={`flex gap-1.5 ${compact ? 'flex-nowrap' : 'flex-wrap'}`}>
-        <button className={`${cls} ${addTo ? 'bg-[var(--accent)] text-white' : ''}`} onClick={(e) => { e.preventDefault(); setPick(true); }}>
+        <button className={`${cls} ${addTo ? 'bg-[var(--accent)] text-[var(--on-accent)]' : ''}`} onClick={(e) => { e.preventDefault(); setPick(true); }}>
           <CalendarPlus size={16} /> {addTo ? `В плане ${formatShort(addTo)}` : compact ? 'В план' : 'В план на день…'}
         </button>
         <button className={`${cls} ${wish ? 'bg-[var(--color-coral)] text-white' : ''}`} aria-pressed={!!wish} onClick={(e) => { e.preventDefault(); setWish(wish ? null : true); }}>
@@ -24,7 +24,7 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
       </div>
       <Sheet open={pick} onClose={() => setPick(false)} label="Выбрать день">
         <h2 className="mb-3 text-xl">Добавить «{place.name}» в день</h2>
-        {place.driveHours && place.driveHours > 3 && <p className="mb-2 rounded-xl bg-[#fff4d1] p-2 text-sm text-[#5c4300]">Дорога ~{place.driveHours} ч в одну сторону — лучше с ночёвкой.</p>}
+        {place.driveHours && place.driveHours > 3 && <p className="mb-2 rounded-xl bg-[#fff4d1] p-2 text-sm text-[#5c4300]">Дорога ~{formatDuration(Math.round(place.driveHours * 60))} в одну сторону — лучше с ночёвкой.</p>}
         <ul className="space-y-1.5">
           {days.slice(1, -1).map((d) => (
             <li key={d.date}>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Eye, Check, Plane } from 'lucide-react';
+import { Lock, Eye, Plane } from 'lucide-react';
 import type { DayPlan } from '../data/schema';
 import { days, info, specialDay } from '../lib/data';
 import { moodMeta } from '../lib/meta';
@@ -65,13 +65,13 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
       {/* Что за дверкой */}
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[18px] p-2.5" style={{ background: mood.bg, color: mood.fg }}>
         <div className="flex items-start justify-between text-[0.78rem] font-bold opacity-90">
-          <span>{dayOfMonth(day.date)} · {weekdayShort(day.date)}</span>
+          <span className="whitespace-nowrap">{dayOfMonth(day.date)} {weekdayShort(day.date)}</span>
           {state === 'past' && prog.total > 0 && (
-            <span className="flex items-center gap-0.5 rounded-full bg-black/20 px-1.5"><Check size={12} />{prog.done}/{prog.total}</span>
+            <span className="flex items-center gap-0.5 rounded-full bg-black/20 px-1.5">{prog.done}/{prog.total}</span>
           )}
         </div>
-        <div className="text-center text-[2.1rem] leading-none">{day.emoji}</div>
-        <div className="text-[0.78rem] font-bold leading-tight">{isHome ? 'Итоги' : day.title}</div>
+        <div className="text-center text-[1.6rem] leading-none">{day.emoji}</div>
+        <div className="text-[0.74rem] font-bold leading-[1.15] [overflow-wrap:anywhere]">{isHome ? 'Итоги' : day.title}</div>
       </div>
       {/* Сама дверка */}
       {!(state === 'past') && (
@@ -145,7 +145,7 @@ function AheadTeaser() {
         </span>
         <span className="shrink-0 text-sm font-bold text-accent">всё →</span>
       </Link>
-      <div className="flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <div className="flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {highlights().map((p) => <HighlightCard key={p.id} p={p} />)}
         <Link to="/ahead" className="grid aspect-[3/4] w-40 shrink-0 snap-start place-items-center rounded-[22px] border-2 border-dashed border-[var(--line)] p-3 text-center font-bold text-accent">
           Смотреть всё<br />→
@@ -211,7 +211,7 @@ export default function Calendar() {
       <header className="safe-top relative pb-3 pt-5">
         <div className="hang right-1 top-0" style={{ ['--vine' as string]: '22px' }} aria-hidden><span className="text-3xl">🦇</span></div>
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Мирисса · 13–24 марта 2027</p>
-        <h1 className="text-[2.1rem] leading-tight">Шри-Ланка {info.trip.travelers.join(' и ')}</h1>
+        <h1 className="text-[2.1rem] leading-tight">Шри-Ланка: {info.trip.travelers.join(' и ')}</h1>
       </header>
 
       {phase === 'before' && <><Countdown /><NextBooking today={today} /><OfflineReady /></>}
@@ -237,7 +237,7 @@ export default function Calendar() {
         {days.map((d) => <Door key={d.date} day={d} state={stateOf(d)} onTap={(el) => openDay(d, el)} />)}
       </div>
       <p className="mt-3 text-center text-sm text-soft">
-        {phase === 'before' ? 'Дверки откроются в свой день — там план по часам. Что увидим, уже можно смотреть в «Что нас ждёт».' : 'Нажмите на дверку, чтобы открыть план дня.'}
+        {phase === 'before' ? 'Дверки откроются в свой день — там план по часам. Что увидим, уже можно смотреть в «Что нас ждёт».' : 'За каждой дверкой — план дня.'}
       </p>
 
       {(phase === 'after' || today === end) && (

@@ -11,7 +11,7 @@
       "minneriya"
     ],
     "chance": "high",
-    "note": "В Удавалаве — сотни; слонята в Elephant Transit Home в полдень",
+    "note": "В Удавалаве — сотни; слонята — в Elephant Transit Home",
     "photoQuery": "Elephas maximus maximus",
     "photos": [
       {
@@ -159,6 +159,7 @@
     "where": [
       "lagoon",
       "flying-foxes",
+      "bat-sanctuary",
       "peradeniya"
     ],
     "chance": "high",
@@ -269,7 +270,7 @@
       "yala"
     ],
     "chance": "high",
-    "note": "«Олени-бэмби» из чатов",
+    "note": "Те самые олени-бэмби с белыми пятнышками",
     "photoQuery": "Axis axis Sri Lanka",
     "photos": [
       {
@@ -1568,7 +1569,8 @@
     "where": [
       "dambulla",
       "sigiriya",
-      "flying-foxes"
+      "flying-foxes",
+      "bat-sanctuary"
     ],
     "chance": "medium",
     "note": "Фруктовая летучая мышь поменьше лисицы, живёт в пещерах",
@@ -1626,6 +1628,7 @@
     "where": [
       "peradeniya",
       "flying-foxes",
+      "bat-sanctuary",
       "lagoon"
     ],
     "chance": "high",
@@ -2814,7 +2817,7 @@
   },
   {
     "id": "lapwing",
-    "name": "Красноколая чибис",
+    "name": "Украшенный чибис",
     "latin": "Vanellus indicus",
     "emoji": "🔴",
     "group": "birds",
@@ -3237,7 +3240,7 @@
       "sinharaja"
     ],
     "chance": "high",
-    "note": "Ради них носки от пиявок! Безвредные, но противные",
+    "note": "Это от них специальные носки. Безвредные, но противные",
     "photos": [
       {
         "src": "photos/animals/leech/1.webp",

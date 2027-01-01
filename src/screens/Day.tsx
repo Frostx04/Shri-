@@ -7,6 +7,7 @@ import { transportMeta, moodMeta, categoryMeta } from '../lib/meta';
 import { gmapsLink, waLink } from '../lib/links';
 import { dayStops, legBefore, refineLeg, type Leg } from '../lib/travel';
 import { useRoute, dayRouteKey } from '../lib/routes';
+import { foodHints } from '../lib/foodHints';
 import { stripPrices } from '../lib/noPrices';
 import { useValue, K, keys, get } from '../lib/store';
 import { PlaceRow } from './Places';
@@ -58,20 +59,23 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
               {s.transport && s.kind === 'move' && <span>{transportMeta[s.transport].emoji} {transportMeta[s.transport].label}</span>}
             </div>
             {s.note && stripPrices(s.note) && <p className="mt-1 text-sm">{stripPrices(s.note)}</p>}
-            {s.kind === 'food' && !p && !day.steps.some((x) => x.transport === 'car_day') && <p className="mt-1 text-sm text-soft">Проверенные места: Shady Lane, Dewmini (попросить не остро), Quinta.</p>}
+            {s.kind === 'food' && !p && !(s.note && day.steps.some((x) => x.transport === 'car_day')) && (
+              <p className="mt-1.5 flex flex-wrap gap-1.5">
+                {foodHints(day.date, s.time).map((f) => <Link key={f.id} to={`/place/${f.id}`} className="chip min-h-11">{f.emoji ?? '🍴'} {f.name.split(/ [—:(]|:/)[0]}</Link>)}
+              </p>
+            )}
           </div>
         </div>
         {showPlaceActions && (
-          <div className="mt-2.5 flex items-center gap-1.5">
-            <Link to={`/place/${p.id}`} className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Карточка места" title="Карточка"><Info size={19} /></Link>
-            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Маршрут в Google Maps" title="Маршрут"><Navigation size={19} /></a>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1">
+            <Link to={`/place/${p.id}`} className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Карточка места" title="Карточка"><Info size={19} /></Link>
+            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Маршрут в Google Maps" title="Маршрут"><Navigation size={19} /></a>
             {tpl && (
-              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn min-h-11 w-11 shrink-0 p-0" aria-label="Написать в WhatsApp" title="Написать">
+              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Написать в WhatsApp" title="Написать">
                 <MessageCircle size={19} />
               </a>
             )}
-            <span className="flex-1" />
-            {p.category !== 'airport' && <VisitToggle placeId={p.id} compact />}
+            {p.category !== 'airport' && <span className="ml-auto"><VisitToggle placeId={p.id} compact /></span>}
           </div>
         )}
       </div>
@@ -126,7 +130,7 @@ export function DayView({ day: base, back = true }: { day: DayPlan; back?: boole
           </div>
         )}
         <ExtraButtons date={day.date} />
-        {!hasBeach && <p className="flex gap-2 rounded-2xl bg-[var(--accent)]/12 p-3 text-sm"><Waves size={18} className="shrink-0 text-accent" /> Сегодня без пляжа — вечером бассейн в отеле.</p>}
+        {!hasBeach && day.mood !== 'travel' && <p className="flex gap-2 rounded-2xl bg-[var(--accent)]/12 p-3 text-sm"><Waves size={18} className="shrink-0 text-accent" /> Сегодня без пляжа — вечером бассейн в отеле.</p>}
       </div>
 
       <ol className="mt-3 px-4">

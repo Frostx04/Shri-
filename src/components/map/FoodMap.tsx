@@ -39,15 +39,15 @@ export default function FoodMap({ list }: { list: Place[] }) {
         <Cluster radius={36}>
         {pts.map((p) => (
           <Marker key={p.id} position={p.coords!} icon={foodIcon(p, isVisited(p.id))} zIndexOffset={p.avoid ? 0 : p.inPlan ? 800 : 400}>
-            <Popup>
+            <Popup autoPanPaddingTopLeft={[12, 12]} autoPanPaddingBottomRight={[12, 24]}>
               <div className="w-56 space-y-1.5">
-                <b className="block text-base leading-tight">{p.name}</b>
+                <b className="block pr-6 text-base leading-tight">{p.name}</b>
                 {p.cuisine && p.cuisine !== '—' && <p className="text-sm text-soft">{p.cuisine}</p>}
                 <StomachBadge stomach={p.stomach} />
                 {p.hours && <p className="text-sm">🕐 {p.hours}</p>}
                 <div className="flex gap-1.5 pt-1">
-                  <Link to={`/place/${p.id}`} className="btn min-h-9 flex-1 px-2 text-sm">Карточка</Link>
-                  {!p.avoid && <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary min-h-9 flex-1 px-2 text-sm !text-white"><Navigation size={14} /> Дойти</a>}
+                  <Link to={`/place/${p.id}`} className="btn min-h-11 flex-1 px-2 text-sm">Карточка</Link>
+                  {!p.avoid && <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary min-h-11 flex-1 px-2 text-sm"><Navigation size={14} /> Дойти</a>}
                 </div>
               </div>
             </Popup>
@@ -56,8 +56,8 @@ export default function FoodMap({ list }: { list: Place[] }) {
         </Cluster>
         <Marker position={hotel.coords!} icon={placeIcon(hotel)} zIndexOffset={1000} />
       </MapBase>
-      <details className="absolute right-2 top-2 z-[500] rounded-xl bg-[var(--surface)] text-[0.7rem] font-semibold shadow">
-        <summary className="grid h-9 min-w-9 cursor-pointer list-none place-items-center px-2 text-sm" aria-label="Легенда">ⓘ</summary>
+      <details className="absolute bottom-2 left-2 z-[500] rounded-xl bg-[var(--surface)] text-[0.7rem] font-semibold shadow">
+        <summary className="grid h-11 min-w-11 cursor-pointer list-none place-items-center px-2 text-sm" aria-label="Легенда">ⓘ</summary>
         <div className="flex flex-col gap-1 px-2 pb-2">
         {(Object.keys(STOMACH_COLOR) as (keyof typeof STOMACH_COLOR)[]).map((k) => (
           <span key={k} className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full" style={{ background: STOMACH_COLOR[k] }} />{stomachMeta[k].label}</span>

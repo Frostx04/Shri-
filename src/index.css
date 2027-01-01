@@ -19,7 +19,6 @@
   --color-coral: #e8684a;
   --color-jungle: #2f7d4a;
   --color-sun: #f2b544;
-  --color-line: #e3d6c0;
 
   --radius-card: 18px;
 }
@@ -31,7 +30,7 @@
     --surface-2: var(--color-sand-2);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
-    --line: var(--color-line);
+    --line: #e3d6c0;
     --accent: var(--color-ocean-deep);
     --on-accent: #fff;
     color-scheme: light;
@@ -146,13 +145,16 @@ html.sun .card { border-width: 1.5px; }
 }
 .me-dot { width: 18px; height: 18px; border-radius: 99px; background: #1e7cf2; border: 3px solid #fff; box-shadow: 0 0 0 6px #1e7cf244; }
 .leaflet-container { font-family: var(--font-sans); }
-.leaflet-popup-content-wrapper { border-radius: 16px; }
+.leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: var(--surface); color: var(--fg); }
+.leaflet-container .leaflet-popup-content-wrapper { border-radius: 16px; }
+.leaflet-container a.btn { color: var(--fg); }
+.leaflet-container a.btn-primary { color: var(--on-accent); }
+.leaflet-container a.leaflet-popup-close-button { width: 44px !important; height: 44px !important; font-size: 24px !important; line-height: 40px !important; color: var(--fg); z-index: 1; }
 .leaflet-popup-content { margin: 12px 14px; font-size: 15px; }
 @media (prefers-color-scheme: dark) {
   .leaflet-tile-pane { filter: brightness(.55) contrast(1.15) saturate(.7); }
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--fg); }
-  .leaflet-control-attribution { background: rgb(0 0 0 / .5) !important; color: #ccc; }
-  .leaflet-control-attribution a { color: #9fd; }
+  .leaflet-container .leaflet-control-attribution { background: rgb(0 0 0 / .5) !important; color: #ccc; }
+  .leaflet-container .leaflet-control-attribution a { color: #9fd; }
 }
 
 /* ——— Звериное оформление ——— */

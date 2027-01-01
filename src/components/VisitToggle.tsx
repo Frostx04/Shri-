@@ -9,7 +9,7 @@ export function VisitToggle({ placeId, compact }: { placeId: string; compact?: b
     <button
       onClick={() => setV(v ? null : { at: date })}
       aria-pressed={!!v}
-      className={`btn ${compact ? 'min-h-10 px-3' : ''} ${v ? 'bg-[var(--color-jungle)] text-white' : ''}`}
+      className={`btn ${compact ? 'min-h-11 px-2.5' : ''} ${v ? 'bg-[var(--color-jungle)] text-white' : ''}`}
     >
       <span className={`grid h-5 w-5 place-items-center rounded-md border-2 ${v ? 'pop border-white' : 'border-current opacity-60'}`}>
         {v && <Check size={14} strokeWidth={3.5} />}

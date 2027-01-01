@@ -59,7 +59,7 @@ function AnimalDetails({ a, placeHint }: { a: Animal; placeHint?: string }) {
       <button onClick={() => toggle(placeHint)} aria-pressed={!!seen}
         className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-lg font-bold ${seen ? 'bg-[var(--color-jungle)] text-white' : 'bg-surface-2'}`}>
         <span className={`grid h-8 w-8 place-items-center rounded-lg border-2 ${seen ? 'pop border-white' : 'border-current opacity-60'}`}>{seen && <Check size={20} strokeWidth={3.5} />}</span>
-        {seen ? 'Увидели!' : 'Мы его увидели'}
+        {seen ? 'Увидели!' : 'Мы видели!'}
       </button>
       {seen && (
         <div className="space-y-2">

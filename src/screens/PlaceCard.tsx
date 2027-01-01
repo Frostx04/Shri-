@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import {
   Navigation, Phone, MessageCircle, Send, Globe, Mail, Camera, MapPin, AlertTriangle, Clock,
-  Backpack, Sparkles, Route, BookOpen, CalendarDays, Star, ListChecks, ChevronLeft,
+  Backpack, Sparkles, Route, CalendarDays, Star, ListChecks, ChevronLeft,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Contact } from '../data/schema';
@@ -48,7 +48,7 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-const Todo = () => <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-soft">Пока не заполнено — уточняем.</p>;
+const Todo = () => <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-soft">Узнаем на месте.</p>;
 
 export default function PlaceCard() {
   const { id } = useParams();
@@ -79,7 +79,7 @@ export default function PlaceCard() {
           )}
         </div>
         <h1 className="mt-2 text-[1.9rem] leading-tight">{p.emoji} {p.name}</h1>
-        {p.nameLocal && <p className="text-soft">{p.nameLocal} · {p.region}</p>}
+        {p.nameLocal && <p className="text-soft">{[p.nameLocal, p.area ?? (p.inPlan ? null : p.region)].filter(Boolean).join(' · ')}</p>}
         {planned.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {planned.map((d) => (
@@ -88,15 +88,15 @@ export default function PlaceCard() {
           </div>
         )}
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <a className="btn btn-primary" href={gmapsLink(p)} target="_blank" rel="noreferrer"><Navigation size={18} /> Маршрут</a>
+          <a className={p.avoid ? "btn" : "btn btn-primary"} href={gmapsLink(p)} target="_blank" rel="noreferrer"><Navigation size={18} /> Маршрут</a>
           <a className="btn" href={gmapsSearch(p.gmapsQuery)} target="_blank" rel="noreferrer"><MapPin size={18} /> Google Maps</a>
         </div>
         {!p.inPlan && !p.avoid && p.category !== 'food' && <div className="mt-2"><PlanButtons place={p} /></div>}
-        {!p.coordsVerified && p.coords && <p className="mt-1.5 text-xs text-soft">Координаты приблизительные — проверяем.</p>}
+        {!p.coordsVerified && p.coords && <p className="mt-1.5 text-xs text-soft">Точка на карте приблизительная.</p>}
       </header>
 
       {p.avoid && (
-        <div className="mx-4 mt-3 rounded-2xl border-2 border-[#e05a5a] bg-[#e05a5a]/10 p-3 font-semibold text-[#c23a3a]">
+        <div className="mx-4 mt-3 rounded-2xl border-2 border-[#e05a5a] bg-[#e05a5a]/10 p-3 font-semibold text-[#c23a3a] dark:text-[#ff9a9a]">
           ⛔ Не идём: {why.join('; ')}
         </div>
       )}
@@ -112,13 +112,13 @@ export default function PlaceCard() {
         <div className="mt-2 flex flex-wrap gap-1.5 text-sm">
           <span className="chip">{transportMeta[p.transport].emoji} {transportMeta[p.transport].label}</span>
           {p.travelTimeMin != null && <span className="chip"><Clock size={14} /> ~{formatDuration(p.travelTimeMin)} в одну сторону</span>}
-          {p.distanceKm != null && <span className="chip">~{p.distanceKm} км{p.driveHours ? ` · ${p.driveHours} ч` : ''}</span>}
+          {p.distanceKm != null && <span className="chip">~{p.distanceKm} км{p.driveHours ? ` · ${formatDuration(Math.round(p.driveHours * 60))}` : ''}</span>}
         </div>
       </Block>
 
       <VisitedBlock place={p} />
 
-      {p.category !== 'hotel' && !(p.category === 'food' && !what.length) && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
+      {p.category !== 'hotel' && !((p.category === 'food' || p.category === 'yoga') && !what.length) && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
 
       <Block icon={<Clock size={20} />} title="Когда приезжать">
         {isTodo(p.whenToCome) ? <Todo /> : <p>{stripPrices(p.whenToCome)}</p>}
@@ -133,7 +133,7 @@ export default function PlaceCard() {
         </Block>
       )}
 
-      {p.pitfalls.length > 0 && (
+      {stripPriceList(p.pitfalls).length > 0 && (
         <section className="mx-4 my-3 rounded-[18px] border border-[#e9c46a] bg-[#fff4d1] p-4 text-[#5c4300] dark:border-[#7a6420] dark:bg-[#3a3015] dark:text-[#f7e2a6]">
           <h2 className="mb-2 flex items-center gap-2 text-[1.15rem]"><AlertTriangle size={20} /> Подводные камни</h2>
           <Bullets items={stripPriceList(p.pitfalls)} />
@@ -142,17 +142,17 @@ export default function PlaceCard() {
 
       {p.bookAhead && (
         <Block icon={<CalendarDays size={20} />} title="Бронировать заранее">
-          <p>За {p.bookAhead.daysBefore} дн.: {stripPrices(p.bookAhead.note)}</p>
+          <p>{stripPrices(p.bookAhead.note)}</p>
         </Block>
       )}
 
       {p.contacts.length > 0 && (
         <Block icon={<Phone size={20} />} title="Контакты">
-          <div className="grid gap-2">
+          <div className="grid grid-cols-1 gap-2">
             {p.contacts.map((c, i) => (
-              <a key={i} className="btn justify-start" href={contactHref(c)} target="_blank" rel="noreferrer">
-                {contactIcon[c.kind]} <span className="truncate">{c.label ?? contactLabel[c.kind]}</span>
-                <span className="ml-auto truncate text-sm font-normal text-soft">{c.value.replace(/^https?:\/\//, '')}</span>
+              <a key={i} className="btn min-w-0 justify-start" href={contactHref(c)} target="_blank" rel="noreferrer">
+                {contactIcon[c.kind]} <span className="shrink-0">{c.label ?? contactLabel[c.kind]}</span>
+                <span className="ml-auto min-w-0 truncate text-sm font-normal text-soft">{c.value.replace(/^https?:\/\//, '')}</span>
               </a>
             ))}
           </div>
@@ -165,9 +165,7 @@ export default function PlaceCard() {
         </Block>
       )}
 
-      <Block icon={<BookOpen size={20} />} title="Источник">
-        <p className="text-sm text-soft">{isTodo(p.sources) ? 'Источники собираем.' : p.sources}{p.checkedAt ? ` · проверено ${p.checkedAt}` : ''}</p>
-      </Block>
+      {p.checkedAt && <p className="px-4 pt-2 text-sm text-soft">Проверено {p.checkedAt.split('-').reverse().join('.')}</p>}
     </article>
   );
 }

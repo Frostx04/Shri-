@@ -1,6 +1,6 @@
 import type { Place, Photo } from '../data/schema';
 import { categoryMeta } from '../lib/meta';
-import { dishesOf } from '../lib/data';
+import { dishesOf, places } from '../lib/data';
 
 const base = import.meta.env.BASE_URL;
 export const photoUrl = (src: string) => (/^(https?:|blob:|data:)/.test(src) ? src : base + src.replace(/^\//, ''));
@@ -20,9 +20,25 @@ export function Placeholder({ place, size = 'md' }: { place: Pick<Place, 'emoji'
   );
 }
 
+let cache: Map<string, Photo> | null = null;
+/** Обложка кафе — блюдо оттуда; у разных кафе по возможности разные снимки. */
+function covers() {
+  if (cache) return cache;
+  cache = new Map();
+  const used = new Set<string>();
+  for (const p of places) {
+    if (p.category !== 'food' || p.avoid || p.photos.length) continue;
+    const ds = dishesOf(p).filter((d) => d.photos.length);
+    const all = [...ds.map((d) => d.photos[0]), ...ds.flatMap((d) => d.photos.slice(1))];
+    const ph = all.find((x) => !used.has(x.src)) ?? all[0];
+    if (ph) { used.add(ph.src); cache.set(p.id, ph); }
+  }
+  return cache;
+}
+
 export function PlaceThumb({ place, extra, className = '' }: { place: Place; extra?: Photo[]; className?: string }) {
   // У кафе без своих фото показываем блюдо, которое там подают.
-  const photo = place.photos[0] ?? extra?.[0] ?? (place.avoid ? undefined : dishesOf(place).find((d) => d.photos.length)?.photos[0]);
+  const photo = place.photos[0] ?? extra?.[0] ?? covers().get(place.id);
   return (
     <div className={`overflow-hidden ${className}`}>
       {photo ? (

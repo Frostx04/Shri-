@@ -1,13 +1,13 @@
 [
   {
     "id": "south-day",
-    "title": "Юг за один день",
+    "title": "Хумманая и Хирикетия",
     "emoji": "🌊",
     "region": "Юг",
     "summary": "Морской гейзер и бухта Хирикетия — машина на день, ~2,5 ч дороги всего",
     "days": [
       {
-        "title": "Хуммания и Хирикетия",
+        "title": "Хумманая и Хирикетия",
         "emoji": "🌊",
         "mood": "active",
         "doorTeaser": "Гейзер из скал и самая красивая бухта юга",
@@ -20,7 +20,7 @@
           },
           {
             "time": "09:15",
-            "title": "Морской гейзер Хуммания",
+            "title": "Морской гейзер Хумманая",
             "kind": "activity",
             "placeId": "hummanaya",
             "durationMin": 60,
@@ -58,10 +58,10 @@
     "title": "Элла за 2 дня",
     "emoji": "🚂",
     "region": "Горы",
-    "summary": "Мост Девяти арок, Little Adam’s Peak и рассвет на Lipton’s Seat — с ночёвкой в Элле",
+    "summary": "Мост Nine Arch Bridge, Little Adam’s Peak и рассвет на Lipton’s Seat — с ночёвкой в Элле",
     "days": [
       {
-        "title": "Дорога в горы и Nine Arch",
+        "title": "Дорога в горы и Nine Arch Bridge",
         "emoji": "🌉",
         "mood": "travel",
         "doorTeaser": "Чайные холмы и поезд на мосту",

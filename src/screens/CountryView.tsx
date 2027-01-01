@@ -38,18 +38,18 @@ export default function CountryView({ q }: { q: string }) {
       <div className="space-y-2 px-4 pt-3">
         <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
           {(Object.keys(tripTypeMeta) as TT[]).filter((t) => country.some((p) => p.tripType === t)).map((t) => (
-            <button key={t} onClick={() => setTt(tt === t ? null : t)} aria-pressed={tt === t} className={`chip min-h-9 ${tt === t ? 'bg-[var(--accent)] text-white' : ''}`}>
+            <button key={t} onClick={() => setTt(tt === t ? null : t)} aria-pressed={tt === t} className={`chip min-h-11 ${tt === t ? 'bg-[var(--accent)] text-[var(--on-accent)]' : ''}`}>
               {tripTypeMeta[t].emoji} {tripTypeMeta[t].label}
             </button>
           ))}
-          <button onClick={() => setWishOnly(!wishOnly)} aria-pressed={wishOnly} className={`chip min-h-9 ${wishOnly ? 'bg-[var(--color-coral)] text-white' : ''}`}><Heart size={14} /> Вишлист</button>
+          <button onClick={() => setWishOnly(!wishOnly)} aria-pressed={wishOnly} className={`chip min-h-11 ${wishOnly ? 'bg-[var(--color-coral)] text-white' : ''}`}><Heart size={14} /> Вишлист</button>
         </div>
       </div>
 
       {itineraries.length > 0 && !ql && (
         <section className="px-4 pt-4">
           <h2 className="mb-2 text-xl">🗺️ Мини-маршруты</h2>
-          <div className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          <div className="-mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
             {itineraries.map((it) => (
               <Link key={it.id} to={`/itinerary/${it.id}`} className="card w-60 shrink-0 snap-start overflow-hidden">
                 <div className="relative h-28 bg-surface-2">

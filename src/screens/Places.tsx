@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import type { Place, Category, Tier } from '../data/schema';
 import { places, daysForPlace, hotel, info, dishesOf } from '../lib/data';
 import { categoryMeta, tierMeta, stomachMeta } from '../lib/meta';
+import { useSession } from '../lib/session';
 import { haversineKm } from '../lib/geo';
 import { formatShort } from '../lib/time';
 import { formatSum, lkrToUzs, medianLkr } from '../lib/money';
@@ -19,6 +20,12 @@ export function distanceFromHotel(p: Place): number {
   if (p.distanceKm != null) return p.distanceKm;
   if (p.coords && hotel.coords) return haversineKm(hotel.coords, p.coords) * 1.3; // дорога ~ +30% к прямой
   return Infinity;
+}
+
+/** Сравнение по расстоянию: места без точки — в конец (Infinity − Infinity дал бы NaN и сломал сортировку). */
+export function byDistance(a: Place, b: Place): number {
+  const x = distanceFromHotel(a), y = distanceFromHotel(b);
+  return x === y ? 0 : x - y;
 }
 
 function firstDay(p: Place) {
@@ -58,10 +65,10 @@ const cats = Object.keys(categoryMeta) as Category[];
 export default function Places() {
   const [sp, setSp] = useSearchParams();
   const view = (sp.get('view') ?? 'trip') as 'trip' | 'food' | 'country';
-  const [q, setQ] = useState('');
-  const [cat, setCat] = useState<Category | null>(null);
-  const [tier, setTier] = useState<Tier | null>(null);
-  const [sort, setSort] = useState<Sort>('day');
+  const [q, setQ] = useSession('q', '');
+  const [cat, setCat] = useSession<Category | null>('cat', null);
+  const [tier, setTier] = useSession<Tier | null>('tier', null);
+  const [sort, setSort] = useSession<Sort>('sort', 'day');
 
   const list = useMemo(() => {
     const ql = q.trim().toLowerCase();
@@ -71,8 +78,8 @@ export default function Places() {
     if (ql) l = l.filter((p) => [p.name, p.nameLocal, p.region, p.cuisine, ...p.why].join(' ').toLowerCase().includes(ql));
     const cmp: Record<Sort, (a: Place, b: Place) => number> = {
       day: (a, b) => firstDay(a).localeCompare(firstDay(b)) || tierMeta[a.tier].order - tierMeta[b.tier].order,
-      tier: (a, b) => tierMeta[a.tier].order - tierMeta[b.tier].order || distanceFromHotel(a) - distanceFromHotel(b),
-      distance: (a, b) => distanceFromHotel(a) - distanceFromHotel(b),
+      tier: (a, b) => tierMeta[a.tier].order - tierMeta[b.tier].order || byDistance(a, b),
+      distance: (a, b) => byDistance(a, b),
     };
     return [...l].sort(cmp[sort]);
   }, [q, cat, tier, sort]);
@@ -136,7 +143,7 @@ export default function Places() {
       </ul>
       {avoid.length > 0 && (
         <section className="mx-4 mt-6 rounded-[18px] border-2 border-[#e05a5a] bg-[#e05a5a]/8 p-3">
-          <h2 className="mb-2 text-lg text-[#c23a3a]">⛔ Не идём</h2>
+          <h2 className="mb-2 text-lg text-[#c23a3a] dark:text-[#ff9a9a]">⛔ Не идём</h2>
           <ul className="space-y-2">
             {avoid.map((p) => (
               <li key={p.id}><PlaceRow p={p} right={<StomachBadge stomach="avoid" />} /></li>

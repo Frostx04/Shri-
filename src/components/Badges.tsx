@@ -14,7 +14,7 @@ export function StomachBadge({ stomach }: { stomach?: Place['stomach'] }) {
 export function CategoryBadge({ category }: { category: Place['category'] }) {
   const m = categoryMeta[category];
   return (
-    <span className="chip" style={{ background: m.color + '22', color: m.color }}>
+    <span className="chip" style={{ background: m.color + '2e' }}>
       {m.emoji} {m.label}
     </span>
   );

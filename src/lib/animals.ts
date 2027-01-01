@@ -37,7 +37,7 @@ export function starOfDay(date: string): Animal {
 }
 
 export const chanceMeta: Record<Animal['chance'], { label: string; className: string }> = {
-  high: { label: 'точно увидим', className: 'bg-[#d5efe0] text-[#1f5b36] dark:bg-[#1f4630] dark:text-[#b4e6c7]' },
+  high: { label: 'скорее всего увидим', className: 'bg-[#d5efe0] text-[#1f5b36] dark:bg-[#1f4630] dark:text-[#b4e6c7]' },
   medium: { label: 'если повезёт', className: 'bg-[#fff0c2] text-[#6b4d00] dark:bg-[#4d3d10] dark:text-[#ffe08a]' },
   low: { label: 'редкость', className: 'bg-[#f1e1f7] text-[#5f2d78] dark:bg-[#3c2348] dark:text-[#e4c3f2]' },
 };

@@ -50,7 +50,7 @@ export function OfflineSection() {
         {!online && <p className="rounded-xl bg-[#fff4d1] p-2 text-sm text-[#5c4300]">Сейчас нет сети — скачать не получится.</p>}
         <div>
           <p className="flex items-center gap-2 font-bold"><Map size={18} className="text-accent" /> Карта района</p>
-          <p className="text-sm text-soft">Галле — Матара — Удавалаве, ~{tiles.length} тайлов, ≈{fmtMb(tiles.length * AVG_TILE_KB * 1024)}. Уже в кеше: {cachedTiles}.</p>
+          <p className="text-sm text-soft">Галле — Матара — Удавалаве, ≈{fmtMb(tiles.length * AVG_TILE_KB * 1024)}. Скачано {Math.min(100, Math.round((cachedTiles / tiles.length) * 100))}%.</p>
           {tp ? <Bar p={tp} /> : (
             <button className="btn mt-2 w-full" disabled={!online} onClick={() => run('tiles')}><Download size={18} /> Скачать карту района</button>
           )}
@@ -58,7 +58,7 @@ export function OfflineSection() {
         </div>
         <div>
           <p className="flex items-center gap-2 font-bold"><Download size={18} className="text-accent" /> Фото мест и маршруты</p>
-          <p className="text-sm text-soft">Превью кешируются всегда; большие фото — при открытии. Кнопка скачает всё ({photos.length} файлов).</p>
+          <p className="text-sm text-soft">Маленькие фото уже в телефоне. Кнопка скачает и большие ({photos.length}).</p>
           {pp ? <Bar p={pp} /> : <button className="btn mt-2 w-full" disabled={!online} onClick={() => run('photos')}><Download size={18} /> Скачать всё для офлайна</button>}
         </div>
         <p className="flex items-start gap-2 text-sm text-soft">

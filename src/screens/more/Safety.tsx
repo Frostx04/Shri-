@@ -20,14 +20,14 @@ export default function Safety() {
         </ul>
       </Section>
       <Section title="Куда не едем" icon={<Ban size={20} className="text-[#c23a3a]" />}>
-        <p className="mb-2 text-sm text-soft">Животные без жестокости — эти варианты не предлагаем.</p>
+        <p className="mb-2 text-sm text-soft">Там животных мучают или туристов обманывают, поэтому не едем.</p>
         <ul className="card divide-y divide-[var(--line)]">{stripPriceList(info.dontGo).map((r) => <li key={r} className="flex gap-2 p-3"><span aria-hidden>⛔</span>{r}</li>)}</ul>
       </Section>
       <Section title="Чёрный список номеров" icon={<PhoneOff size={20} className="text-[#c23a3a]" />}>
         <ul className="space-y-2">
           {info.blacklist.map((b) => (
             <li key={b.phone} className="rounded-2xl border-2 border-[#e05a5a] bg-[#e05a5a]/8 p-3">
-              <p className="font-mono font-bold text-[#c23a3a]">{b.phone}</p>
+              <p className="font-mono font-bold text-[#c23a3a] dark:text-[#ff9a9a]">{b.phone}</p>
               <p className="text-sm">{b.why.replace(/\s*(~?\$\s?\d[\d\s]*|\d[\d\s]*\s?₨)/g, "")}</p>
             </li>
           ))}

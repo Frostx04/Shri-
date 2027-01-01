@@ -34,7 +34,7 @@ export function SyncSection() {
   const share = async () => {
     const link = await exportLink();
     if (navigator.share) { try { await navigator.share({ title: 'Прогресс поездки', url: link }); return; } catch { /* отмена */ } }
-    setMsg((await copyText(link)) ? 'Ссылка скопирована — отправьте её на второй телефон' : link);
+    setMsg((await copyText(link)) ? 'Ссылка скопирована, осталось отправить её на второй телефон' : link);
   };
 
   return (
@@ -43,7 +43,7 @@ export function SyncSection() {
         <div className="card space-y-3 p-4">
           {syncAvailable ? (
             <>
-              <p className="text-sm text-soft">Общий «код поездки» на обоих телефонах — и галочки, оценки, заметки, траты и брони совпадут. Свои фото остаются на телефоне.</p>
+              <p className="text-sm text-soft">Общий «код поездки» на обоих телефонах — и галочки, оценки, заметки и брони совпадут. Свои фото остаются на телефоне.</p>
               <div className="flex gap-2">
                 <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="код поездки" aria-label="Код поездки" autoCapitalize="none" spellCheck={false}
                   className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface-2 px-3 font-mono" />
