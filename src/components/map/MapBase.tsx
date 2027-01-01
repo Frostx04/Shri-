@@ -2,6 +2,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import { useEffect, type ReactNode } from 'react';
+import { useOnline } from '../OfflineBanner';
 import type { Place } from '../../data/schema';
 import { categoryMeta, tierMeta } from '../../lib/meta';
 
@@ -12,10 +13,12 @@ export const MIRISSA: [number, number] = [5.9484, 80.4587];
 export function MapBase({ children, center = MIRISSA, zoom = 12, className = '', bounds }: {
   children?: ReactNode; center?: [number, number]; zoom?: number; className?: string; bounds?: [number, number][];
 }) {
+  const online = useOnline();
   return (
     <MapContainer center={center} zoom={zoom} className={className} zoomControl={false} attributionControl
       style={{ background: 'var(--surface-2)' }}>
-      <TileLayer url={TILE_URL} attribution={ATTRIBUTION} maxZoom={18} />
+      {/* Без сети есть масштабы до 16-го: дальше растягиваем их, а не показываем пустоту. */}
+      <TileLayer key={String(online)} crossOrigin="anonymous" url={TILE_URL} attribution={ATTRIBUTION} maxZoom={18} maxNativeZoom={online ? 18 : 16} />
       {bounds && bounds.length > 0 && <FitBounds bounds={bounds} />}
       {children}
     </MapContainer>

@@ -1,6 +1,10 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CalendarHeart, Sun, Map, MapPin, Menu, PawPrint } from 'lucide-react';
 import { useEffect } from 'react';
+import { useSettings } from '../lib/settings';
+import { saveFailed, useStoreVersion } from '../lib/store';
+import { formatDayRu } from '../lib/time';
+import { Boundary } from './Boundary';
 import { OfflineBanner } from './OfflineBanner';
 
 const left = [
@@ -26,6 +30,8 @@ function Tab({ to, label, icon: Icon, end }: (typeof left)[number]) {
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const { settings, update } = useSettings();
+  useStoreVersion();
   useEffect(() => {
     if (!pathname.startsWith('/map')) window.scrollTo(0, 0);
   }, [pathname]);
@@ -33,8 +39,14 @@ export default function Layout() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-xl flex-col">
       <OfflineBanner />
+      {saveFailed() && <p className="bg-[#c23a3a] px-3 py-1.5 text-center text-sm font-semibold text-white" role="alert">Отметки не сохраняются: в телефоне мало места</p>}
+      {settings.devDate && (
+        <button onClick={() => update({ devDate: null })} className="safe-top-tight min-h-11 bg-[#fff3c4] px-3 text-sm font-semibold text-[#6b4d00]">
+          Показываем {formatDayRu(settings.devDate)} · вернуть настоящую дату
+        </button>
+      )}
       <main className="flex-1 pb-28">
-        <Outlet />
+        <Boundary key={pathname}><Outlet /></Boundary>
       </main>
       <nav aria-label="Основная навигация" className="safe-bottom fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-[var(--surface)] shadow-[0_-4px_16px_rgba(0,0,0,.08)]">
         <ul className="mx-auto flex max-w-xl items-stretch">

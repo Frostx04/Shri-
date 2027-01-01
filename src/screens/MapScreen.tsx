@@ -1,12 +1,13 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
+import { SafeSuspense } from '../components/Boundary';
 import { PageHeader } from '../components/ui';
 
 const MapView = lazy(() => import('../components/map/MapView'));
 
 export default function MapScreen() {
   return (
-    <Suspense fallback={<PageHeader title="Карта" subtitle="Загружаем…" />}>
+    <SafeSuspense fallback={<PageHeader title="Карта" subtitle="Загружаем…" />}>
       <MapView />
-    </Suspense>
+    </SafeSuspense>
   );
 }

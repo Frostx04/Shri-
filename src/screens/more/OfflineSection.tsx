@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Map, Check, HardDrive } from 'lucide-react';
 import { Section } from '../../components/ui';
-import { tileList, photoList, routeList, prefetch, cachedCount, storageInfo, fmtMb, AVG_TILE_KB, type Progress } from '../../lib/offline';
+import { tileList, photoList, routeList, prefetch, cachedCount, TILE_CACHE, storageInfo, fmtMb, AVG_TILE_KB, type Progress } from '../../lib/offline';
 import { photoStats } from '../../lib/photos';
 
 function Bar({ p }: { p: Progress }) {
@@ -12,6 +12,20 @@ function Bar({ p }: { p: Progress }) {
       </div>
       <p className="mt-1 text-sm text-soft">{p.done} из {p.total} · {fmtMb(p.bytes)}{p.failed ? ` · не скачалось: ${p.failed}` : ''}</p>
     </div>
+  );
+}
+
+/** Кнопка → полоса → «Готово» или «Докачать», если часть файлов не пришла. */
+function Load({ p, label, online, onRun }: { p: Progress | null; label: string; online: boolean; onRun: () => void }) {
+  const end = p && p.done === p.total;
+  return (
+    <>
+      {p && <Bar p={p} />}
+      {end && !p.failed && <p className="mt-1 flex items-center gap-1 text-sm font-bold text-accent"><Check size={16} /> Готово</p>}
+      {(!p || (end && p.failed > 0)) && (
+        <button className="btn mt-2 w-full" disabled={!online} onClick={onRun}><Download size={18} /> {p ? `Докачать (${p.failed})` : label}</button>
+      )}
+    </>
   );
 }
 
@@ -26,7 +40,7 @@ export function OfflineSection() {
   const [online, setOnline] = useState(navigator.onLine);
 
   const refresh = async () => {
-    setCachedTiles(await cachedCount('osm-tiles'));
+    setCachedTiles(await cachedCount(TILE_CACHE, tiles));
     setInfo(await storageInfo());
     setOwn(await photoStats());
   };
@@ -39,7 +53,7 @@ export function OfflineSection() {
 
   const run = async (kind: 'tiles' | 'photos') => {
     await navigator.storage?.persist?.().catch(() => false);
-    if (kind === 'tiles') await prefetch('osm-tiles', tiles, setTp, { concurrency: 2 });
+    if (kind === 'tiles') await prefetch(TILE_CACHE, tiles, setTp, { concurrency: 2 });
     else await prefetch('photos', photos, setPp, { concurrency: 4 });
     refresh();
   };
@@ -51,15 +65,12 @@ export function OfflineSection() {
         <div>
           <p className="flex items-center gap-2 font-bold"><Map size={18} className="text-accent" /> Карта района</p>
           <p className="text-sm text-soft">Галле — Матара — Удавалаве, ≈{fmtMb(tiles.length * AVG_TILE_KB * 1024)}. Скачано {Math.min(100, Math.round((cachedTiles / tiles.length) * 100))}%.</p>
-          {tp ? <Bar p={tp} /> : (
-            <button className="btn mt-2 w-full" disabled={!online} onClick={() => run('tiles')}><Download size={18} /> Скачать карту района</button>
-          )}
-          {tp && tp.done === tp.total && <p className="mt-1 flex items-center gap-1 text-sm font-bold text-[var(--color-jungle)]"><Check size={16} /> Готово</p>}
+          <Load p={tp} label="Скачать карту района" online={online} onRun={() => run('tiles')} />
         </div>
         <div>
-          <p className="flex items-center gap-2 font-bold"><Download size={18} className="text-accent" /> Фото мест и маршруты</p>
+          <p className="flex items-center gap-2 font-bold"><Download size={18} className="text-accent" /> Фото мест, блюд и маршруты</p>
           <p className="text-sm text-soft">Маленькие фото уже в телефоне. Кнопка скачает и большие ({photos.length}).</p>
-          {pp ? <Bar p={pp} /> : <button className="btn mt-2 w-full" disabled={!online} onClick={() => run('photos')}><Download size={18} /> Скачать всё для офлайна</button>}
+          <Load p={pp} label="Скачать фото и маршруты" online={online} onRun={() => run('photos')} />
         </div>
         <p className="flex items-start gap-2 text-sm text-soft">
           <HardDrive size={16} className="mt-0.5 shrink-0" />

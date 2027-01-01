@@ -40,7 +40,7 @@ function Cover({ p, className = '', big }: { p: Place; className?: string; big?:
   // Для больших карточек — полное фото: превью 400 px на экране с DPR 3 выглядит мыльным.
   return (
     <div className={`overflow-hidden ${className}`}>
-      {ph ? <img src={photoUrl(big ? ph.src : ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Placeholder place={p} size="md" />}
+      {ph ? <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(big ? ph.src : ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-full w-full object-cover" /> : <Placeholder place={p} size="md" />}
     </div>
   );
 }

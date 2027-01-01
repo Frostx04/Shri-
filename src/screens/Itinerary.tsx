@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
+import { SafeSuspense } from '../components/Boundary';
 import { Link, useParams } from 'react-router-dom';
 import { itineraries, getPlace } from '../lib/data';
 import { transportMeta, categoryMeta } from '../lib/meta';
@@ -23,9 +24,9 @@ export default function Itinerary() {
         return (
           <section key={di} className="mb-6">
             <h2 className="px-4 pb-2 text-xl">День {di + 1}: {d.emoji} {d.title}</h2>
-            <Suspense fallback={<div className="h-[34dvh] animate-pulse bg-surface-2" />}>
+            <SafeSuspense fallback={<div className="h-[34dvh] animate-pulse bg-surface-2" />}>
               <DayMap day={d} routeKey={`it-${it.id}-${di + 1}`} className="h-[34dvh] w-full" />
-            </Suspense>
+            </SafeSuspense>
             {d.backupNote && <p className="mx-4 mt-3 rounded-2xl bg-[#fff4d1] p-3 text-sm text-[#5c4300] dark:bg-[#3a3015] dark:text-[#f7e2a6]">{d.backupNote}</p>}
             <ol className="mt-3 space-y-2 px-4">
               {d.steps.map((s, i) => {

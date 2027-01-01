@@ -28,6 +28,11 @@ export function deviceId(): string {
   }
 }
 
+let saveError = false;
+/** Не удалось записать в память телефона — предупреждаем, иначе отметка молча пропадёт после перезапуска. */
+export const saveFailed = () => saveError;
+function onSaveError() { saveError = true; emit(); }
+
 function emit() {
   version++;
   listeners.forEach((l) => l());
@@ -51,9 +56,9 @@ export function get<T>(key: string): T | undefined {
 
 /** Записать значение (null/undefined = удалить, но оставить «надгробие» для синхронизации). */
 export function set<T>(key: string, value: T | null | undefined, opts: { t?: number; d?: string; silent?: boolean } = {}) {
-  const e: Entry = { v: value ?? null, t: opts.t ?? Date.now(), d: opts.d ?? deviceId() };
+  const e: Entry = { v: value ?? null, t: opts.t ?? Math.max(Date.now(), (data.get(key)?.t ?? 0) + 1), d: opts.d ?? deviceId() };
   data.set(key, e);
-  if (idb) idbSet(key, e, idb).catch(() => {});
+  if (idb) idbSet(key, e, idb).catch(onSaveError);
   emit();
   if (!opts.silent) changeHooks.forEach((h) => h(key, e));
 }
@@ -65,7 +70,7 @@ export function merge(incoming: Record<string, Entry>): number {
     const cur = data.get(k);
     if (!cur || e.t > cur.t) {
       data.set(k, e);
-      if (idb) idbSet(k, e, idb).catch(() => {});
+      if (idb) idbSet(k, e, idb).catch(onSaveError);
       n++;
     }
   }
@@ -118,7 +123,8 @@ export const K = {
   bring: (placeId: string, i: number) => `bring:${placeId}:${i}`,
   booking: (placeId: string) => `booking:${placeId}`,           // BookingStatus
   expense: (id: string) => `expense:${id}`,                     // Expense
-  menu: (placeId: string) => `menu:${placeId}`,                 // MenuItem[]
+  menu: (placeId: string) => `menu:${placeId}`,                 // MenuItem[] — старый формат одним списком
+  menuItem: (placeId: string, id: string) => `menu:${placeId}:${id}`, // MenuItem — по записи на блюдо, чтобы два телефона не затирали друг друга
   wish: (placeId: string) => `wish:${placeId}`,                 // true
   addTo: (placeId: string) => `addto:${placeId}`,               // date
   opened: (date: string) => `opened:${date}`,                   // true — дверка открыта, конфетти уже было

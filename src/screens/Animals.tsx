@@ -35,7 +35,7 @@ function FamilyTile({ f, big }: { f: Family; big?: boolean }) {
   return (
     <Link to={`/animals/${f}`} className={`relative block overflow-hidden rounded-[22px] text-white shadow-md active:scale-[0.98] transition-transform ${big ? 'col-span-2 aspect-[16/9]' : 'aspect-[4/5]'}`}
       style={{ background: m.color }} aria-label={`${m.label}: ${seen} из ${list.length}`}>
-      {c && <img src={photoUrl(c.photos[0].src)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+      {c && <img data-thumb={c.photos[0].thumb && photoUrl(c.photos[0].thumb)} src={photoUrl(c.photos[0].src)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
       <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 35%, ${m.color}ee 88%)` }} />
       <span className="absolute left-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-2xl shadow">{m.emoji}</span>
       {seen > 0 && <span className="absolute right-3 top-3 rounded-full bg-[var(--color-jungle)] px-2 py-0.5 text-sm font-extrabold">✓ {seen}</span>}
@@ -142,7 +142,7 @@ export function AnimalFamily() {
   return (
     <div className="pb-6">
       <header className="safe-top relative overflow-hidden px-4 pb-6 pt-4 text-white" style={{ background: m.color }}>
-        {c && <img src={photoUrl(c.photos[0].src)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+        {c && <img data-thumb={c.photos[0].thumb && photoUrl(c.photos[0].thumb)} src={photoUrl(c.photos[0].src)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
         <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${m.color}55, ${m.color}f0)` }} />
         <div className="relative">
           <button onClick={() => nav('/animals')} className="-ml-2 grid h-11 w-11 place-items-center rounded-full bg-black/20" aria-label="Ко всем зверушкам"><ChevronLeft size={26} /></button>

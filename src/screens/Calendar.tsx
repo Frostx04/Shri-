@@ -17,7 +17,7 @@ import { AnimalScale } from '../components/AnimalScale';
 import { tripAnimals, seenCount } from '../lib/animals';
 import { aheadPlaces, highlights, HighlightCard } from './Ahead';
 import { allBookings, urgency } from '../lib/bookings';
-import { tileList, photoList, routeList, cachedCount } from '../lib/offline';
+import { tileList, photoList, routeList, cachedCount, TILE_CACHE } from '../lib/offline';
 import type { BookingStatus } from '../lib/store';
 
 const { start, end } = info.trip;
@@ -94,8 +94,9 @@ function OfflineReady() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const need = tileList().length + photoList().length + routeList().length;
-      const have = (await cachedCount('osm-tiles')) + (await cachedCount('photos'));
+      const tiles = tileList(), files = [...photoList(), ...routeList()];
+      const need = tiles.length + files.length;
+      const have = (await cachedCount(TILE_CACHE, tiles)) + (await cachedCount('photos', files));
       if (alive) setPct(Math.min(100, Math.round((have / Math.max(1, need)) * 100)));
     })().catch(() => {});
     return () => { alive = false; };

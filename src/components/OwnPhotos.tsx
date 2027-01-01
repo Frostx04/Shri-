@@ -32,14 +32,16 @@ export function OwnPhotos({ placeId }: { placeId: string }) {
   const photos = useOwnPhotos([placeId]);
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(0);
   return (
     <div className="space-y-2">
       {photos.length > 0 && <PhotoGrid photos={photos} onDelete={deletePhoto} />}
       <input ref={input} type="file" accept="image/*" multiple hidden
-        onChange={async (e) => { if (e.target.files?.length) { setBusy(true); try { await addPhotos(placeId, e.target.files); } finally { setBusy(false); e.target.value = ''; } } }} />
+        onChange={async (e) => { if (e.target.files?.length) { setBusy(true); try { setFailed(await addPhotos(placeId, e.target.files)); } finally { setBusy(false); e.target.value = ''; } } }} />
       <button className="btn w-full" onClick={() => input.current?.click()} disabled={busy}>
         <ImagePlus size={18} /> {busy ? 'Сжимаем…' : 'Добавить своё фото'}
       </button>
+      {failed > 0 && <p className="text-sm font-semibold text-[#c23a3a] dark:text-[#ff9a9a]" role="alert">Не удалось добавить: {failed}. Проверьте файл и место в телефоне.</p>}
     </div>
   );
 }

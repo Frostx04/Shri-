@@ -27,6 +27,7 @@ function headers(code: string): HeadersInit {
 
 const LAST_PULL = 'sl-last-pull';
 const PENDING = 'sl-pending';
+const FULL = 'sl-full-pushed';
 const ls = {
   get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* */ } },
@@ -67,10 +68,12 @@ export async function syncNow(code: string, full = false) {
   inFlight = true;
   setState({ status: 'syncing', error: undefined });
   try {
-    const sent = [...pending()];
-    const pushed = await push(code, full ? undefined : sent);
+    const all = full || !ls.get(FULL + code); // пока первая полная отправка не удалась — повторяем её
+    const sent = new Map([...pending()].map((k) => [k, dump()[k]?.t]));
+    const pushed = await push(code, all ? undefined : [...sent.keys()]);
+    if (all) ls.set(FULL + code, '1');
     // Убираем из очереди только отправленное: правки, сделанные во время запроса, остаются.
-    const left = pending(); sent.forEach((k) => left.delete(k)); savePending(left);
+    const now = dump(), left = pending(); sent.forEach((t, k) => { if (now[k]?.t === t) left.delete(k); }); savePending(left);
     const pulled = await pull(code);
     setState({ status: 'idle', lastSync: Date.now(), pulled, pushed });
   } catch (e) {
@@ -83,7 +86,7 @@ export async function syncNow(code: string, full = false) {
 /** После «Сбросить прогресс»: забыть очередь и метки загрузки, чтобы данные снова скачались с сервера. */
 export function resetSyncMarks() {
   try {
-    for (const k of Object.keys(localStorage)) if (k === PENDING || k.startsWith(LAST_PULL)) localStorage.removeItem(k);
+    for (const k of Object.keys(localStorage)) if (k === PENDING || k.startsWith(LAST_PULL) || k.startsWith(FULL)) localStorage.removeItem(k);
   } catch { /* */ }
 }
 
@@ -104,7 +107,7 @@ export function startSync(code: string) {
   const iv = setInterval(tick, 30_000);
   addEventListener('online', tick);
   document.addEventListener('visibilitychange', tick);
-  syncNow(code, !ls.get(LAST_PULL + code));
+  syncNow(code);
   stop = () => { off(); clearInterval(iv); clearTimeout(t); removeEventListener('online', tick); document.removeEventListener('visibilitychange', tick); };
 }
 

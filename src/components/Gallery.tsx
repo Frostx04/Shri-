@@ -19,7 +19,7 @@ export function Gallery({ place, extra = [] }: { place: Place; extra?: Photo[] }
       >
         {photos.map((ph, k) => (
           <figure key={k} className="relative h-full w-full shrink-0 snap-center">
-            <img src={photoUrl(ph.src)} alt={place.name} className="h-full w-full object-cover" loading={k ? 'lazy' : 'eager'} />
+            <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(ph.src)} alt={place.name} className="h-full w-full object-cover" loading={k ? 'lazy' : 'eager'} />
             <figcaption style={{ top: 'calc(env(safe-area-inset-top) + 0.75rem)' }} className="absolute right-3 max-w-[72%] truncate rounded-lg bg-black/45 px-2 py-0.5 text-[0.65rem] text-white">
               {dishes[k] && <b>{dishes[k].name}, пример блюда · </b>}
               {ph.provider === 'own' ? 'наше фото' : `© ${ph.author} · ${ph.license}${ph.provider === 'inaturalist' ? ' · iNaturalist' : ph.provider === 'openverse' ? ' · Flickr' : ph.provider === 'wikimedia' ? ' · Wikimedia' : ''}`}

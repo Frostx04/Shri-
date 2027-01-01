@@ -5,10 +5,22 @@
  * Тайлы OSM: правила tile.openstreetmap.org запрещают массовое скачивание, поэтому качаем
  * умеренно: обзор района (z9–13) + детальные зумы (14–16) только вокруг отеля и мест из плана.
  */
-import { places, plannedPlaceIds, getPlace, hotel, animals } from './data';
+import { places, plannedPlaceIds, getPlace, hotel, animals, dishes } from './data';
 import { routeFileName } from './routes';
 
 export const TILE_URL = (z: number, x: number, y: number) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+export const TILE_CACHE = 'osm-tiles-2';
+/** Раньше обычный просмотр клал в кеш «непрозрачные» ответы, они раздувают хранилище. Переносим только нормальные тайлы. */
+export async function migrateTiles() {
+  if (!('caches' in window) || !(await caches.has('osm-tiles'))) return;
+  const from = await caches.open('osm-tiles'), to = await caches.open(TILE_CACHE);
+  for (const req of await from.keys()) {
+    const res = await from.match(req);
+    if (res?.ok && res.type !== 'opaque') await to.put(req.url, res);
+  }
+  await caches.delete('osm-tiles');
+}
+
 /** Район: Галле — Матара — Удавалаве — Синхараджа. */
 export const AREA_BBOX = { south: 5.9, west: 80.15, north: 6.5, east: 80.95 };
 
@@ -49,7 +61,8 @@ export const AVG_TILE_KB = 18;
 export function photoList(): string[] {
   const base = import.meta.env.BASE_URL;
   const urls = new Set<string>();
-  for (const p of [...places, ...animals]) for (const ph of p.photos) { urls.add(base + ph.src); if (ph.thumb) urls.add(base + ph.thumb); }
+  // Превью уже лежат в самом приложении, докачиваем только большие.
+  for (const p of [...places, ...animals, ...dishes]) for (const ph of p.photos) urls.add(base + ph.src);
   return [...urls];
 }
 
@@ -88,9 +101,11 @@ export async function prefetch(cacheName: string, urls: string[], onProgress: (p
   return p;
 }
 
-export async function cachedCount(cacheName: string): Promise<number> {
+/** Сколько адресов из списка уже лежит в кеше. */
+export async function cachedCount(cacheName: string, urls: string[]): Promise<number> {
   if (!('caches' in window)) return 0;
-  return (await (await caches.open(cacheName)).keys()).length;
+  const have = new Set((await (await caches.open(cacheName)).keys()).map((r) => r.url));
+  return urls.filter((u) => have.has(new URL(u, location.href).href)).length;
 }
 
 export async function storageInfo() {

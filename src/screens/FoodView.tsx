@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, useMemo, useState } from 'react';
+import { SafeSuspense } from '../components/Boundary';
 import { Map as MapIcon, List, ExternalLink } from 'lucide-react';
 import { gmapsSearch } from '../lib/links';
 
@@ -84,7 +85,7 @@ function CafesView({ q }: { q: string }) {
       </div>
       {mode === 'map' && (
         <div className="mt-3 border-y border-line">
-          <Suspense fallback={<div className="h-[52dvh] animate-pulse bg-surface-2" />}><FoodMap list={list} /></Suspense>
+          <SafeSuspense fallback={<div className="h-[52dvh] animate-pulse bg-surface-2" />}><FoodMap list={list} /></SafeSuspense>
         </div>
       )}
       {mode === 'map' && list.some((p) => !p.coords && !p.avoid) && (

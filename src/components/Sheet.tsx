@@ -20,6 +20,19 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
     return () => { removeEventListener('keydown', k); document.body.style.overflow = prevOverflow; };
   }, [open]);
 
+  // «Назад» закрывает шторку, а не уводит с экрана.
+  useEffect(() => {
+    if (!open) return;
+    const id = Math.random().toString(36).slice(2);
+    history.pushState({ ...history.state, sheet: id }, '');
+    const pop = () => { if (history.state?.sheet !== id) closeRef.current(); };
+    addEventListener('popstate', pop);
+    return () => {
+      removeEventListener('popstate', pop);
+      if (history.state?.sheet === id) history.back(); // закрыли кнопкой — убираем свою запись из истории
+    };
+  }, [open]);
+
   // Свайп вниз: обычные (не пассивные) обработчики, чтобы можно было остановить «резинку» iOS.
   useEffect(() => {
     const el = ref.current;

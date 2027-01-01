@@ -27,14 +27,19 @@ export async function compressImage(file: Blob, max = 1600, quality = 0.82): Pro
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('toBlob'))), 'image/jpeg', quality));
 }
 
-export async function addPhotos(placeId: string, files: FileList | File[]) {
-  if (!store) return;
+/** Возвращает, сколько файлов не удалось добавить. */
+export async function addPhotos(placeId: string, files: FileList | File[]): Promise<number> {
+  if (!store) return files.length;
+  let failed = 0;
   for (const f of Array.from(files)) {
-    const blob = await compressImage(f);
-    const id = `${placeId}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-    await set(id, { blob, at: Date.now() } satisfies Stored, store);
+    try {
+      const blob = await compressImage(f);
+      const id = `${placeId}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      await set(id, { blob, at: Date.now() } satisfies Stored, store);
+    } catch { failed++; }
   }
   bump();
+  return failed;
 }
 
 export async function deletePhoto(id: string) {

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { CalendarCheck, ShieldAlert, Siren, MessageSquareText, Settings as SettingsIcon, Camera, ChevronRight, RefreshCw } from 'lucide-react';
 import { PageHeader } from '../components/ui';
@@ -26,17 +27,20 @@ export const moreRoutes: { path: string; element: React.ReactNode }[] = [
   { path: 'emergency', element: <Emergency /> },
 ];
 
-/** Принудительное обновление: сбросить сохранённую копию приложения (прогресс, фото и карта остаются) и перезагрузить. */
-async function forceUpdate() {
+/** Проверить новую версию. Сохранённую копию не трогаем: без сети приложение должно открываться. */
+async function checkUpdate(): Promise<string> {
   try {
-    const regs = (await navigator.serviceWorker?.getRegistrations()) ?? [];
-    await Promise.all(regs.map((r) => r.unregister()));
-    if ('caches' in window) for (const k of await caches.keys()) if (k !== 'photos' && k !== 'osm-tiles') await caches.delete(k);
-  } catch { /* перезагрузим в любом случае */ }
-  location.replace(location.pathname + '?u=' + Date.now() + location.hash);
+    const res = await fetch(`${import.meta.env.BASE_URL}sw.js`, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(String(res.status));
+  } catch { return 'Нет сети, обновимся позже'; }
+  const reg = await navigator.serviceWorker?.getRegistration();
+  if (!reg) { location.reload(); return 'Перезагружаем…'; }
+  try { await reg.update(); } catch { return 'Не получилось, попробуйте позже'; }
+  return reg.installing || reg.waiting ? 'Скачиваем новую версию, приложение перезапустится само' : 'У вас последняя версия';
 }
 
 function Menu() {
+  const [msg, setMsg] = useState('');
   return (
     <div>
       <PageHeader title="Ещё" />
@@ -51,7 +55,7 @@ function Menu() {
           </li>
         ))}
       </ul>
-      <div className="mx-4 mt-4"><button className="btn w-full" onClick={forceUpdate}><RefreshCw size={18} /> Обновить приложение</button></div>
+      <div className="mx-4 mt-4"><button className="btn w-full" onClick={async () => { setMsg('Проверяем…'); setMsg(await checkUpdate()); }}><RefreshCw size={18} /> Обновить приложение</button>{msg && <p className="mt-2 text-center font-semibold" role="status">{msg}</p>}</div>
       <p className="mt-2 text-center text-sm text-soft">Версия от {new Date(__BUILD_TIME__).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} · обновляется сама</p>
     </div>
   );

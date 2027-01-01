@@ -41,7 +41,7 @@ function AnimalDetails({ a, placeHint }: { a: Animal; placeHint?: string }) {
   return (
     <div className="space-y-3">
       <div className="-mx-4 -mt-2 aspect-[4/3] overflow-hidden">
-        {ph ? <img src={photoUrl(ph.src)} alt={a.name} className="h-full w-full object-cover" /> : <AnimalPhoto a={a} className="h-full w-full" />}
+        {ph ? <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(ph.src)} alt={a.name} className="h-full w-full object-cover" /> : <AnimalPhoto a={a} className="h-full w-full" />}
       </div>
       {ph && <p className="-mt-2 truncate text-[0.7rem] text-soft">© {ph.author} · {ph.license} · {PROVIDER[ph.provider ?? 'wikimedia'] ?? ''}</p>}
       <div>

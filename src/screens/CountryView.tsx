@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, useMemo, useState } from 'react';
+import { SafeSuspense } from '../components/Boundary';
 import { Link } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import { places, info, itineraries, placeById } from '../lib/data';
@@ -34,7 +35,7 @@ export default function CountryView({ q }: { q: string }) {
 
   return (
     <div>
-      <Suspense fallback={<div className="h-[48dvh] animate-pulse bg-surface-2" />}><CountryMap list={list} /></Suspense>
+      <SafeSuspense fallback={<div className="h-[48dvh] animate-pulse bg-surface-2" />}><CountryMap list={list} /></SafeSuspense>
       <div className="space-y-2 px-4 pt-3">
         <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
           {(Object.keys(tripTypeMeta) as TT[]).filter((t) => country.some((p) => p.tripType === t)).map((t) => (

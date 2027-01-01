@@ -57,7 +57,7 @@ function DishDetails({ d }: { d: Dish }) {
       <div className="-mx-4 -mt-2 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
         {d.photos.map((ph, i) => (
           <figure key={i} className="relative aspect-[4/3] w-full shrink-0 snap-center">
-            <img src={photoUrl(ph.src)} alt={d.name} className="h-full w-full object-cover" />
+            <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(ph.src)} alt={d.name} className="h-full w-full object-cover" />
             <figcaption className="absolute bottom-0 right-0 max-w-[85%] truncate rounded-tl-lg bg-black/45 px-2 py-0.5 text-[0.65rem] text-white">{d.photos.length > 1 ? `${i + 1}/${d.photos.length} · ` : ''}© {ph.author} · {ph.license}</figcaption>
           </figure>
         ))}
