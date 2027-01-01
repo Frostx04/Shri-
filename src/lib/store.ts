@@ -124,10 +124,12 @@ export const K = {
   opened: (date: string) => `opened:${date}`,                   // true — дверка открыта, конфетти уже было
   photos: (placeId: string) => `photos:${placeId}`,             // string[] id фото (локально)
   animal: (id: string) => `animal:${id}`,                       // AnimalSeen
+  dish: (id: string) => `dish:${id}`,                           // DishTried
   extra: (date: string, id: string) => `extra:${date}:${id}`,   // true — свой шаг в дне (например, йога утром)
 };
 
 export interface Visit { at: string }
 export interface AnimalSeen { at: string; placeId?: string; note?: string }
+export interface DishTried { at: string }
 export type BookingStatus = 'none' | 'written' | 'confirmed' | 'paid';
 export interface Expense { title: string; lkr: number; date: string; budgetId: string }

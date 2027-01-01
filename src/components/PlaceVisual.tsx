@@ -1,5 +1,6 @@
 import type { Place, Photo } from '../data/schema';
 import { categoryMeta } from '../lib/meta';
+import { dishesOf } from '../lib/data';
 
 const base = import.meta.env.BASE_URL;
 export const photoUrl = (src: string) => (/^(https?:|blob:|data:)/.test(src) ? src : base + src.replace(/^\//, ''));
@@ -20,7 +21,8 @@ export function Placeholder({ place, size = 'md' }: { place: Pick<Place, 'emoji'
 }
 
 export function PlaceThumb({ place, extra, className = '' }: { place: Place; extra?: Photo[]; className?: string }) {
-  const photo = place.photos[0] ?? extra?.[0];
+  // У кафе без своих фото показываем блюдо, которое там подают.
+  const photo = place.photos[0] ?? extra?.[0] ?? (place.avoid ? undefined : dishesOf(place).find((d) => d.photos.length)?.photos[0]);
   return (
     <div className={`overflow-hidden ${className}`}>
       {photo ? (

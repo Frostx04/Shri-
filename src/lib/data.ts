@@ -4,7 +4,8 @@ import templatesJson from '../../data/templates.json';
 import budgetJson from '../../data/budget.json';
 import infoJson from '../../data/info.json';
 import animalsJson from '../../data/animals.json';
-import type { Place, DayPlan, MessageTemplate, BudgetLine, Info, Itinerary, Animal } from '../data/schema';
+import dishesJson from '../../data/dishes.json';
+import type { Dish, Place, DayPlan, MessageTemplate, BudgetLine, Info, Itinerary, Animal } from '../data/schema';
 
 const itineraryModules = import.meta.glob<{ default: Itinerary[] }>('../../data/itineraries.json', { eager: true });
 
@@ -14,6 +15,9 @@ export const templates = templatesJson as unknown as MessageTemplate[];
 export const budget = budgetJson as unknown as BudgetLine[];
 export const info = infoJson as unknown as Info;
 export const animals = animalsJson as unknown as Animal[];
+export const dishes = dishesJson as unknown as Dish[];
+export const dishById = new Map(dishes.map((d) => [d.id, d]));
+export const dishesOf = (p: Place): Dish[] => (p.dishes ?? []).map((id) => dishById.get(id)).filter((d): d is Dish => !!d);
 /** Звери, которых можно встретить в месте. */
 export const itineraries: Itinerary[] = Object.values(itineraryModules)[0]?.default ?? [];
 

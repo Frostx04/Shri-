@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import type { Place, Photo } from '../data/schema';
+import { dishesOf } from '../lib/data';
 import { Placeholder, photoUrl } from './PlaceVisual';
 
 export function Gallery({ place, extra = [] }: { place: Place; extra?: Photo[] }) {
-  const photos = [...extra, ...place.photos];
+  const own = [...extra, ...place.photos];
+  // Кафе без своих фото: блюда, которые там подают, с честной подписью.
+  const dishes = own.length || place.avoid ? [] : dishesOf(place).filter((d) => d.photos.length).slice(0, 6);
+  const photos = own.length ? own : dishes.map((d) => d.photos[0]);
   const [i, setI] = useState(0);
   if (!photos.length)
     return <div className="aspect-[16/10] w-full"><Placeholder place={place} size="lg" /></div>;
@@ -16,7 +20,8 @@ export function Gallery({ place, extra = [] }: { place: Place; extra?: Photo[] }
         {photos.map((ph, k) => (
           <figure key={k} className="relative h-full w-full shrink-0 snap-center">
             <img src={photoUrl(ph.src)} alt={place.name} className="h-full w-full object-cover" loading={k ? 'lazy' : 'eager'} />
-            <figcaption className="absolute bottom-0 right-0 max-w-[80%] truncate rounded-tl-lg bg-black/45 px-2 py-0.5 text-[0.65rem] text-white">
+            <figcaption style={{ top: 'calc(env(safe-area-inset-top) + 0.75rem)' }} className="absolute right-3 max-w-[72%] truncate rounded-lg bg-black/45 px-2 py-0.5 text-[0.65rem] text-white">
+              {dishes[k] && <b>{dishes[k].name}, пример блюда · </b>}
               {ph.provider === 'own' ? 'наше фото' : `© ${ph.author} · ${ph.license}${ph.provider === 'inaturalist' ? ' · iNaturalist' : ph.provider === 'openverse' ? ' · Flickr' : ph.provider === 'wikimedia' ? ' · Wikimedia' : ''}`}
             </figcaption>
           </figure>

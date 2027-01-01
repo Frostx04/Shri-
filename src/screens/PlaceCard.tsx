@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import {
   Navigation, Phone, MessageCircle, Send, Globe, Mail, Camera, MapPin, AlertTriangle, Clock,
-  Backpack, Sparkles, Route, BookOpen, CalendarDays, Star, ListChecks, Utensils, ChevronLeft,
+  Backpack, Sparkles, Route, BookOpen, CalendarDays, Star, ListChecks, ChevronLeft,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Contact } from '../data/schema';
@@ -17,6 +17,7 @@ import { Empty } from '../components/ui';
 import { VisitedBlock, BringList } from '../components/VisitedBlock';
 import { PlanButtons } from '../components/PlanButtons';
 import { AnimalChips } from '../components/AnimalChips';
+import { PlaceDishes } from '../components/Dishes';
 import { PlaceMenuExtra } from '../components/MenuEditor';
 
 const contactIcon: Record<Contact['kind'], ReactNode> = {
@@ -100,9 +101,11 @@ export default function PlaceCard() {
         </div>
       )}
 
+      {p.category === 'food' && !p.avoid && <PlaceDishes place={p} />}
+
       <AnimalChips placeIds={[p.id]} title="Кого здесь можно встретить" />
 
-      {!p.avoid && <Block icon={<Sparkles size={20} />} title="Зачем едем">{why.length ? <Bullets items={why} /> : <Todo />}</Block>}
+      {!p.avoid && <Block icon={<Sparkles size={20} />} title={p.category === 'food' ? 'Почему сюда' : 'Зачем едем'}>{why.length ? <Bullets items={why} /> : <Todo />}</Block>}
 
       <Block icon={<Route size={20} />} title="Как добраться">
         <p className="leading-relaxed">{stripPrices(p.howToGet)}</p>
@@ -115,26 +118,13 @@ export default function PlaceCard() {
 
       <VisitedBlock place={p} />
 
-      {p.category !== 'hotel' && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
+      {p.category !== 'hotel' && !(p.category === 'food' && !what.length) && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
 
       <Block icon={<Clock size={20} />} title="Когда приезжать">
         {isTodo(p.whenToCome) ? <Todo /> : <p>{stripPrices(p.whenToCome)}</p>}
         {p.hours && <p className="mt-1 text-soft">Часы: {p.hours}</p>}
       </Block>
 
-
-      {p.menu && p.menu.length > 0 && (
-        <Block icon={<Utensils size={20} />} title="Меню">
-          <ul className="card divide-y divide-[var(--line)]">
-            {p.menu.map((m, i) => (
-              <li key={i} className="flex items-baseline justify-between gap-3 px-3 py-2">
-                <span>{m.nameRu ?? m.name}{m.stomach === 'spicy' && ' 🌶️'}{m.nameRu && <span className="block text-xs text-soft">{m.name}</span>}</span>
-                
-              </li>
-            ))}
-          </ul>
-        </Block>
-      )}
       {p.category === 'food' && !p.avoid && <PlaceMenuExtra place={p} />}
 
       {p.bring.length > 0 && (

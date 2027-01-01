@@ -32,6 +32,7 @@ export const MenuItem = z.object({
   stomach: z.enum(['ok', 'spicy']).optional(),
   photo: Photo.optional(),
   checkedAt: z.string().optional(),
+  dish: z.string().optional(),            // id из dishes.json — картинка и описание
 });
 
 export const Place = z.object({
@@ -74,9 +75,27 @@ export const Place = z.object({
   stomach: z.enum(['ok', 'check', 'spicy', 'avoid']).optional(),
   avoid: z.boolean().optional(),
   priceLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
-  order: z.array(z.string()).optional(),
+  order: z.array(z.string()).optional(),   // что заказать — по отзывам именно об этом месте
+  dishes: z.array(z.string()).optional(),  // id из dishes.json — блюда, которые здесь подают
   menu: z.array(MenuItem).optional(),
+  menuNote: z.string().optional(),        // откуда и от какой даты цены
+  menuUrl: z.string().optional(),         // меню на сайте кафе
   checkedAt: z.string().optional(),
+});
+
+export const DishGroup = z.enum(['breakfast', 'rice', 'street', 'sea', 'sweet', 'drink', 'cafe']);
+export const Dish = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
+  nameLocal: z.string().min(1),               // как написано в меню
+  emoji: z.string(),
+  group: DishGroup,
+  heat: z.number().int().min(0).max(3),       // острота: 0 — нет, 3 — очень
+  stomach: z.enum(['ok', 'check', 'spicy']),
+  short: z.string().min(1),
+  inside: z.array(z.string()).min(1),         // что внутри
+  tip: z.string(),
+  photos: z.array(Photo),
 });
 
 export const Step = z.object({
@@ -142,6 +161,8 @@ export const Info = z.object({
     travelers: z.array(z.string()),
     cashUsd: z.number(),
     lkrPerUsd: z.number(),
+    uzsPerLkr: z.number(),                // курс для меню: сум за 1 рупию
+    uzsRateAt: z.string(),
     timezone: z.string(),
     flights: z.array(z.string()),
     specialDays: z.array(z.object({ date: z.string(), note: z.string() })),
@@ -169,4 +190,5 @@ export type Itinerary = z.infer<typeof Itinerary>;
 export type MessageTemplate = z.infer<typeof MessageTemplate>;
 export type BudgetLine = z.infer<typeof BudgetLine>;
 export type Info = z.infer<typeof Info>;
+export type Dish = z.infer<typeof Dish>;
 export type Animal = z.infer<typeof Animal>;

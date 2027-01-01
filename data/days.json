@@ -215,12 +215,13 @@
         "title": "Кормление слонят",
         "kind": "activity",
         "placeId": "elephant-transit-home",
-        "note": "Время кормления источники называют по-разному — уточнить у водителя"
+        "note": "Чаще пишут про кормление в 10:30, 14:30 и 18:00, реже в 12:00. Утром уточнить у водителя: если в 12:00 не кормят, меняем местами с обедом"
       },
       {
         "time": "13:00",
         "title": "Обед",
-        "kind": "food"
+        "kind": "food",
+        "note": "Рядом с парком: Niwahana или Amba Kola, рис и карри «not spicy»"
       },
       {
         "time": "14:00",
@@ -267,7 +268,8 @@
         "time": "15:00",
         "title": "Обед и форт Галле до заката",
         "kind": "activity",
-        "placeId": "galle-fort"
+        "placeId": "galle-fort",
+        "note": "Обед: Hoppa (хопперы), Lucky Fort (рис и 10 карри) или Pedlar’s Inn. На десерт Isle of Gelato"
       },
       {
         "time": "20:00",

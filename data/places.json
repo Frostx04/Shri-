@@ -656,7 +656,9 @@
     ],
     "whenToCome": "12:00",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "Время кормления в источниках разное: чаще пишут 10:30, 14:30 и 18:00, реже 9:00, 12:00, 15:00 и 18:00. Утром спросить водителя. Если в 12:00 кормления нет, сначала обед, потом к 14:30"
+    ],
     "contacts": [],
     "photos": [
       {
@@ -684,14 +686,15 @@
         "provider": "openverse"
       }
     ],
-    "sources": "Общий чат 01.2026",
+    "sources": "Общий чат 01.2026; udawalawa.com и ещё 4 гида — 01.01.2027",
     "costLkr": [
       3660,
       3660
     ],
     "region": "Мирисса",
     "inPlan": true,
-    "photoQuery": "Elephant Transit Home Udawalawe|Elephant Transit Home"
+    "photoQuery": "Elephant Transit Home Udawalawe|Elephant Transit Home",
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "handunugoda",
@@ -920,7 +923,13 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": true,
-    "area": "Галле и Унаватуна"
+    "area": "Галле и Унаватуна",
+    "dishes": [
+      "fish-curry",
+      "fried-rice",
+      "curd-treacle"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "crocodiles",
@@ -1182,8 +1191,11 @@
     "category": "food",
     "tier": "top",
     "emoji": "🍽️",
-    "coords": null,
-    "coordsVerified": false,
+    "coords": [
+      5.94716,
+      80.4656
+    ],
+    "coordsVerified": true,
     "gmapsQuery": "Quinta Mirissa, Sri Lanka",
     "why": [
       "80 минут на лодке по реке и озеру на закате, потом ужин",
@@ -1196,11 +1208,18 @@
     ],
     "whenToCome": "Закат",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "Лодку вместе с ужином гости упоминают в отзывах, но расписания в сети нет. Договориться заранее по телефону или в Instagram",
+      "Если в вечер живая музыка, за столом бывает громко"
+    ],
     "contacts": [
       {
+        "kind": "phone",
+        "value": "+94743867435"
+      },
+      {
         "kind": "instagram",
-        "value": "Quinta Mirissa"
+        "value": "quinta.rest"
       }
     ],
     "photos": [],
@@ -1219,12 +1238,46 @@
     "tags": [
       "мягко для желудка"
     ],
-    "menu": [],
+    "menu": [
+      {
+        "name": "Bruschetta with tomato",
+        "nameRu": "Брускетта с помидорами",
+        "priceLkr": 1200,
+        "checkedAt": "2027-01-01",
+        "dish": "bruschetta"
+      },
+      {
+        "name": "Bruschetta with shrimp & avocado",
+        "nameRu": "Брускетта с креветками и авокадо",
+        "priceLkr": 1900,
+        "checkedAt": "2027-01-01",
+        "dish": "bruschetta"
+      },
+      {
+        "name": "Mango & passion fruit crudo",
+        "nameRu": "Крудо с манго и маракуйей",
+        "priceLkr": 2100,
+        "checkedAt": "2027-01-01",
+        "note": "сырая рыба, есть с осторожностью"
+      }
+    ],
     "stomach": "ok",
     "avoid": false,
     "region": "Мирисса",
     "inPlan": true,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "checkedAt": "2027-01-01",
+    "menuNote": "Часть меню с Tripadvisor, остальное на месте",
+    "dishes": [
+      "bruschetta",
+      "pasta",
+      "tuna-steak"
+    ],
+    "cuisine": "европейская, итальянская",
+    "order": [
+      "Стейк из тунца",
+      "Брускетта на закуску"
+    ]
   },
   {
     "id": "shady-lane",
@@ -1250,11 +1303,16 @@
     "whenToCome": "8:00–16:00",
     "bring": [],
     "pitfalls": [
-      "По вторникам бывает закрыт"
+      "Вторник — выходной по Tripadvisor"
     ],
-    "contacts": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94770825420"
+      }
+    ],
     "photos": [],
-    "sources": "Чат Мириссы 2025–2026",
+    "sources": "Чат Мириссы 2025–2026; Tripadvisor (2026), HappyCow, yalu.travel",
     "costLkr": [
       5800,
       5800
@@ -1268,7 +1326,23 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": true,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Тост «собери сам»",
+      "Бургер с котлетой из цветка банана",
+      "Смузи-боул или чиа-пудинг",
+      "Панкейки"
+    ],
+    "dishes": [
+      "avocado-toast",
+      "pancakes",
+      "smoothie-bowl",
+      "eggs-benedict",
+      "burger"
+    ],
+    "hours": "08:00–16:00, Вт выходной",
+    "cuisine": "завтраки, вегетарианская",
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "dewmini",
@@ -1294,7 +1368,11 @@
     "whenToCome": "Любой день",
     "bring": [],
     "pitfalls": [
-      "Просить «not spicy»"
+      "Просить «not spicy»",
+      "В дни Пойи (22.03) закрыто",
+      "Рис и карри заказать утром, иначе будет только роти",
+      "В тесте для роти есть яйцо",
+      "Только наличные, в час пик очередь"
     ],
     "contacts": [
       {
@@ -1303,7 +1381,7 @@
       }
     ],
     "photos": [],
-    "sources": "Чаты 2025–2026",
+    "sources": "Чаты 2025–2026; Tripadvisor (2026), HappyCow",
     "tags": [
       "попросить не остро"
     ],
@@ -1312,7 +1390,23 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": true,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Роти с шоколадом и бананом",
+      "Роти с сыром и чесноком",
+      "Роти с авокадо, помидором и сыром",
+      "Котту",
+      "Рис и карри — по заказу с утра"
+    ],
+    "dishes": [
+      "sweet-roti",
+      "stuffed-roti",
+      "kottu",
+      "rice-and-curry"
+    ],
+    "hours": "08:30–22:00",
+    "cuisine": "местная, роти",
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "massage",
@@ -1410,7 +1504,7 @@
     "why": [
       "Завтраки, кофе"
     ],
-    "howToGet": "Тук-тук или пешком — посмотреть в Google Maps.",
+    "howToGet": "На улице Удупила, точка — в Google Maps.",
     "transport": "tuktuk",
     "whatToDo": [
       "Поесть"
@@ -1432,7 +1526,14 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Большие каши на завтрак"
+    ],
+    "dishes": [
+      "pancakes",
+      "coffee"
+    ]
   },
   {
     "id": "bamboo-hut",
@@ -1470,7 +1571,12 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "dishes": [
+      "rice-and-curry",
+      "grilled-fish"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "hide-place",
@@ -1518,7 +1624,7 @@
     "name": "Mila",
     "nameLocal": "Mila Mirissa",
     "category": "food",
-    "tier": "good",
+    "tier": "top",
     "emoji": "🍝",
     "coords": [
       5.94692,
@@ -1527,7 +1633,8 @@
     "coordsVerified": true,
     "gmapsQuery": "Mila Mirissa, Mirissa, Sri Lanka",
     "why": [
-      "3 мин от отеля"
+      "3 мин от отеля. Завтраки, паста и рыба в одном месте",
+      "Готовят без специй, если попросить: это отмечают в отзывах"
     ],
     "howToGet": "От отеля пешком ~3 мин.",
     "transport": "walk",
@@ -1536,23 +1643,172 @@
     ],
     "whenToCome": "Смотреть часы в Google Maps",
     "bring": [],
-    "pitfalls": [],
-    "contacts": [],
+    "pitfalls": [
+      "По вечерам бывает людно"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://www.milamirissa.com/"
+      }
+    ],
     "photos": [],
-    "sources": "Чаты Мириссы 2025–2026",
+    "sources": "milamirissa.com, Google Maps, Tripadvisor (4,8) — веб-поиск 01.01.2027",
     "costLkr": [
       4000,
       8000
     ],
     "costNote": "Средний чек на двоих, ориентир — уточнить по меню",
     "travelTimeMin": 3,
-    "cuisine": "кафе",
-    "stomach": "check",
-    "menu": [],
+    "cuisine": "европейская, морепродукты, завтраки",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Fluffy Pancakes",
+        "nameRu": "Пышные панкейки",
+        "priceLkr": 2400,
+        "checkedAt": "2027-01-01",
+        "note": "тропические фрукты, пальмовый сироп",
+        "dish": "pancakes"
+      },
+      {
+        "name": "Avocado Toast",
+        "nameRu": "Тост с авокадо",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "dish": "avocado-toast"
+      },
+      {
+        "name": "Brioche Sunrise",
+        "nameRu": "Французские тосты из бриоши",
+        "priceLkr": 2500,
+        "checkedAt": "2027-01-01",
+        "dish": "french-toast"
+      },
+      {
+        "name": "Roasted Vegetable & Quinoa Power Bowl",
+        "nameRu": "Боул с овощами и киноа",
+        "priceLkr": 2800,
+        "checkedAt": "2027-01-01"
+      },
+      {
+        "name": "Crispy Panko Prawn Bowl",
+        "nameRu": "Боул с креветками в панировке",
+        "priceLkr": 3200,
+        "checkedAt": "2027-01-01",
+        "dish": "fried-prawns"
+      },
+      {
+        "name": "Penne Primavera",
+        "nameRu": "Пенне с овощами",
+        "priceLkr": 3000,
+        "checkedAt": "2027-01-01",
+        "note": "с креветкой или курицей +800 ₨",
+        "dish": "pasta"
+      },
+      {
+        "name": "Creamy Lemon Garlic Spaghetti",
+        "nameRu": "Спагетти в сливочно-лимонном соусе",
+        "priceLkr": 3000,
+        "checkedAt": "2027-01-01",
+        "note": "чеснок, пармезан, чёрный перец",
+        "dish": "pasta"
+      },
+      {
+        "name": "Crispy Chicken Burger",
+        "nameRu": "Бургер с хрустящей курицей",
+        "priceLkr": 3600,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Creamy Tuscan Garlic Prawns",
+        "nameRu": "Креветки по-тоскански в сливках",
+        "priceLkr": 3500,
+        "checkedAt": "2027-01-01",
+        "note": "чеснок, сливочный соус",
+        "dish": "garlic-prawns"
+      },
+      {
+        "name": "Signature Butter Chicken",
+        "nameRu": "Курица в сливочно-томатном соусе",
+        "priceLkr": 3500,
+        "checkedAt": "2027-01-01",
+        "note": "просить «not spicy»",
+        "dish": "butter-chicken"
+      },
+      {
+        "name": "Sear Fish Curry",
+        "nameRu": "Карри из королевской макрели",
+        "priceLkr": 2800,
+        "checkedAt": "2027-01-01",
+        "note": "тамаринд, рис и карри к нему",
+        "dish": "fish-curry",
+        "stomach": "spicy"
+      },
+      {
+        "name": "Lagoon Jumbo Prawns 300 g",
+        "nameRu": "Гигантские креветки, 300 г",
+        "priceLkr": 7000,
+        "checkedAt": "2027-01-01",
+        "dish": "grilled-prawns"
+      },
+      {
+        "name": "Warm Chocolate Brownie",
+        "nameRu": "Тёплый брауни",
+        "priceLkr": 1500,
+        "checkedAt": "2027-01-01",
+        "dish": "brownie"
+      },
+      {
+        "name": "Vanilla Panna Cotta",
+        "nameRu": "Ванильная панна-котта",
+        "priceLkr": 1500,
+        "checkedAt": "2027-01-01",
+        "dish": "panna-cotta"
+      },
+      {
+        "name": "Passionfruit Cheesecake",
+        "nameRu": "Чизкейк с маракуйей",
+        "priceLkr": 1700,
+        "checkedAt": "2027-01-01",
+        "dish": "cheesecake"
+      }
+    ],
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "menuNote": "Меню с сайта кафе. К счёту может добавляться 10% за сервис",
+    "checkedAt": "2027-01-01",
+    "menuUrl": "https://www.milamirissa.com/menu",
+    "dishes": [
+      "pasta",
+      "pancakes",
+      "french-toast",
+      "burger",
+      "avocado-toast",
+      "cheesecake",
+      "brownie",
+      "curd-treacle",
+      "fried-prawns",
+      "garlic-prawns",
+      "butter-chicken",
+      "fish-curry",
+      "grilled-prawns",
+      "panna-cotta"
+    ],
+    "hours": "08:00–23:00",
+    "rating": {
+      "source": "Google",
+      "value": 4.7,
+      "count": 2100
+    },
+    "order": [
+      "Утром панкейки или тосты из бриоши",
+      "Вечером паста или креветки по-тоскански",
+      "Сказать «no spices, please»"
+    ]
   },
   {
     "id": "fujisan",
@@ -1594,14 +1850,32 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Том ям без чили",
+      "Креветочное карри",
+      "Хрустящая курица",
+      "Сашими из тунца — только если готовы к сырой рыбе"
+    ],
+    "dishes": [
+      "tom-yum",
+      "tuna-sashimi",
+      "fried-rice"
+    ],
+    "hours": "07:30–22:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8,
+      "count": 500
+    },
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "capybara",
     "name": "Capybara Cafe",
     "nameLocal": "Capybara Cafe Mirissa",
     "category": "food",
-    "tier": "good",
+    "tier": "top",
     "emoji": "🍔",
     "coords": [
       5.94576,
@@ -1619,7 +1893,9 @@
     ],
     "whenToCome": "Смотреть часы в Google Maps",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "Панкейки один раз ругали: сыроватые внутри"
+    ],
     "contacts": [
       {
         "kind": "phone",
@@ -1633,13 +1909,73 @@
       10000
     ],
     "costNote": "Средний чек на двоих, ориентир — уточнить по меню",
-    "cuisine": "европейская",
+    "cuisine": "европейская, завтраки",
     "stomach": "ok",
-    "menu": [],
+    "menu": [
+      {
+        "name": "Caesar Salad",
+        "nameRu": "Салат «Цезарь»",
+        "priceLkr": 2400,
+        "checkedAt": "2027-01-01",
+        "note": "помидоры, пармезан, сухарики, соус с йогуртом и маракуйей",
+        "dish": "caesar"
+      },
+      {
+        "name": "French fries 100 g",
+        "nameRu": "Картофель фри",
+        "priceLkr": 800,
+        "checkedAt": "2027-01-01",
+        "dish": "fries"
+      },
+      {
+        "name": "Cappuccino",
+        "nameRu": "Капучино",
+        "priceLkr": 950,
+        "checkedAt": "2027-01-01",
+        "dish": "coffee"
+      },
+      {
+        "name": "Espresso",
+        "nameRu": "Эспрессо",
+        "priceLkr": 600,
+        "checkedAt": "2027-01-01",
+        "dish": "coffee"
+      },
+      {
+        "name": "Matcha latte",
+        "nameRu": "Матча-латте",
+        "priceLkr": 1100,
+        "checkedAt": "2027-01-01",
+        "dish": "matcha"
+      }
+    ],
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Яйца Бенедикт на бриоши",
+      "Хоппер «собери сам»",
+      "Поке",
+      "Бургер с лососем или курицей"
+    ],
+    "dishes": [
+      "eggs-benedict",
+      "burger",
+      "caesar",
+      "poke-bowl",
+      "coffee",
+      "fries",
+      "matcha"
+    ],
+    "hours": "09:00–22:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.6
+    },
+    "checkedAt": "2027-01-01",
+    "menuNote": "Часть меню с онлайн-страницы Capybara Restaurant. Бургеры, бенедикт и горячее — цены на месте",
+    "menuUrl": "https://take.app/capybara"
   },
   {
     "id": "mirissa-inn",
@@ -1678,14 +2014,22 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Рыба с прилавка на гриле"
+    ],
+    "dishes": [
+      "grilled-fish",
+      "lobster"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "concept-la-mer",
     "name": "Concept La Mer",
     "nameLocal": "Concept La Mer Mirissa",
     "category": "food",
-    "tier": "top",
+    "tier": "good",
     "emoji": "🥂",
     "coords": null,
     "coordsVerified": false,
@@ -1700,7 +2044,9 @@
     ],
     "whenToCome": "Смотреть часы в Google Maps",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "Дороже соседей. Пасту в 2026 году ругали: пересолена"
+    ],
     "contacts": [],
     "photos": [],
     "sources": "Чаты Мириссы 2025–2026",
@@ -1715,7 +2061,21 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.5,
+      "count": 55
+    },
+    "dishes": [
+      "grilled-fish",
+      "burger"
+    ],
+    "order": [
+      "Рыба дня",
+      "Бургер с креветками"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "giragala",
@@ -1752,7 +2112,15 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "order": [
+      "Рис и карри"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "fried-rice"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "duck-lake",
@@ -1794,7 +2162,12 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "dishes": [
+      "rice-and-curry",
+      "fried-rice"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "fish-point",
@@ -1839,7 +2212,16 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Велигама"
+    "area": "Велигама",
+    "order": [
+      "Рыба и креветки с гриля"
+    ],
+    "dishes": [
+      "grilled-fish",
+      "seafood-platter",
+      "devilled-prawns"
+    ],
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "food-city",
@@ -2849,7 +3231,7 @@
     "whenToCome": "Утренний поезд",
     "bring": [],
     "pitfalls": [
-      "ВАЖНО: по данным на окт. 2026 прямой поезд Канди → Элла НЕ ходит после циклона конца 2025; часть маршрута — с Амбевелы. Проверить у Sri Lanka Railways перед планированием",
+      "Участок Нану-Оя — Элла — Бадулла снова открыт с 20.06.2026, красивую часть можно проехать. От Канди поезда по-прежнему не ходят: чинят мосты, обещают первый квартал 2027. Проверить у Sri Lanka Railways",
       "Билеты в обзорный вагон разбирают сразу после открытия продаж"
     ],
     "contacts": [],
@@ -2879,7 +3261,7 @@
         "provider": "openverse"
       }
     ],
-    "sources": "pickyourtrail.com (2026), thecommonwanderer.com, geckoroutes.com — проверено 13.11.2026",
+    "sources": "pickyourtrail.com (2026), thecommonwanderer.com, geckoroutes.com — проверено 13.11.2026; serendibatlas.com, srilankatrip.com.lk, ellahype.com — 01.01.2027",
     "region": "Горы",
     "distanceKm": 0,
     "driveHours": 7,
@@ -2890,7 +3272,7 @@
       2500
     ],
     "costNote": "Официальные тарифы с резервом: 3 кл. ~1200, 2 кл. ~1700, 1 кл. ~2500 ₨ (источник 2026); резерв открывается за ~30 дней",
-    "checkedAt": "2026-11-13",
+    "checkedAt": "2027-01-01",
     "photoQuery": "Demodara|Ella train Sri Lanka|Badulla line train"
   },
   {
@@ -3187,7 +3569,7 @@
     "bring": [],
     "pitfalls": [
       "Закрытые плечи и колени, обувь снимать",
-      "Поезд Канди → Элла в 2026 не ходит напрямую (см. «Поезд в Эллу»)"
+      "Из Канди поезд в Эллу пока не ходит, садиться в Нану-Оя (см. «Поезд в Эллу»)"
     ],
     "contacts": [],
     "photos": [
@@ -4334,5 +4716,2202 @@
     "inPlan": false,
     "distanceKm": 40,
     "gmapsQuery": "Dots Bay House Hiriketiya, Sri Lanka"
+  },
+  {
+    "id": "dhanas",
+    "name": "Dhana's Curry Pot",
+    "nameLocal": "Dhana's Curry Pot Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍛",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Dhana's Curry Pot Mirissa, Sri Lanka",
+    "why": [
+      "Домашний шведский стол: около десяти карри и закусок, много овощных. Удобно попробовать всё сразу"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Острота разная: одним в самый раз, другие находили спрятанный зелёный чили. Спросить, что не острое",
+      "Часть отзывов: еда на буфете остывает. Приходить к началу обеда или ужина",
+      "Часы в источниках расходятся (11:30–22:00 или до 18:00)"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor (отзывы 2026), girlonazebra.com, kateandmikestravels.com — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [
+      {
+        "name": "Rice & curry buffet",
+        "nameRu": "Буфет «рис и карри»",
+        "priceLkr": 1500,
+        "checkedAt": "2027-01-01",
+        "note": "около десяти карри, сколько захотите",
+        "dish": "rice-and-curry"
+      }
+    ],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Буфет «рис и карри»: начать с дала, тыквы и свёклы"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "dhal",
+      "pumpkin-curry",
+      "beetroot-curry",
+      "papadam"
+    ],
+    "checkedAt": "2027-01-01",
+    "menuNote": "Цена из гида за февраль 2026"
+  },
+  {
+    "id": "aloha",
+    "name": "Aloha Coffee Gallery",
+    "nameLocal": "Aloha Coffee Gallery Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🥣",
+    "coords": [
+      5.94857,
+      80.4556
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Aloha Coffee Gallery Mirissa, Sri Lanka",
+    "why": [
+      "Завтраки и кофе: хвалят щедрые боулы и приветливых хозяев"
+    ],
+    "howToGet": "От отеля пешком ~6 мин.",
+    "transport": "walk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Часы расходятся: на Tripadvisor до 15:00, в гидах до 18:00. Идти утром"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor, HappyCow, srilankasouthcoast.com — веб-поиск 01.01.2027",
+    "cuisine": "завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Смузи-боул или асаи",
+      "Тост с авокадо",
+      "Кофе на кокосовом молоке"
+    ],
+    "dishes": [
+      "smoothie-bowl",
+      "avocado-toast",
+      "poke-bowl"
+    ],
+    "checkedAt": "2027-01-01",
+    "travelTimeMin": 6,
+    "hours": "09:00–15:00, Вс выходной",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.6,
+      "count": 289
+    }
+  },
+  {
+    "id": "zephyr",
+    "name": "Zephyr",
+    "nameLocal": "Zephyr Ceylon Mirissa",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🌅",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Zephyr Ceylon Mirissa, Sri Lanka",
+    "why": [
+      "Столики прямо на песке, хороший вариант на закат"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Обслуживают небыстро, дороже соседей",
+      "На закат столик лучше забронировать"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor (2026), srilankasouthcoast.com — веб-поиск 01.01.2027",
+    "cuisine": "европейская, морепродукты",
+    "stomach": "check",
+    "menu": [
+      {
+        "name": "Bruschetta",
+        "nameRu": "Брускетта",
+        "priceLkr": 1500,
+        "checkedAt": "2027-01-01",
+        "note": "помидоры, базилик, бальзамик",
+        "dish": "bruschetta"
+      },
+      {
+        "name": "Pumpkin coconut hummus",
+        "nameRu": "Хумус из тыквы с кокосом",
+        "priceLkr": 1700,
+        "checkedAt": "2027-01-01",
+        "dish": "hummus"
+      },
+      {
+        "name": "Deep fried calamari",
+        "nameRu": "Жареные кальмары",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "note": "лайм, сальса, соус тартар",
+        "dish": "calamari"
+      },
+      {
+        "name": "Batter fried prawns",
+        "nameRu": "Креветки в кляре",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "note": "майонез с васаби",
+        "dish": "fried-prawns"
+      },
+      {
+        "name": "Tuna steak",
+        "nameRu": "Стейк из тунца",
+        "priceLkr": 3500,
+        "checkedAt": "2027-01-01",
+        "note": "горчично-каперсовый соус",
+        "dish": "tuna-steak"
+      },
+      {
+        "name": "Pan-fried king prawn",
+        "nameRu": "Королевские креветки с лапшой",
+        "priceLkr": 3600,
+        "checkedAt": "2027-01-01"
+      },
+      {
+        "name": "Slow-cooked pork ribs",
+        "nameRu": "Свиные рёбра",
+        "priceLkr": 3800,
+        "checkedAt": "2027-01-01",
+        "dish": "pork-ribs"
+      },
+      {
+        "name": "Deep south prawn curry",
+        "nameRu": "Креветочное карри",
+        "priceLkr": 3400,
+        "checkedAt": "2027-01-01",
+        "stomach": "spicy",
+        "dish": "prawn-curry"
+      },
+      {
+        "name": "Negombo style crab curry",
+        "nameRu": "Краб карри",
+        "priceLkr": 4000,
+        "checkedAt": "2027-01-01",
+        "note": "с хлебом, далом и самболом",
+        "dish": "crab-curry",
+        "stomach": "spicy"
+      }
+    ],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Стейк из тунца",
+      "Краб карри по-негомбски с хлебом, далом и самболом (остро)",
+      "Бургер с креветками"
+    ],
+    "dishes": [
+      "tuna-steak",
+      "crab-curry",
+      "burger",
+      "lobster",
+      "bruschetta",
+      "hummus",
+      "calamari",
+      "fried-prawns",
+      "pork-ribs",
+      "prawn-curry"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "09:00–22:30",
+    "menuNote": "Цены со страницы меню на Tripadvisor, даты нет. Сверить на месте"
+  },
+  {
+    "id": "dewa",
+    "name": "DEWA Seafood Restaurant",
+    "nameLocal": "DEWA Seafood Restaurant Cafe Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🦐",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "DEWA Seafood Restaurant Cafe Mirissa, Sri Lanka",
+    "why": [
+      "Больше всего отзывов среди рыбных ресторанов Мириссы"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "После 19:00 людно, лучше прийти раньше"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "lankaraj.com — веб-поиск 01.01.2027",
+    "cuisine": "морепродукты",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Морская тарелка на двоих, состав можно выбрать",
+      "Каракатица в масле"
+    ],
+    "dishes": [
+      "seafood-platter",
+      "hot-butter-cuttlefish",
+      "grilled-fish"
+    ],
+    "checkedAt": "2027-01-01",
+    "rating": {
+      "source": "lankaraj.com",
+      "value": 4.7,
+      "count": 3594
+    }
+  },
+  {
+    "id": "ikiri",
+    "name": "Ikiri Mirissa",
+    "nameLocal": "Ikiri Mirissa restaurant",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍳",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Ikiri Mirissa restaurant, Sri Lanka",
+    "why": [
+      "Чистая терраса и большое меню"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Котту просить без чили"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "lankaraj.com — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Котту с беконом и яйцом"
+    ],
+    "dishes": [
+      "kottu",
+      "fried-rice"
+    ],
+    "checkedAt": "2027-01-01",
+    "rating": {
+      "source": "lankaraj.com",
+      "value": 4.8,
+      "count": 495
+    }
+  },
+  {
+    "id": "donna",
+    "name": "DONNA",
+    "nameLocal": "DONNA Mirissa pizza",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🍕",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "DONNA Mirissa pizza, Sri Lanka",
+    "why": [
+      "Уютная итальянская кухня: мягкий ужин без специй"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "lankaraj.com — веб-поиск 01.01.2027",
+    "cuisine": "итальянская, европейская",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Margherita",
+        "nameRu": "Маргарита",
+        "priceLkr": 2090,
+        "checkedAt": "2027-01-01",
+        "note": "томатный соус, фиор ди латте, базилик",
+        "dish": "pizza"
+      },
+      {
+        "name": "Pinsa Bianca Giulia",
+        "nameRu": "Пинца «Джулия»",
+        "priceLkr": 2200,
+        "checkedAt": "2027-01-01",
+        "note": "черри, крем из рикотты, цукини, песто",
+        "dish": "pizza"
+      },
+      {
+        "name": "Pinsa Rossa Isabella",
+        "nameRu": "Пинца «Изабелла»",
+        "priceLkr": 2850,
+        "checkedAt": "2027-01-01",
+        "note": "моцарелла, каперсы, анчоусы, песто из петрушки",
+        "dish": "pizza"
+      },
+      {
+        "name": "Futura",
+        "nameRu": "Четыре сыра с орехами",
+        "priceLkr": 3080,
+        "checkedAt": "2027-01-01",
+        "note": "моцарелла, голубой сыр, скаморца, пармезан, песто из вяленых томатов, грецкий орех",
+        "dish": "pizza"
+      },
+      {
+        "name": "Focaccia Caterina",
+        "nameRu": "Фокачча «Катерина»",
+        "priceLkr": 2300,
+        "checkedAt": "2027-01-01",
+        "note": "помидоры, моцарелла, песто, оливковое масло",
+        "dish": "focaccia"
+      },
+      {
+        "name": "Focaccia Dafne",
+        "nameRu": "Фокачча «Дафне»",
+        "priceLkr": 3100,
+        "checkedAt": "2027-01-01",
+        "note": "пармская ветчина, помидоры, моцарелла, майонез, руккола",
+        "dish": "focaccia"
+      }
+    ],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Пицца",
+      "Сэндвич на фокачче"
+    ],
+    "dishes": [
+      "pizza",
+      "focaccia"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "08:00–22:00",
+    "rating": {
+      "source": "lankaraj.com",
+      "value": 4.9,
+      "count": 373
+    },
+    "menuNote": "Цены доставки Uber Eats, в самом кафе могут быть ниже",
+    "menuUrl": "https://www.ubereats.com/lk/store/donna-mirissa/_QDs8a7bUxWOSmB8fE0uNQ"
+  },
+  {
+    "id": "deltanos",
+    "name": "DelTano's — пицца из печи",
+    "nameLocal": "DelTano's Wood Fired Pizza Pasta Mirissa",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🍕",
+    "coords": [
+      5.94575,
+      80.45977
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "DelTano's Wood Fired Pizza Pasta Mirissa, Sri Lanka",
+    "why": [
+      "Лучшая пицца Мириссы по Tripadvisor: 4,9 при 1648 отзывах",
+      "Около 5 минут от отеля"
+    ],
+    "howToGet": "От отеля пешком ~6 мин.",
+    "transport": "walk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94774441452"
+      }
+    ],
+    "photos": [],
+    "sources": "Tripadvisor (2026), lankaraj.com — веб-поиск 01.01.2027",
+    "cuisine": "итальянская, европейская",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Пицца из печи",
+      "Лазанья",
+      "Паста карбонара"
+    ],
+    "dishes": [
+      "pizza",
+      "pasta",
+      "lasagne"
+    ],
+    "checkedAt": "2027-01-01",
+    "travelTimeMin": 6,
+    "hours": "08:00–22:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.9,
+      "count": 1648
+    }
+  },
+  {
+    "id": "ceylon-curry-house",
+    "name": "Ceylon Curry House",
+    "nameLocal": "Ceylon Curry House Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍛",
+    "coords": [
+      5.94758,
+      80.45772
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Ceylon Curry House Mirissa, Sri Lanka",
+    "why": [
+      "Карри-сет совсем рядом с отелем: выбираете основу, к ней приносят 4–5 мисочек"
+    ],
+    "howToGet": "От отеля пешком ~2 мин.",
+    "transport": "walk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Часы из гида примерно двухлетней давности, проверить на месте"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "pazooktravel.com — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Карри-сет с овощами или курицей, «not spicy»"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "chicken-curry",
+      "dhal",
+      "papadam"
+    ],
+    "checkedAt": "2027-01-01",
+    "travelTimeMin": 2,
+    "hours": "11:00–23:00"
+  },
+  {
+    "id": "nautica",
+    "name": "Nautica Mirissa",
+    "nameLocal": "Nautica Mirissa restaurant",
+    "category": "food",
+    "tier": "optional",
+    "emoji": "⚓",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Nautica Mirissa restaurant, Sri Lanka",
+    "why": [
+      "Терраса на втором этаже с видом на бухту"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Чуть в стороне от центра и дороже соседей"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "srilankasouthcoast.com — веб-поиск 01.01.2027",
+    "cuisine": "морепродукты",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Стейк из тунца",
+      "Рис и карри"
+    ],
+    "dishes": [
+      "tuna-steak",
+      "rice-and-curry"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "09:00–22:00"
+  },
+  {
+    "id": "wd-beach",
+    "name": "W&D Beach Restaurant",
+    "nameLocal": "W&D Beach Restaurant Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🐟",
+    "coords": [
+      5.94486,
+      80.45946
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "W&D Beach Restaurant Mirissa, Sri Lanka",
+    "why": [
+      "Ужин на песке, фирменное — местный тунец"
+    ],
+    "howToGet": "От отеля пешком ~7 мин.",
+    "transport": "walk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Рыба на вес: цену узнать до того, как её положат на гриль"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "srilankasouthcoast.com, kateandmikestravels.com — веб-поиск 01.01.2027",
+    "cuisine": "морепродукты",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Жёлтопёрый тунец с гриля"
+    ],
+    "dishes": [
+      "tuna-steak",
+      "grilled-fish"
+    ],
+    "checkedAt": "2027-01-01",
+    "travelTimeMin": 7
+  },
+  {
+    "id": "cinnamon-cafe",
+    "name": "Cinnamon Cafe",
+    "nameLocal": "Cinnamon Cafe Mirissa",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🦚",
+    "coords": [
+      5.95253,
+      80.46869
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Cinnamon Cafe Mirissa, Sri Lanka",
+    "why": [
+      "Недорогой завтрак в саду, по которому гуляют павлины",
+      "Хлеб пекут сами каждый день"
+    ],
+    "howToGet": "Тук-тук от отеля.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "girlonazebra.com — веб-поиск 01.01.2027",
+    "cuisine": "завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Банановый хлеб",
+      "Сэндвич на домашнем хлебе"
+    ],
+    "dishes": [
+      "pancakes",
+      "ceylon-tea"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "lolami",
+    "name": "Lolami Cafe",
+    "nameLocal": "Lolami Cafe Mirissa",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🥑",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Lolami Cafe Mirissa, Sri Lanka",
+    "why": [
+      "Почти домашняя кухня: сырники, омлет, шницель с картошкой",
+      "Кондиционер, хороший кофе и соки"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "На одном сайте помечено «временно закрыто» — проверить в Google Maps",
+      "Панини в марте 2026 ругали: маленькие и сухие"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor (2026), wanderlog.com — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Syrniki",
+        "nameRu": "Сырники",
+        "priceLkr": 1800,
+        "checkedAt": "2027-01-01",
+        "note": "домашние творожные оладьи",
+        "dish": "syrniki"
+      },
+      {
+        "name": "Crepes",
+        "nameRu": "Блинчики",
+        "priceLkr": 1600,
+        "checkedAt": "2027-01-01",
+        "dish": "crepes"
+      },
+      {
+        "name": "Cheese & chicken ham omelette",
+        "nameRu": "Омлет с сыром и куриной ветчиной",
+        "priceLkr": 1600,
+        "checkedAt": "2027-01-01",
+        "dish": "omelette"
+      },
+      {
+        "name": "Smoothie bowl",
+        "nameRu": "Смузи-боул",
+        "priceLkr": 1200,
+        "checkedAt": "2027-01-01",
+        "dish": "smoothie-bowl"
+      },
+      {
+        "name": "Hashbrowns with guacamole",
+        "nameRu": "Картофельные драники с гуакамоле",
+        "priceLkr": 1300,
+        "checkedAt": "2027-01-01",
+        "dish": "rosti"
+      },
+      {
+        "name": "Warm salad",
+        "nameRu": "Тёплый салат",
+        "priceLkr": 1600,
+        "checkedAt": "2027-01-01"
+      },
+      {
+        "name": "Poke bowl",
+        "nameRu": "Поке",
+        "priceLkr": 2200,
+        "checkedAt": "2027-01-01",
+        "dish": "poke-bowl"
+      },
+      {
+        "name": "Chicken schnitzel with baked potato",
+        "nameRu": "Куриный шницель с печёным картофелем",
+        "priceLkr": 2400,
+        "checkedAt": "2027-01-01",
+        "dish": "schnitzel"
+      },
+      {
+        "name": "Burger",
+        "nameRu": "Бургер",
+        "priceLkr": 2500,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Eclair",
+        "nameRu": "Эклер",
+        "priceLkr": 1100,
+        "checkedAt": "2027-01-01",
+        "dish": "eclair"
+      },
+      {
+        "name": "Lazy cheesecake",
+        "nameRu": "Ленивый чизкейк",
+        "priceLkr": 1200,
+        "checkedAt": "2027-01-01",
+        "dish": "cheesecake"
+      },
+      {
+        "name": "Fresh juice",
+        "nameRu": "Свежий сок",
+        "priceLkr": 900,
+        "checkedAt": "2027-01-01",
+        "dish": "fresh-juice"
+      },
+      {
+        "name": "Lemonade",
+        "nameRu": "Домашний лимонад",
+        "priceLkr": 800,
+        "checkedAt": "2027-01-01",
+        "dish": "lemonade"
+      },
+      {
+        "name": "Cold brew",
+        "nameRu": "Колд брю",
+        "priceLkr": 1000,
+        "checkedAt": "2027-01-01",
+        "dish": "coffee"
+      }
+    ],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Сырники на завтрак",
+      "Куриный шницель с печёным картофелем",
+      "Тост с авокадо — его хвалят чаще всего"
+    ],
+    "dishes": [
+      "syrniki",
+      "schnitzel",
+      "avocado-toast",
+      "burger",
+      "smoothie-bowl",
+      "poke-bowl",
+      "coffee",
+      "crepes",
+      "omelette",
+      "rosti",
+      "eclair",
+      "cheesecake",
+      "fresh-juice",
+      "lemonade"
+    ],
+    "checkedAt": "2027-01-01",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.9,
+      "count": 140
+    },
+    "menuNote": "Меню со страницы заказов кафе",
+    "menuUrl": "https://take.app/lolamicafe"
+  },
+  {
+    "id": "lava",
+    "name": "Lava — НЕ идём",
+    "nameLocal": "Lava Mirissa",
+    "category": "food",
+    "tier": "optional",
+    "emoji": "🚫",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Lava Mirissa, Sri Lanka",
+    "why": [
+      "Отзыв февраля 2026: грязно, «не ходите, если не хотите заболеть»"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "—",
+    "stomach": "avoid",
+    "menu": [],
+    "avoid": true,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [],
+    "dishes": [],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "blackgold",
+    "name": "Blackgold — НЕ идём",
+    "nameLocal": "Blackgold Mirissa restaurant",
+    "category": "food",
+    "tier": "optional",
+    "emoji": "🚫",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Blackgold Mirissa restaurant, Sri Lanka",
+    "why": [
+      "Низкая оценка и отзыв про отравление"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "—",
+    "stomach": "avoid",
+    "menu": [],
+    "avoid": true,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [],
+    "dishes": [],
+    "checkedAt": "2027-01-01",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 3.4
+    }
+  },
+  {
+    "id": "adora",
+    "name": "Adora Beach — НЕ идём",
+    "nameLocal": "Adora Mirissa Beach Restaurant Bar",
+    "category": "food",
+    "tier": "optional",
+    "emoji": "🚫",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Adora Mirissa Beach Restaurant Bar, Sri Lanka",
+    "why": [
+      "Отзыв про отравление и испорченный кетчуп"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "—",
+    "stomach": "avoid",
+    "menu": [],
+    "avoid": true,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [],
+    "dishes": [],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "cafe-samaya",
+    "name": "Café Samaya",
+    "nameLocal": "Cafe Samaya Weligama",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🏖️",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Cafe Samaya Weligama, Sri Lanka",
+    "why": [
+      "На самом пляже, бранч до 15:00. Ланкийское, рыба и европейское в одном меню"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "С 11:00 до 12:00 кухня на перерыве"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://casasamaya.com/restaurant.html"
+      }
+    ],
+    "photos": [],
+    "sources": "casasamaya.com (сайт кафе) — веб-поиск 01.01.2027",
+    "cuisine": "европейская, морепродукты",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Sri Lankan breakfast",
+        "nameRu": "Ланкийский завтрак",
+        "priceLkr": 3500,
+        "checkedAt": "2027-01-01",
+        "note": "с соком дня и чаем или кофе"
+      },
+      {
+        "name": "Avocado toast",
+        "nameRu": "Тост с авокадо",
+        "priceLkr": 3000,
+        "checkedAt": "2027-01-01",
+        "note": "с соком дня и чаем или кофе",
+        "dish": "avocado-toast"
+      },
+      {
+        "name": "Tropical Smoothie Bowl",
+        "nameRu": "Тропический смузи-боул",
+        "priceLkr": 3000,
+        "checkedAt": "2027-01-01",
+        "dish": "smoothie-bowl"
+      },
+      {
+        "name": "Croque Madame",
+        "nameRu": "Крок-мадам",
+        "priceLkr": 2250,
+        "checkedAt": "2027-01-01",
+        "note": "горячий бутерброд с ветчиной, сыром и яйцом",
+        "dish": "croque-madame"
+      },
+      {
+        "name": "Samaya Green Toast",
+        "nameRu": "Зелёный тост",
+        "priceLkr": 2200,
+        "checkedAt": "2027-01-01"
+      },
+      {
+        "name": "South Coast Tuna Poke Bowl",
+        "nameRu": "Поке с тунцом",
+        "priceLkr": 2500,
+        "checkedAt": "2027-01-01",
+        "dish": "poke-bowl"
+      },
+      {
+        "name": "Samaya Club",
+        "nameRu": "Клубный сэндвич",
+        "priceLkr": 3700,
+        "checkedAt": "2027-01-01",
+        "dish": "club-sandwich"
+      },
+      {
+        "name": "Penne Arrabbiata",
+        "nameRu": "Пенне в остром томатном соусе",
+        "priceLkr": 2900,
+        "checkedAt": "2027-01-01",
+        "note": "просить без чили",
+        "dish": "pasta"
+      },
+      {
+        "name": "Smashed Beef Burger Especial",
+        "nameRu": "Бургер с говядиной",
+        "priceLkr": 3750,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Honey-Glazed Grilled Chicken",
+        "nameRu": "Курица на гриле в меду",
+        "priceLkr": 3750,
+        "checkedAt": "2027-01-01",
+        "dish": "grilled-chicken"
+      },
+      {
+        "name": "Grilled Tuna Steak",
+        "nameRu": "Стейк из тунца",
+        "priceLkr": 4900,
+        "checkedAt": "2027-01-01",
+        "note": "рис с чесноком, томатная сальса",
+        "dish": "tuna-steak"
+      },
+      {
+        "name": "Seafood Platter for Two",
+        "nameRu": "Морская тарелка на двоих",
+        "priceLkr": 33000,
+        "checkedAt": "2027-01-01",
+        "note": "заказать за 2,5 часа",
+        "dish": "seafood-platter"
+      },
+      {
+        "name": "Passion Fruit Cheesecake",
+        "nameRu": "Чизкейк с маракуйей",
+        "priceLkr": 1950,
+        "checkedAt": "2027-01-01",
+        "dish": "cheesecake"
+      },
+      {
+        "name": "Chocolate Brownie",
+        "nameRu": "Шоколадный брауни",
+        "priceLkr": 1700,
+        "checkedAt": "2027-01-01",
+        "dish": "brownie"
+      },
+      {
+        "name": "Fresh Fruit Platter",
+        "nameRu": "Фруктовая тарелка",
+        "priceLkr": 2250,
+        "checkedAt": "2027-01-01",
+        "dish": "fruit"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Велигама",
+    "order": [
+      "Морская тарелка на двоих и лобстер — по предзаказу",
+      "Бранч"
+    ],
+    "dishes": [
+      "croque-madame",
+      "pasta",
+      "burger",
+      "tuna-steak",
+      "seafood-platter",
+      "avocado-toast",
+      "cheesecake",
+      "smoothie-bowl",
+      "poke-bowl",
+      "club-sandwich",
+      "grilled-chicken",
+      "brownie",
+      "fruit"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "07:30–23:00",
+    "menuNote": "Меню с сайта кафе. Сверху 10% за сервис",
+    "menuUrl": "https://casasamaya.com/restaurant.html"
+  },
+  {
+    "id": "layback",
+    "name": "Layback Rooftop Café",
+    "nameLocal": "Layback Weligama",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🏄",
+    "coords": [
+      5.97367,
+      80.42664
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Layback Weligama, Sri Lanka",
+    "why": [
+      "Крыша сёрф-кемпа, открыто и не для гостей. Открывается раньше всех"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://www.layback.lk/weligama-cafe"
+      }
+    ],
+    "photos": [],
+    "sources": "layback.lk (сайт кафе) — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Велигама",
+    "order": [
+      "Завтрак и бранч",
+      "Вечером тако"
+    ],
+    "dishes": [
+      "smoothie-bowl",
+      "pancakes",
+      "avocado-toast"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "06:00–23:00"
+  },
+  {
+    "id": "plan-b",
+    "name": "Plan B Weligama",
+    "nameLocal": "Plan B Weligama",
+    "category": "food",
+    "tier": "top",
+    "emoji": "☕",
+    "coords": [
+      5.97245,
+      80.42873
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Plan B Weligama, Sri Lanka",
+    "why": [
+      "Одно из первых мест в рейтинге Велигамы, крепкий кофе"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://www.planbsrilanka.com/"
+      }
+    ],
+    "photos": [],
+    "sources": "planbsrilanka.com (меню 10.2025), Tripadvisor (2026) — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Eggs Benedict",
+        "nameRu": "Яйца Бенедикт",
+        "priceLkr": 2900,
+        "checkedAt": "2027-01-01",
+        "note": "бекон, голландский соус, английский маффин",
+        "dish": "eggs-benedict"
+      },
+      {
+        "name": "Avo Smash",
+        "nameRu": "Тост с авокадо",
+        "priceLkr": 1950,
+        "checkedAt": "2027-01-01",
+        "note": "хлеб на закваске, черри с базиликом, тыквенное пюре, семечки",
+        "dish": "avocado-toast"
+      },
+      {
+        "name": "Oat & Banana Pancakes",
+        "nameRu": "Овсяно-банановые панкейки",
+        "priceLkr": 2300,
+        "checkedAt": "2027-01-01",
+        "note": "с шоколадом или арахисовой пастой, фрукты",
+        "dish": "pancakes"
+      },
+      {
+        "name": "Acai bowl",
+        "nameRu": "Боул с асаи",
+        "priceLkr": 2600,
+        "checkedAt": "2027-01-01",
+        "note": "асаи, клубника, банан",
+        "dish": "smoothie-bowl"
+      },
+      {
+        "name": "Rustic Salmon Toast",
+        "nameRu": "Тост с лососем",
+        "priceLkr": 4200,
+        "checkedAt": "2027-01-01",
+        "dish": "salmon-toast"
+      },
+      {
+        "name": "Classic Smash Burger",
+        "nameRu": "Смэш-бургер",
+        "priceLkr": 3300,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Chook Norris",
+        "nameRu": "Бургер с хрустящей курицей",
+        "priceLkr": 3100,
+        "checkedAt": "2027-01-01",
+        "note": "чеддер, руккола, соленья; халапеньо попросить убрать",
+        "dish": "burger"
+      },
+      {
+        "name": "Tiramisu",
+        "nameRu": "Тирамису",
+        "priceLkr": 1800,
+        "checkedAt": "2027-01-01",
+        "note": "савоярди в кофе, маскарпоне, какао",
+        "dish": "tiramisu"
+      },
+      {
+        "name": "Cheesecake",
+        "nameRu": "Чизкейк с клубникой или черникой",
+        "priceLkr": 1500,
+        "checkedAt": "2027-01-01",
+        "dish": "cheesecake"
+      },
+      {
+        "name": "Flat white",
+        "nameRu": "Флэт уайт",
+        "priceLkr": 1000,
+        "checkedAt": "2027-01-01",
+        "dish": "coffee"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Велигама",
+    "order": [
+      "Завтрак и кофе"
+    ],
+    "dishes": [
+      "eggs-benedict",
+      "pancakes",
+      "avocado-toast",
+      "burger",
+      "tiramisu",
+      "cheesecake",
+      "coffee",
+      "smoothie-bowl",
+      "salmon-toast"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "08:00–21:00",
+    "menuNote": "Меню кафе от октября 2025, есть новее: цены могли подрасти. Сверху 10% за сервис",
+    "menuUrl": "https://www.planbsrilanka.com/"
+  },
+  {
+    "id": "moochies",
+    "name": "Moochies",
+    "nameLocal": "Moochies Weligama",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍔",
+    "coords": [
+      5.97262,
+      80.43017
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Moochies Weligama, Sri Lanka",
+    "why": [
+      "Дворик под открытым небом, любимое место для бранча",
+      "Живая музыка по вторникам, пятницам и субботам"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Для Велигамы дороговато, зато порции хвалят"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "ouratravel.com (16.10.2026), juliasdaysoff.com, pazooktravel.com — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Велигама",
+    "order": [
+      "Бургер",
+      "Смузи-боул",
+      "Тост с авокадо"
+    ],
+    "dishes": [
+      "burger",
+      "smoothie-bowl",
+      "avocado-toast"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "09:00–21:00",
+    "rating": {
+      "source": "Google",
+      "value": 4.8
+    }
+  },
+  {
+    "id": "ceylon-sliders",
+    "name": "Ceylon Sliders",
+    "nameLocal": "Ceylon Sliders Weligama",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🌊",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Ceylon Sliders Weligama, Sri Lanka",
+    "why": [
+      "Крыша с видом на бухту"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "juliasdaysoff.com, pazooktravel.com — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Велигама",
+    "order": [
+      "Завтрак с видом на сёрферов"
+    ],
+    "dishes": [
+      "avocado-toast",
+      "smoothie-bowl"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "07:30–21:00"
+  },
+  {
+    "id": "hoppa",
+    "name": "Hoppa",
+    "nameLocal": "Hoppa Galle Fort",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🥣",
+    "coords": [
+      6.0263,
+      80.21882
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Hoppa Galle Fort, Sri Lanka",
+    "why": [
+      "Крошечное место, где всё построено вокруг хопперов. Удобно 19.03 в форте"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Мест мало. По свежему гиду работает только в обед, приходить до 15:00"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "headsouthsrilanka.com (2026), orlaghclaire.com — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Хоппер с яйцом",
+      "Кокосовый блинчик"
+    ],
+    "dishes": [
+      "egg-hopper",
+      "hopper",
+      "pani-pol",
+      "dhal"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "12:00–21:30"
+  },
+  {
+    "id": "lucky-fort",
+    "name": "Lucky Fort",
+    "nameLocal": "Lucky Fort Restaurant Galle",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍛",
+    "coords": [
+      6.02638,
+      80.21602
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Lucky Fort Restaurant Galle, Sri Lanka",
+    "why": [
+      "Рис и десять карри на одном столе, самый известный недорогой обед в форте"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Столик не бронируют. Обед лучше до полудня, к 15:00 выбор меньше"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "headsouthsrilanka.com (2026), srilanka-spirit.com — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Rice & 10 curries, просить «not spicy»"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "jackfruit-curry",
+      "beetroot-curry",
+      "pumpkin-curry",
+      "dhal"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "pedlars-inn",
+    "name": "Pedlar's Inn Café",
+    "nameLocal": "Pedlar's Inn Cafe Galle Fort",
+    "category": "food",
+    "tier": "good",
+    "emoji": "☕",
+    "coords": [
+      6.0262,
+      80.21642
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Pedlar's Inn Cafe Galle Fort, Sri Lanka",
+    "why": [
+      "Спокойное кафе в старом доме, хороший кофе"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "srilankatourisminfo.com, wanderlog.com — веб-поиск 01.01.2027",
+    "cuisine": "европейская, местная",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Margherita Pizza",
+        "nameRu": "Пицца «Маргарита»",
+        "priceLkr": 4200,
+        "checkedAt": "2027-01-01",
+        "dish": "pizza"
+      },
+      {
+        "name": "Garlic Pepperoni Pizza",
+        "nameRu": "Пицца пепперони с чесноком",
+        "priceLkr": 5070,
+        "checkedAt": "2027-01-01",
+        "dish": "pizza"
+      },
+      {
+        "name": "Spaghetti Carbonara",
+        "nameRu": "Спагетти карбонара",
+        "priceLkr": 5270,
+        "checkedAt": "2027-01-01",
+        "dish": "pasta"
+      },
+      {
+        "name": "Penne Garlic Mushroom",
+        "nameRu": "Пенне с грибами и чесноком",
+        "priceLkr": 4930,
+        "checkedAt": "2027-01-01",
+        "dish": "pasta"
+      },
+      {
+        "name": "Club Sandwich",
+        "nameRu": "Клубный сэндвич",
+        "priceLkr": 4200,
+        "checkedAt": "2027-01-01",
+        "dish": "club-sandwich"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Паста, пицца, сэндвичи и салаты",
+      "Рис и карри"
+    ],
+    "dishes": [
+      "pizza",
+      "pasta",
+      "coffee",
+      "club-sandwich"
+    ],
+    "checkedAt": "2027-01-01",
+    "menuNote": "Цены доставки Uber Eats. В гиде 2026 года средний счёт в самом кафе 2000–5000 ₨ с человека",
+    "menuUrl": "https://www.ubereats.com/lk/store/pedlars-inn-galle/wq6L99iaUl-kseOpVZn9OQ"
+  },
+  {
+    "id": "isle-of-gelato",
+    "name": "Isle of Gelato",
+    "nameLocal": "Isle of Gelato Galle Fort",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🍦",
+    "coords": [
+      6.02618,
+      80.21768
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Isle of Gelato Galle Fort, Sri Lanka",
+    "why": [
+      "Мороженое посреди прогулки по форту"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor (2026) — веб-поиск 01.01.2027",
+    "cuisine": "десерты",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Кокос и кешью хвалят чаще всего"
+    ],
+    "dishes": [
+      "gelato"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "10:00–22:00"
+  },
+  {
+    "id": "wasanthas",
+    "name": "Wasantha's Sri Lankan Cuisine",
+    "nameLocal": "Wasantha's Sri Lankan Cuisine Unawatuna",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🌶️",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Wasantha's Sri Lankan Cuisine Unawatuna, Sri Lanka",
+    "why": [
+      "Лучшая оценка за ланкийскую кухню в Унаватуне, около тысячи отзывов"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor (2026) — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Рис и карри, «not spicy»"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "fish-curry",
+      "jackfruit-curry",
+      "cashew-curry"
+    ],
+    "checkedAt": "2027-01-01",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8,
+      "count": 1000
+    }
+  },
+  {
+    "id": "skinny-toms",
+    "name": "Skinny Tom's Deli",
+    "nameLocal": "Skinny Tom's Deli Unawatuna",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🥪",
+    "coords": [
+      6.00877,
+      80.24427
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Skinny Tom's Deli Unawatuna, Sri Lanka",
+    "why": [
+      "Отличный кофе и десерты"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Кому-то порции показались маленькими"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://skinnytoms.lk/"
+      }
+    ],
+    "photos": [],
+    "sources": "skinnytoms.lk, Tripadvisor (2026) — веб-поиск 01.01.2027",
+    "cuisine": "европейская, завтраки",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Eggs Benedict",
+        "nameRu": "Яйца Бенедикт с беконом",
+        "priceLkr": 2600,
+        "checkedAt": "2027-01-01",
+        "note": "голландский соус, помидор гриль, английский маффин",
+        "dish": "eggs-benedict"
+      },
+      {
+        "name": "Eggs Royale",
+        "nameRu": "Яйца с копчёным лососем",
+        "priceLkr": 3600,
+        "checkedAt": "2027-01-01",
+        "dish": "eggs-benedict"
+      },
+      {
+        "name": "Eggs Nicosia",
+        "nameRu": "Яйца с сыром халуми",
+        "priceLkr": 2500,
+        "checkedAt": "2027-01-01",
+        "dish": "eggs-benedict"
+      },
+      {
+        "name": "Eggs Jambon",
+        "nameRu": "Яйца с копчёной ветчиной",
+        "priceLkr": 2600,
+        "checkedAt": "2027-01-01",
+        "dish": "eggs-benedict"
+      },
+      {
+        "name": "Classic hoppers",
+        "nameRu": "Два хоппера с яйцом",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "note": "дал, два овощных карри, кокосовый самбол, луковая сальса",
+        "dish": "egg-hopper"
+      },
+      {
+        "name": "Bacon & dhal hoppers",
+        "nameRu": "Хопперы с беконом и далом",
+        "priceLkr": 2250,
+        "checkedAt": "2027-01-01",
+        "dish": "egg-hopper"
+      },
+      {
+        "name": "Cappuccino / latte",
+        "nameRu": "Капучино или латте",
+        "priceLkr": 850,
+        "checkedAt": "2027-01-01",
+        "note": "цена с Tripadvisor",
+        "dish": "coffee"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Кофе с десертом",
+      "Завтрак"
+    ],
+    "dishes": [
+      "eggs-benedict",
+      "egg-hopper",
+      "coffee"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "08:00–16:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8
+    },
+    "menuNote": "Меню с сайта кафе",
+    "menuUrl": "https://skinnytoms.lk/"
+  },
+  {
+    "id": "bedspace",
+    "name": "Bedspace Kitchen",
+    "nameLocal": "Bedspace Kitchen Unawatuna",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🍽️",
+    "coords": [
+      6.01236,
+      80.24917
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Bedspace Kitchen Unawatuna, Sri Lanka",
+    "why": [
+      "Модная кухня: местные продукты по-новому"
+    ],
+    "howToGet": "По пути в день Галле (19.03) или отдельно на машине.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "Перерыв с 16:00 до 18:00, лучше забронировать"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "wewanderwhy.com — веб-поиск 01.01.2027",
+    "cuisine": "фьюжн",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Галле и Унаватуна",
+    "order": [
+      "Сет дня"
+    ],
+    "dishes": [
+      "fish-curry",
+      "tuna-steak"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "12:00–22:00"
+  },
+  {
+    "id": "mond",
+    "name": "MOND Hiriketiya",
+    "nameLocal": "MOND Hiriketiya",
+    "category": "food",
+    "tier": "top",
+    "emoji": "☕",
+    "coords": [
+      5.96022,
+      80.70485
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "MOND Hiriketiya, Sri Lanka",
+    "why": [
+      "Лучший кофе в Хирикетии по нескольким гидам"
+    ],
+    "howToGet": "На машине в сторону Матары. По пути 21.03 или отдельным выездом.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "girlonazebra.com (2026), Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "завтраки, европейская",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Mond Hash",
+        "nameRu": "Рёсти с грибами и яйцом пашот",
+        "priceLkr": 2800,
+        "checkedAt": "2027-01-01",
+        "dish": "rosti"
+      },
+      {
+        "name": "Kurakkan Pol Roti",
+        "nameRu": "Кокосовая лепёшка из тёмного проса",
+        "priceLkr": 2600,
+        "checkedAt": "2027-01-01",
+        "dish": "pol-roti"
+      },
+      {
+        "name": "Smoothie or lassi",
+        "nameRu": "Смузи или ласси",
+        "priceLkr": 1300,
+        "checkedAt": "2027-01-01",
+        "dish": "mango-lassi"
+      },
+      {
+        "name": "Fresh juice",
+        "nameRu": "Свежий сок",
+        "priceLkr": 1200,
+        "checkedAt": "2027-01-01",
+        "dish": "fresh-juice"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Матара и Хирикетия",
+    "order": [
+      "Смузи-боул",
+      "Рёсти с яйцом"
+    ],
+    "dishes": [
+      "coffee",
+      "eggs-benedict",
+      "smoothie-bowl",
+      "avocado-toast",
+      "rosti",
+      "pol-roti",
+      "mango-lassi",
+      "fresh-juice"
+    ],
+    "checkedAt": "2027-01-01",
+    "menuNote": "Цены с Tripadvisor и обзора 2026 года. Кофе 800–1200 ₨"
+  },
+  {
+    "id": "dunis-hoppers",
+    "name": "Duni's Hoppers",
+    "nameLocal": "Duni's Hoppers Hiriketiya",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🥣",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Duni's Hoppers Hiriketiya, Sri Lanka",
+    "why": [
+      "«Лучшие хопперы в городе» по нескольким гидам"
+    ],
+    "howToGet": "На машине в сторону Матары. По пути 21.03 или отдельным выездом.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Один гид пишет, что кафе закрыто на время переезда. Проверить перед поездкой"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "girlonazebra.com (2026), christinaintheclouds.com — веб-поиск 01.01.2027",
+    "cuisine": "местная, завтраки",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Матара и Хирикетия",
+    "order": [
+      "Розовые хопперы",
+      "Хоппер с яйцом",
+      "Смузи-боул"
+    ],
+    "dishes": [
+      "hopper",
+      "egg-hopper",
+      "smoothie-bowl"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "malu-poke",
+    "name": "Malu Poke",
+    "nameLocal": "Malu Poke Hiriketiya",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🥗",
+    "coords": [
+      5.96204,
+      80.70645
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Malu Poke Hiriketiya, Sri Lanka",
+    "why": [
+      "Поке собирают по вашему выбору"
+    ],
+    "howToGet": "На машине в сторону Матары. По пути 21.03 или отдельным выездом.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [
+      "Тунец сырой"
+    ],
+    "contacts": [],
+    "photos": [],
+    "sources": "гиды по Хирикетии 2026 — веб-поиск 01.01.2027",
+    "cuisine": "азиатская",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Матара и Хирикетия",
+    "order": [
+      "Боул с тунцом или с готовой начинкой"
+    ],
+    "dishes": [
+      "poke-bowl"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "doctors-house",
+    "name": "The Doctor's House, Мадиха",
+    "nameLocal": "The Doctor's House Madiha",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🌴",
+    "coords": [
+      5.93678,
+      80.51554
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "The Doctor's House Madiha, Sri Lanka",
+    "why": [
+      "Двор у самого океана. По дороге с крокодилов и от маяка Дондра"
+    ],
+    "howToGet": "На машине в сторону Матары. По пути 21.03 или отдельным выездом.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "С 11:00 до 12:00 кухня на перерыве",
+      "Только наличные",
+      "В среду и субботу вечером музыка и толпа"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://thedoctorshouse.lk/"
+      }
+    ],
+    "photos": [],
+    "sources": "Tripadvisor, Apple Maps — веб-поиск 01.01.2027",
+    "cuisine": "европейская, итальянская",
+    "stomach": "ok",
+    "menu": [
+      {
+        "name": "Pizza Pomodoro",
+        "nameRu": "Пицца «Помодоро»",
+        "priceLkr": 1750,
+        "checkedAt": "2027-01-01",
+        "dish": "pizza"
+      },
+      {
+        "name": "Pizza Tandoori Chicken",
+        "nameRu": "Пицца с курицей тандури",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "dish": "pizza",
+        "stomach": "spicy"
+      },
+      {
+        "name": "The Doctor's Lasagne",
+        "nameRu": "Лазанья",
+        "priceLkr": 2500,
+        "checkedAt": "2027-01-01",
+        "dish": "lasagne"
+      },
+      {
+        "name": "Fresh Pasta",
+        "nameRu": "Домашние феттучини",
+        "priceLkr": 1850,
+        "checkedAt": "2027-01-01",
+        "note": "помидоры, грибы, цукини",
+        "dish": "pasta"
+      },
+      {
+        "name": "Crispy Chicken Burger",
+        "nameRu": "Бургер с хрустящей курицей",
+        "priceLkr": 1850,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Beer Battered Fish Burger",
+        "nameRu": "Бургер с рыбой в кляре",
+        "priceLkr": 1850,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Pulled Pork Burger",
+        "nameRu": "Бургер с рваной свининой",
+        "priceLkr": 2000,
+        "checkedAt": "2027-01-01",
+        "dish": "burger"
+      },
+      {
+        "name": "Creamy Scrambled Eggs",
+        "nameRu": "Сливочный скрэмбл",
+        "priceLkr": 1400,
+        "checkedAt": "2027-01-01",
+        "note": "завтрак",
+        "dish": "scrambled-eggs"
+      },
+      {
+        "name": "Banana French Toast",
+        "nameRu": "Французские тосты с бананом",
+        "priceLkr": 1600,
+        "checkedAt": "2027-01-01",
+        "note": "завтрак",
+        "dish": "french-toast"
+      }
+    ],
+    "avoid": false,
+    "region": "Юг",
+    "inPlan": false,
+    "area": "Матара и Хирикетия",
+    "order": [
+      "Пицца из дровяной печи",
+      "Паста",
+      "Тунец татаки"
+    ],
+    "dishes": [
+      "pizza",
+      "lasagne",
+      "pasta",
+      "burger",
+      "french-toast",
+      "scrambled-eggs"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "07:30–22:00",
+    "menuNote": "Меню с сайта кафе без даты, цены могли вырасти",
+    "menuUrl": "https://thedoctorshouse.lk/"
+  },
+  {
+    "id": "niwahana",
+    "name": "Niwahana, Удавалаве",
+    "nameLocal": "Niwahana Restaurant Udawalawe",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🐘",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Niwahana Restaurant Udawalawe, Sri Lanka",
+    "why": [
+      "Обед рядом с парком, удобно 18.03 после сафари"
+    ],
+    "howToGet": "С тем же водителем, что и сафари 18.03.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юго-восток",
+    "inPlan": false,
+    "area": "Удавалаве",
+    "order": [
+      "Буфет: рис, дал, овощные карри, курица, пападам"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "dhal",
+      "chicken-curry",
+      "papadam"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "amba-kola",
+    "name": "Amba Kola Café, Удавалаве",
+    "nameLocal": "Amba Kola Cafe Udawalawe",
+    "category": "food",
+    "tier": "good",
+    "emoji": "🥭",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Amba Kola Cafe Udawalawe, Sri Lanka",
+    "why": [
+      "Сытный рис и карри, подают быстро"
+    ],
+    "howToGet": "С тем же водителем, что и сафари 18.03.",
+    "transport": "car_day",
+    "whatToDo": [],
+    "whenToCome": "Часы — в Google Maps",
+    "bring": [],
+    "pitfalls": [],
+    "contacts": [],
+    "photos": [],
+    "sources": "udawalawa.com, Tripadvisor — веб-поиск 01.01.2027",
+    "cuisine": "местная",
+    "stomach": "check",
+    "menu": [],
+    "avoid": false,
+    "region": "Юго-восток",
+    "inPlan": false,
+    "area": "Удавалаве",
+    "order": [
+      "Куриное карри"
+    ],
+    "dishes": [
+      "rice-and-curry",
+      "chicken-curry"
+    ],
+    "checkedAt": "2027-01-01"
+  },
+  {
+    "id": "o-mirissa",
+    "name": "O Mirissa Cafe & Bistro",
+    "nameLocal": "O Mirissa Cafe and Bistro",
+    "category": "food",
+    "tier": "top",
+    "emoji": "🍝",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "O Mirissa Cafe and Bistro, Mirissa, Sri Lanka",
+    "why": [
+      "Пицца, паста и брускетты, щедрые порции"
+    ],
+    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "transport": "tuktuk",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "pitfalls": [
+      "В час пик людно. В старых гидах часы другие, свежие источники дают 12:00–22:00"
+    ],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94774441452"
+      }
+    ],
+    "photos": [],
+    "sources": "Tripadvisor (2026), evendo.com — веб-поиск 01.01.2027",
+    "cuisine": "итальянская, европейская",
+    "stomach": "ok",
+    "menu": [],
+    "avoid": false,
+    "region": "Мирисса",
+    "inPlan": false,
+    "area": "Мирисса",
+    "order": [
+      "Пицца из дровяной печи",
+      "Паста",
+      "Брускетта"
+    ],
+    "dishes": [
+      "pizza",
+      "pasta",
+      "bruschetta"
+    ],
+    "checkedAt": "2027-01-01",
+    "hours": "12:00–22:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8,
+      "count": 1200
+    }
   }
 ]

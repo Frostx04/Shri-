@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import type { Place, Category, Tier } from '../data/schema';
-import { places, daysForPlace, hotel, info } from '../lib/data';
+import { places, daysForPlace, hotel, info, dishesOf } from '../lib/data';
 import { categoryMeta, tierMeta, stomachMeta } from '../lib/meta';
 import { haversineKm } from '../lib/geo';
 import { formatShort } from '../lib/time';
+import { formatSum, lkrToUzs, medianLkr } from '../lib/money';
 import { PageHeader } from '../components/ui';
 import { PlaceThumb } from '../components/PlaceVisual';
 import { TierBadge, StomachBadge } from '../components/Badges';
@@ -27,6 +28,8 @@ function firstDay(p: Place) {
 export function PlaceRow({ p, right }: { p: Place; right?: React.ReactNode }) {
   const d = daysForPlace.get(p.id);
   const dist = distanceFromHotel(p);
+  const median = p.category === 'food' && !p.avoid ? medianLkr(p.menu ?? []) : null;
+  const dishSum = median && formatSum(lkrToUzs(median, info.trip.uzsPerLkr));
   return (
     <Link to={`/place/${p.id}`} className={`card flex gap-3 p-2.5 active:scale-[0.99] transition-transform ${p.avoid ? 'border-[#e05a5a]' : ''}`}>
       <PlaceThumb place={p} className="h-20 w-20 shrink-0 rounded-[14px]" />
@@ -41,6 +44,8 @@ export function PlaceRow({ p, right }: { p: Place; right?: React.ReactNode }) {
           {d && <span className="chip bg-[var(--accent)]/15 text-accent">📅 {d.map(formatShort).join(', ')}</span>}
         </div>
         <div className="mt-1 flex flex-wrap gap-x-3 text-[0.82rem] text-soft">
+          {p.category === 'food' && !p.avoid && dishesOf(p).length > 0 && <span className="w-full truncate">{dishesOf(p).slice(0, 3).map((x) => x.name).join(' · ')}</span>}
+          {dishSum && <span className="w-full font-semibold text-accent">📋 Блюдо в среднем {dishSum}</span>}
           {isFinite(dist) && p.id !== 'hotel' && <span>{dist < 10 ? dist.toFixed(1) : Math.round(dist)} км</span>}
         </div>
       </div>

@@ -31,6 +31,14 @@ const animals = existsSync(resolve(root, 'data/animals.json'))
   ? check('animals.json', z.array(S.Animal), read('animals.json'))
   : [];
 
+const dishes = check('dishes.json', z.array(S.Dish), read('dishes.json'));
+const dishIds = new Set(dishes.map((d) => d.id));
+if (dishIds.size !== dishes.length) errors.push('dishes: дубликат id');
+for (const d of dishes) {
+  if (!d.photos.length) errors.push(`dishes.${d.id}: нет фото`);
+  for (const ph of d.photos) for (const f of [ph.src, ph.thumb]) if (f && !existsSync(resolve(root, 'public', f))) errors.push(`dishes.${d.id}: нет файла ${f}`);
+}
+
 const ids = new Set<string>();
 for (const p of places) {
   if (ids.has(p.id)) errors.push(`places: дубликат id ${p.id}`);
@@ -38,6 +46,9 @@ for (const p of places) {
   if (!p.howToGet?.trim()) errors.push(`places.${p.id}: пустой howToGet`);
   if (!p.sources?.trim()) errors.push(`places.${p.id}: пустой sources`);
   if (!info.regions.includes(p.region)) errors.push(`places.${p.id}: неизвестный регион «${p.region}»`);
+  for (const d of p.dishes ?? []) if (!dishIds.has(d)) errors.push(`places.${p.id}: нет блюда ${d}`);
+  for (const m of p.menu ?? []) if (m.dish && !dishIds.has(m.dish)) errors.push(`places.${p.id}: в меню нет блюда ${m.dish}`);
+  if (p.menu?.length && !p.menuNote) errors.push(`places.${p.id}: меню без menuNote (откуда цены)`);
   if (!p.coords) warnings.push(`places.${p.id}: нет координат`);
 }
 const tplIds = new Set(templates.map((t) => t.id));
@@ -72,7 +83,7 @@ for (const a of animals) {
 }
 
 const todo = places.filter((p) => JSON.stringify(p).includes('TODO')).length;
-console.log(`places: ${places.length}, days: ${days.length}, templates: ${templates.length}, itineraries: ${itineraries.length}, animals: ${animals.length}`);
+console.log(`places: ${places.length}, days: ${days.length}, templates: ${templates.length}, itineraries: ${itineraries.length}, animals: ${animals.length}, dishes: ${dishes.length}`);
 console.log(`мест с TODO: ${todo}; предупреждений: ${warnings.length}`);
 if (process.argv.includes('--verbose')) warnings.forEach((w) => console.log('  warn ' + w));
 if (errors.length) {

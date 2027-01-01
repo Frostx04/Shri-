@@ -50,3 +50,17 @@ export function midLkr(lkr: Range, usd: Range, rate = DEFAULT_RATE): number {
   if (usd) return ((usd[0] + usd[1]) / 2) * rate;
   return 0;
 }
+
+/** Меню кафе: рупии в сумы, округление до 500 сум. */
+export const lkrToUzs = (lkr: number, rate: number) => Math.round((lkr * rate) / 500) * 500;
+/** «88 500 сум», от миллиона — «1,2 млн сум». */
+export const formatSum = (uzs: number) =>
+  uzs >= 1_000_000 ? `${(uzs / 1_000_000).toFixed(1).replace('.', ',')}${nbsp}млн${nbsp}сум` : `${fmtNum(uzs)}${nbsp}сум`;
+
+/** Типичная цена блюда в кафе: медиана меню без напитков. Меньше четырёх цен — не показываем. */
+export function medianLkr(menu: { priceLkr: number; dish?: string }[]): number | null {
+  const a = menu.filter((m) => m.priceLkr > 0 && m.dish !== 'coffee').map((m) => m.priceLkr).sort((x, y) => x - y);
+  if (a.length < 4) return null;
+  const i = a.length >> 1;
+  return a.length % 2 ? a[i] : (a[i - 1] + a[i]) / 2;
+}

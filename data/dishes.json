@@ -1,0 +1,3087 @@
+[
+  {
+    "id": "hopper",
+    "name": "Хоппер",
+    "nameLocal": "Plain hopper (appa)",
+    "emoji": "🥣",
+    "group": "breakfast",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Тонкая хрустящая «чашечка» с мягким донышком",
+    "inside": [
+      "рисовая мука",
+      "кокосовое молоко",
+      "дрожжи или тодди для закваски"
+    ],
+    "tip": "Отламываем края и макаем в дал. Острый самбол просим отдельно",
+    "photos": [
+      {
+        "src": "photos/dishes/hopper/1.webp",
+        "thumb": "photos/dishes/hopper/1-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Kanka_egg_hoppers.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "egg-hopper",
+    "name": "Хоппер с яйцом",
+    "nameLocal": "Egg hopper (biththara appa)",
+    "emoji": "🍳",
+    "group": "breakfast",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Та же «чашечка», а внутри запечённое яйцо",
+    "inside": [
+      "рисовая мука",
+      "кокосовое молоко",
+      "яйцо",
+      "соль и перец"
+    ],
+    "tip": "Попросить «well done», чтобы яйцо было прожарено полностью",
+    "photos": [
+      {
+        "src": "photos/dishes/egg-hopper/1.webp",
+        "thumb": "photos/dishes/egg-hopper/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lanka-Egg_hoppers.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/egg-hopper/2.webp",
+        "thumb": "photos/dishes/egg-hopper/2-thumb.webp",
+        "author": "Z thomas",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_hoppers_sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "string-hoppers",
+    "name": "Стринг-хопперы",
+    "nameLocal": "String hoppers (idiyappam)",
+    "emoji": "🍜",
+    "group": "breakfast",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Паровые «гнёзда» из рисовой лапши",
+    "inside": [
+      "рисовая мука",
+      "вода",
+      "соль"
+    ],
+    "tip": "Сами по себе пресные: едят с далом и кокосовой подливкой кири ходи",
+    "photos": [
+      {
+        "src": "photos/dishes/string-hoppers/1.webp",
+        "thumb": "photos/dishes/string-hoppers/1-thumb.webp",
+        "author": "r-z",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/66795748@N00/2252037176",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/dishes/string-hoppers/2.webp",
+        "thumb": "photos/dishes/string-hoppers/2-thumb.webp",
+        "author": "Rameshng",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/39107352@N08/5930501145",
+        "provider": "openverse"
+      }
+    ]
+  },
+  {
+    "id": "kiribath",
+    "name": "Кирибат",
+    "nameLocal": "Kiribath (milk rice)",
+    "emoji": "🍚",
+    "group": "breakfast",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Молочный рис, нарезанный ромбами. Праздничный завтрак",
+    "inside": [
+      "белый рис",
+      "кокосовое молоко",
+      "соль"
+    ],
+    "tip": "Рядом кладут лунумирис, он очень острый. Вкусно и с бананом или пальмовым сахаром",
+    "photos": [
+      {
+        "src": "photos/dishes/kiribath/1.webp",
+        "thumb": "photos/dishes/kiribath/1-thumb.webp",
+        "author": "AntanO",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiribath.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/kiribath/2.webp",
+        "thumb": "photos/dishes/kiribath/2-thumb.webp",
+        "author": "AntanO",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiribath_(milk_rice).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pol-roti",
+    "name": "Пол роти",
+    "nameLocal": "Pol roti (coconut roti)",
+    "emoji": "🫓",
+    "group": "breakfast",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Плотная лепёшка с кокосом с горячей сковороды",
+    "inside": [
+      "пшеничная мука",
+      "тёртый кокос",
+      "соль",
+      "иногда лук и зелёный чили"
+    ],
+    "tip": "Просить «no chili». Хорошо с далом или маслом и джемом",
+    "photos": [
+      {
+        "src": "photos/dishes/pol-roti/1.webp",
+        "thumb": "photos/dishes/pol-roti/1-thumb.webp",
+        "author": "Ralbahitha",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coconut_Roti.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pittu",
+    "name": "Питту",
+    "nameLocal": "Pittu",
+    "emoji": "🥥",
+    "group": "breakfast",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Рассыпчатый паровой цилиндр из риса и кокоса",
+    "inside": [
+      "рисовая мука",
+      "тёртый кокос",
+      "соль"
+    ],
+    "tip": "Поливают кокосовым молоком, едят с карри",
+    "photos": [
+      {
+        "src": "photos/dishes/pittu/1.webp",
+        "thumb": "photos/dishes/pittu/1-thumb.webp",
+        "author": "Mathew Jibin",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=40678677",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pittu/2.webp",
+        "thumb": "photos/dishes/pittu/2-thumb.webp",
+        "author": "Anto Paul",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=40954559",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "dosa",
+    "name": "Доса",
+    "nameLocal": "Thosai / masala dosa",
+    "emoji": "🌯",
+    "group": "breakfast",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Большой тонкий блин из тамильской кухни",
+    "inside": [
+      "рис",
+      "чечевица урад",
+      "внутри масала-досы картофель, лук, куркума"
+    ],
+    "tip": "Чатни и самбар в мисочках бывают острыми, пробовать с краю",
+    "photos": [
+      {
+        "src": "photos/dishes/dosa/1.webp",
+        "thumb": "photos/dishes/dosa/1-thumb.webp",
+        "author": "ideowl",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/58163275@N00/4449357025",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/dishes/dosa/2.webp",
+        "thumb": "photos/dishes/dosa/2-thumb.webp",
+        "author": "SteveR-",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=19553364",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "rice-and-curry",
+    "name": "Рис и карри",
+    "nameLocal": "Rice and curry",
+    "emoji": "🍛",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Главное блюдо острова: рис и несколько разных карри сразу",
+    "inside": [
+      "рис",
+      "дал",
+      "3–6 овощных карри",
+      "рыба или курица по желанию",
+      "самбол",
+      "пападам"
+    ],
+    "tip": "Заказывать «not spicy». Лучше в обед, когда всё свежее. В некоторых кафе просят заказать заранее",
+    "photos": [
+      {
+        "src": "photos/dishes/rice-and-curry/1.webp",
+        "thumb": "photos/dishes/rice-and-curry/1-thumb.webp",
+        "author": "Kent Wang",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_rice_and_curry.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/rice-and-curry/2.webp",
+        "thumb": "photos/dishes/rice-and-curry/2-thumb.webp",
+        "author": "Syced",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rice_and_curry_at_Liberty_Mall_food_court.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/rice-and-curry/3.webp",
+        "thumb": "photos/dishes/rice-and-curry/3-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sp%C3%A9cialit%C3%A9s_srilankaises.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "dhal",
+    "name": "Дал (париппу)",
+    "nameLocal": "Dhal curry (parippu)",
+    "emoji": "🟡",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Нежная красная чечевица в кокосовом молоке",
+    "inside": [
+      "красная чечевица",
+      "кокосовое молоко",
+      "куркума",
+      "лук",
+      "чеснок",
+      "горчичное семя",
+      "листья карри"
+    ],
+    "tip": "Самое мягкое карри, с него и начинаем знакомство",
+    "photos": [
+      {
+        "src": "photos/dishes/dhal/1.webp",
+        "thumb": "photos/dishes/dhal/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhal-Sri_Lanka_(2).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/dhal/2.webp",
+        "thumb": "photos/dishes/dhal/2-thumb.webp",
+        "author": "kawanet",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/50902562@N00/5564065900",
+        "provider": "openverse"
+      }
+    ]
+  },
+  {
+    "id": "chicken-curry",
+    "name": "Куриное карри",
+    "nameLocal": "Chicken curry",
+    "emoji": "🍗",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Курица в густой пряной подливке, часто на кости",
+    "inside": [
+      "курица",
+      "обжаренная смесь карри",
+      "кокосовое молоко",
+      "лук",
+      "чеснок",
+      "имбирь",
+      "корица"
+    ],
+    "tip": "Ланкийская смесь тёмная и жгучая, просить «mild»",
+    "photos": [
+      {
+        "src": "photos/dishes/chicken-curry/1.webp",
+        "thumb": "photos/dishes/chicken-curry/1-thumb.webp",
+        "author": "Swarnamala Priyadarshani",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_lankan_chicken_curry.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fish-curry",
+    "name": "Рыбное карри",
+    "nameLocal": "Fish curry",
+    "emoji": "🐟",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Свежая рыба в кокосовой подливке",
+    "inside": [
+      "тунец или другая местная рыба",
+      "кокосовое молоко",
+      "куркума",
+      "помидор или тамаринд",
+      "листья карри"
+    ],
+    "tip": "Есть белое карри, оно мягче, и красное с чили. Просить «white curry»",
+    "photos": [
+      {
+        "src": "photos/dishes/fish-curry/1.webp",
+        "thumb": "photos/dishes/fish-curry/1-thumb.webp",
+        "author": "Jkwinter",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Srilankan_fish_curry.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fish-curry/2.webp",
+        "thumb": "photos/dishes/fish-curry/2-thumb.webp",
+        "author": "Graham Hills from Singapore, Singapore",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_curry_Sari_Ratu.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "ambul-thiyal",
+    "name": "Амбул тиял",
+    "nameLocal": "Ambul thiyal (sour fish curry)",
+    "emoji": "🐠",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Кисло-перечный тунец без подливки, гордость юга",
+    "inside": [
+      "тунец",
+      "горака (кислый сушёный плод)",
+      "чёрный перец",
+      "чеснок",
+      "корица",
+      "листья карри"
+    ],
+    "tip": "Сухие плотные кусочки, вкус кислый и яркий. Брать к рису. На фото тунец в одном из глиняных горшков, рядом закуски к рису",
+    "photos": [
+      {
+        "src": "photos/dishes/ambul-thiyal/1.webp",
+        "thumb": "photos/dishes/ambul-thiyal/1-thumb.webp",
+        "author": "Rangani Kaushalya",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_cuisine_-_Achcharu,_Brinjal_moju,_Fish_embul_thiyal.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "jackfruit-curry",
+    "name": "Карри из джекфрута",
+    "nameLocal": "Jackfruit curry (polos / kos)",
+    "emoji": "🌳",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Молодой джекфрут: волокнистый, похож на мясо",
+    "inside": [
+      "джекфрут",
+      "кокосовое молоко",
+      "смесь карри",
+      "корица",
+      "листья карри"
+    ],
+    "tip": "Сытная замена мясу. «Polos» — молодой плод, «kos» — зрелее и мягче",
+    "photos": [
+      {
+        "src": "photos/dishes/jackfruit-curry/1.webp",
+        "thumb": "photos/dishes/jackfruit-curry/1-thumb.webp",
+        "author": "SwingingUvula",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punjabi-style_Jackfruit_curry.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/jackfruit-curry/2.webp",
+        "thumb": "photos/dishes/jackfruit-curry/2-thumb.webp",
+        "author": "Yakshitha",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raw_Jackfruit_Curry.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pumpkin-curry",
+    "name": "Карри из тыквы",
+    "nameLocal": "Pumpkin curry (wattakka)",
+    "emoji": "🎃",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Сладковатая мягкая тыква",
+    "inside": [
+      "тыква",
+      "кокосовое молоко",
+      "куркума",
+      "чеснок",
+      "горчичное семя",
+      "листья карри"
+    ],
+    "tip": "Одно из самых нежных карри на столе",
+    "photos": [
+      {
+        "src": "photos/dishes/pumpkin-curry/1.webp",
+        "thumb": "photos/dishes/pumpkin-curry/1-thumb.webp",
+        "author": "Mdsmds0",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_Curry_(Kaddu_Ki_Sabzi).JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pumpkin-curry/2.webp",
+        "thumb": "photos/dishes/pumpkin-curry/2-thumb.webp",
+        "author": "Schwäbin",
+        "license": "CC BY-SA 3.0 de",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbisgem%C3%BCse02.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "beetroot-curry",
+    "name": "Карри из свёклы",
+    "nameLocal": "Beetroot curry",
+    "emoji": "🫜",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Ярко-розовое и сладковатое",
+    "inside": [
+      "свёкла",
+      "кокосовое молоко",
+      "лук",
+      "корица",
+      "листья карри"
+    ],
+    "tip": "Почти не острое, если попросить без зелёного чили",
+    "photos": [
+      {
+        "src": "photos/dishes/beetroot-curry/1.webp",
+        "thumb": "photos/dishes/beetroot-curry/1-thumb.webp",
+        "author": "Sanjoykanneth",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BEETROOT_THORAN.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/beetroot-curry/2.webp",
+        "thumb": "photos/dishes/beetroot-curry/2-thumb.webp",
+        "author": "Sivasankari",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beetroot_Curry_Rice.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "cashew-curry",
+    "name": "Карри из кешью",
+    "nameLocal": "Cashew curry (kaju maluwa)",
+    "emoji": "🥜",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Мягкие варёные кешью в сливочной подливке",
+    "inside": [
+      "кешью",
+      "кокосовое молоко",
+      "куркума",
+      "лук",
+      "корица",
+      "пандан"
+    ],
+    "tip": "Осторожно при аллергии на орехи",
+    "photos": [
+      {
+        "src": "photos/dishes/cashew-curry/1.webp",
+        "thumb": "photos/dishes/cashew-curry/1-thumb.webp",
+        "author": "Prasadsovani",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cashew_Curry.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "wambatu-moju",
+    "name": "Вамбату моджу",
+    "nameLocal": "Brinjal moju (wambatu moju)",
+    "emoji": "🍆",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Баклажаны в кисло-сладкой карамельной заправке",
+    "inside": [
+      "жареный баклажан",
+      "лук-шалот",
+      "уксус",
+      "сахар",
+      "горчица",
+      "чили"
+    ],
+    "tip": "Это закуска к рису, берут по ложечке",
+    "photos": [
+      {
+        "src": "photos/dishes/wambatu-moju/1.webp",
+        "thumb": "photos/dishes/wambatu-moju/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brinjal-Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "lamprais",
+    "name": "Лампрайс",
+    "nameLocal": "Lamprais",
+    "emoji": "🍃",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Рис с карри, запечённые в банановом листе",
+    "inside": [
+      "рис на бульоне",
+      "мясное карри",
+      "фрикадельки",
+      "моджу из баклажана",
+      "луковый самбол",
+      "паста из креветок"
+    ],
+    "tip": "Наследие голландских бюргеров. Лист не едят",
+    "photos": [
+      {
+        "src": "photos/dishes/lamprais/1.webp",
+        "thumb": "photos/dishes/lamprais/1-thumb.webp",
+        "author": "AntanO",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamprais_(Sri_Lankan_cuisine).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/lamprais/2.webp",
+        "thumb": "photos/dishes/lamprais/2-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamprais_(2).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/lamprais/3.webp",
+        "thumb": "photos/dishes/lamprais/3-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamprais_(SL).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fried-rice",
+    "name": "Жареный рис",
+    "nameLocal": "Fried rice",
+    "emoji": "🍚",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "ok",
+    "short": "Понятное и мягкое блюдо, есть почти везде",
+    "inside": [
+      "рис",
+      "яйцо",
+      "морковь",
+      "лук-порей",
+      "соевый соус",
+      "курица, креветки или овощи"
+    ],
+    "tip": "Хороший выбор, если от карри устали. Чили подают отдельно",
+    "photos": [
+      {
+        "src": "photos/dishes/fried-rice/1.webp",
+        "thumb": "photos/dishes/fried-rice/1-thumb.webp",
+        "author": "Shamli071",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasigroni_Rice.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fried-rice/2.webp",
+        "thumb": "photos/dishes/fried-rice/2-thumb.webp",
+        "author": "Shamli071.",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_in_Colombo,_Sri_Lanka_-_20111003.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "biryani",
+    "name": "Бирьяни",
+    "nameLocal": "Biryani (buriyani)",
+    "emoji": "🍲",
+    "group": "rice",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Ароматный рис, приготовленный вместе с мясом",
+    "inside": [
+      "рис басмати",
+      "курица или баранина",
+      "йогурт",
+      "кардамон, гвоздика, корица",
+      "жареный лук",
+      "яйцо"
+    ],
+    "tip": "Порции огромные, одной может хватить на двоих",
+    "photos": [
+      {
+        "src": "photos/dishes/biryani/1.webp",
+        "thumb": "photos/dishes/biryani/1-thumb.webp",
+        "author": "Kennedy Bundi",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Biriani_with_onion_slices_and_Lettuce.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/biryani/2.webp",
+        "thumb": "photos/dishes/biryani/2-thumb.webp",
+        "author": "Kcdtsg",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biryani.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pol-sambol",
+    "name": "Пол самбол",
+    "nameLocal": "Pol sambol",
+    "emoji": "🥥",
+    "group": "rice",
+    "heat": 3,
+    "stomach": "spicy",
+    "short": "Кокосовая «посыпка» ко всему",
+    "inside": [
+      "свежий тёртый кокос",
+      "сушёный чили",
+      "красный лук",
+      "лайм",
+      "соль",
+      "часто сушёная мальдивская рыба"
+    ],
+    "tip": "Острый и с рыбой, даже когда остальное блюдо овощное. Пробовать с кончика ложки",
+    "photos": [
+      {
+        "src": "photos/dishes/pol-sambol/1.webp",
+        "thumb": "photos/dishes/pol-sambol/1-thumb.webp",
+        "author": "Rapa123",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pol_Sambola.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pol-sambol/2.webp",
+        "thumb": "photos/dishes/pol-sambol/2-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pol_Sambol.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "gotukola",
+    "name": "Готукола самбол",
+    "nameLocal": "Gotukola sambol",
+    "emoji": "🌿",
+    "group": "rice",
+    "heat": 1,
+    "stomach": "check",
+    "short": "Свежий салат из рубленой травы с кокосом",
+    "inside": [
+      "листья готуколы",
+      "тёртый кокос",
+      "лук",
+      "лайм",
+      "соль"
+    ],
+    "tip": "Зелень сырая, берём только в проверенном месте",
+    "photos": [
+      {
+        "src": "photos/dishes/gotukola/1.webp",
+        "thumb": "photos/dishes/gotukola/1-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mallung.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "papadam",
+    "name": "Пападам",
+    "nameLocal": "Papadam",
+    "emoji": "🫓",
+    "group": "rice",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Хрустящие чипсы-лепёшки к рису",
+    "inside": [
+      "мука из бобов урад",
+      "соль",
+      "масло для жарки"
+    ],
+    "tip": "Крошим прямо в рис",
+    "photos": [
+      {
+        "src": "photos/dishes/papadam/1.webp",
+        "thumb": "photos/dishes/papadam/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papadam-Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/papadam/2.webp",
+        "thumb": "photos/dishes/papadam/2-thumb.webp",
+        "author": "Charles Haynes from Sydney, Australia",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deep_fried_rice_Papad.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "kottu",
+    "name": "Котту",
+    "nameLocal": "Kottu roti",
+    "emoji": "🔪",
+    "group": "street",
+    "heat": 2,
+    "stomach": "spicy",
+    "short": "Рубленая лепёшка, обжаренная на раскалённой плите. Слышно за квартал",
+    "inside": [
+      "лепёшка годамба",
+      "яйцо",
+      "капуста, морковь, лук",
+      "курица, сыр или морепродукты",
+      "подливка карри"
+    ],
+    "tip": "Просить «no chili, curry sauce on the side». С сыром мягче",
+    "photos": [
+      {
+        "src": "photos/dishes/kottu/1.webp",
+        "thumb": "photos/dishes/kottu/1-thumb.webp",
+        "author": "Janice99999999999",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kottu.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/kottu/2.webp",
+        "thumb": "photos/dishes/kottu/2-thumb.webp",
+        "author": "August Dominus",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_kotthu.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/kottu/3.webp",
+        "thumb": "photos/dishes/kottu/3-thumb.webp",
+        "author": "Thamizhpparithi Maari",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aesthetic_Koththu_Patatta.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "stuffed-roti",
+    "name": "Роти с начинкой",
+    "nameLocal": "Vegetable / egg / cheese roti",
+    "emoji": "🫔",
+    "group": "street",
+    "heat": 1,
+    "stomach": "check",
+    "short": "Тонкая лепёшка, сложенная конвертом или треугольником",
+    "inside": [
+      "пшеничное тесто",
+      "картофель, лук и карри, либо яйцо, сыр, авокадо, курица"
+    ],
+    "tip": "Самое мягкое: с сыром, с яйцом или с авокадо",
+    "photos": [
+      {
+        "src": "photos/dishes/stuffed-roti/1.webp",
+        "thumb": "photos/dishes/stuffed-roti/1-thumb.webp",
+        "author": "Indi Samarajiva",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veechu_Rotti.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "sweet-roti",
+    "name": "Сладкая роти",
+    "nameLocal": "Chocolate banana roti",
+    "emoji": "🍌",
+    "group": "street",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Горячая лепёшка с бананом и шоколадом",
+    "inside": [
+      "пшеничное тесто",
+      "банан",
+      "шоколад",
+      "иногда мёд или кокос"
+    ],
+    "tip": "Один из лучших десертов в роти-лавках",
+    "photos": [
+      {
+        "src": "photos/dishes/sweet-roti/1.webp",
+        "thumb": "photos/dishes/sweet-roti/1-thumb.webp",
+        "author": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/sweet-roti/2.webp",
+        "thumb": "photos/dishes/sweet-roti/2-thumb.webp",
+        "author": "Sumit Surai",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_Chocolate_Pancake.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "isso-vadai",
+    "name": "Иссо вадей",
+    "nameLocal": "Isso vadei (prawn vadai)",
+    "emoji": "🦐",
+    "group": "street",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Хрустящая лепёшка из чечевицы с целыми креветками сверху",
+    "inside": [
+      "чечевица",
+      "креветки",
+      "лук",
+      "чили",
+      "листья карри"
+    ],
+    "tip": "Уличная еда: брать только с пылу с жару. Соусы сверху острые",
+    "photos": [
+      {
+        "src": "photos/dishes/isso-vadai/1.webp",
+        "thumb": "photos/dishes/isso-vadai/1-thumb.webp",
+        "author": "Jérôme Decq",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beignets_de_crevettes_%C3%A0_Colombo.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "ulundu-vadai",
+    "name": "Улунду вадей",
+    "nameLocal": "Ulundu vadei",
+    "emoji": "🍩",
+    "group": "street",
+    "heat": 1,
+    "stomach": "check",
+    "short": "Солёный «пончик»: хрустящий снаружи, мягкий внутри",
+    "inside": [
+      "чечевица урад",
+      "лук",
+      "перец",
+      "листья карри",
+      "масло для жарки"
+    ],
+    "tip": "Макают в кокосовый чатни",
+    "photos": [
+      {
+        "src": "photos/dishes/ulundu-vadai/1.webp",
+        "thumb": "photos/dishes/ulundu-vadai/1-thumb.webp",
+        "author": "Ravi Talwar",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medu_Vada_with_chutnies.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/ulundu-vadai/2.webp",
+        "thumb": "photos/dishes/ulundu-vadai/2-thumb.webp",
+        "author": "Mdsmds0",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "samosa",
+    "name": "Самоса",
+    "nameLocal": "Samosa",
+    "emoji": "🥟",
+    "group": "street",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Жареный треугольник с пряной начинкой",
+    "inside": [
+      "тонкое тесто",
+      "картофель с горошком либо курица",
+      "карри",
+      "лук"
+    ],
+    "tip": "Спросить, что внутри и острое ли",
+    "photos": [
+      {
+        "src": "photos/dishes/samosa/1.webp",
+        "thumb": "photos/dishes/samosa/1-thumb.webp",
+        "author": "Jen Arrr",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_Samosas_(7558541924).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/samosa/2.webp",
+        "thumb": "photos/dishes/samosa/2-thumb.webp",
+        "author": "Kent Wang from London, United Kingdom",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aushak,_sambosa,_bulanee_(4415940364).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "rolls-cutlets",
+    "name": "Роллы и котлетки",
+    "nameLocal": "Rolls, patties & cutlets (short eats)",
+    "emoji": "🥠",
+    "group": "street",
+    "heat": 2,
+    "stomach": "check",
+    "short": "«Шорт-итс»: закуски из пекарни к чаю",
+    "inside": [
+      "рыба, курица или овощи с картофелем",
+      "блинчик",
+      "панировка"
+    ],
+    "tip": "Если их принесли тарелкой, платят только за съеденное",
+    "photos": [
+      {
+        "src": "photos/dishes/rolls-cutlets/1.webp",
+        "thumb": "photos/dishes/rolls-cutlets/1-thumb.webp",
+        "author": "Dennis Sylvester Hurd",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Food.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/rolls-cutlets/2.webp",
+        "thumb": "photos/dishes/rolls-cutlets/2-thumb.webp",
+        "author": "Bawva",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri-lankan-snacks.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "grilled-fish",
+    "name": "Рыба на гриле",
+    "nameLocal": "Grilled fish",
+    "emoji": "🔥",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Целая рыба или филе с огня",
+    "inside": [
+      "рыба дня",
+      "чеснок",
+      "лайм",
+      "масло",
+      "соль"
+    ],
+    "tip": "Выбрать рыбу на прилавке, взвесить при вас и узнать цену до готовки. Просить без чили",
+    "photos": [
+      {
+        "src": "photos/dishes/grilled-fish/1.webp",
+        "thumb": "photos/dishes/grilled-fish/1-thumb.webp",
+        "author": "Valdavia",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicharro_asado_con_bilba%C3%ADna.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/grilled-fish/2.webp",
+        "thumb": "photos/dishes/grilled-fish/2-thumb.webp",
+        "author": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiangmai_grilled_fish_thanin_market.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "tuna-steak",
+    "name": "Стейк из тунца",
+    "nameLocal": "Tuna steak (yellowfin)",
+    "emoji": "🥩",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Плотный местный тунец с гриля",
+    "inside": [
+      "жёлтопёрый тунец",
+      "чеснок",
+      "лайм",
+      "масло",
+      "гарнир"
+    ],
+    "tip": "Попросить «well done», сырую середину лучше не брать",
+    "photos": [
+      {
+        "src": "photos/dishes/tuna-steak/1.webp",
+        "thumb": "photos/dishes/tuna-steak/1-thumb.webp",
+        "author": "Nikchick",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_at_Agio_-_2007_01.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/tuna-steak/2.webp",
+        "thumb": "photos/dishes/tuna-steak/2-thumb.webp",
+        "author": "No machine-readable author provided. Chensiyuan assumed (based on copyright clai",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tuna_steak.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "devilled-prawns",
+    "name": "Девил-креветки",
+    "nameLocal": "Devilled prawns",
+    "emoji": "🍤",
+    "group": "sea",
+    "heat": 3,
+    "stomach": "spicy",
+    "short": "Креветки в липком остро-сладком соусе",
+    "inside": [
+      "креветки",
+      "перец",
+      "лук",
+      "помидор",
+      "соус чили",
+      "соевый соус"
+    ],
+    "tip": "«Devilled» в меню всегда значит остро. Мягкая замена: garlic butter prawns",
+    "photos": [
+      {
+        "src": "photos/dishes/devilled-prawns/1.webp",
+        "thumb": "photos/dishes/devilled-prawns/1-thumb.webp",
+        "author": "SijiR",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Deviled_Prawns_IMG20261115212842.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "hot-butter-cuttlefish",
+    "name": "Каракатица в масле",
+    "nameLocal": "Hot butter cuttlefish (HBC)",
+    "emoji": "🦑",
+    "group": "sea",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Хрустящие кусочки в кляре со сливочным маслом",
+    "inside": [
+      "каракатица или кальмар",
+      "мука и крахмал",
+      "сливочное масло",
+      "зелёный лук",
+      "сушёный чили"
+    ],
+    "tip": "Чили крупный, его легко отложить. Просить «less chili»",
+    "photos": [
+      {
+        "src": "photos/dishes/hot-butter-cuttlefish/1.webp",
+        "thumb": "photos/dishes/hot-butter-cuttlefish/1-thumb.webp",
+        "author": "NandaAbeysekera",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hot_butter_cuttlefish_in_a_bowl.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/hot-butter-cuttlefish/2.webp",
+        "thumb": "photos/dishes/hot-butter-cuttlefish/2-thumb.webp",
+        "author": "rhythmicdiaspora",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plate_of_Hot_Butter_Cuttlefish.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "crab-curry",
+    "name": "Краб карри",
+    "nameLocal": "Crab curry",
+    "emoji": "🦀",
+    "group": "sea",
+    "heat": 3,
+    "stomach": "spicy",
+    "short": "Целый краб в густом пряном соусе",
+    "inside": [
+      "краб",
+      "обжаренная смесь карри",
+      "кокосовое молоко",
+      "листья моринги",
+      "чеснок"
+    ],
+    "tip": "Едят руками, будет весело и грязно. Просить «mild»",
+    "photos": [
+      {
+        "src": "photos/dishes/crab-curry/1.webp",
+        "thumb": "photos/dishes/crab-curry/1-thumb.webp",
+        "author": "Eatprayeat",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coastal_food.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/crab-curry/2.webp",
+        "thumb": "photos/dishes/crab-curry/2-thumb.webp",
+        "author": "Nithajay",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chimboricha_Kalvan.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/crab-curry/3.webp",
+        "thumb": "photos/dishes/crab-curry/3-thumb.webp",
+        "author": "Masha999",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crabs,_Fish_Market_Street,_Galle,_Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "lobster",
+    "name": "Лобстер на гриле",
+    "nameLocal": "Grilled lobster",
+    "emoji": "🦞",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Праздничный ужин у моря",
+    "inside": [
+      "лобстер",
+      "сливочное масло",
+      "чеснок",
+      "лайм"
+    ],
+    "tip": "Продают на вес: сначала вес и цена, потом гриль",
+    "photos": [
+      {
+        "src": "photos/dishes/lobster/1.webp",
+        "thumb": "photos/dishes/lobster/1-thumb.webp",
+        "author": "BrokenSphere",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lobster_tail_with_sides.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "seafood-platter",
+    "name": "Морская тарелка",
+    "nameLocal": "Seafood platter",
+    "emoji": "🍽️",
+    "group": "sea",
+    "heat": 1,
+    "stomach": "check",
+    "short": "Всего понемногу, обычно на двоих",
+    "inside": [
+      "рыба",
+      "креветки",
+      "кальмары",
+      "иногда краб или лобстер",
+      "рис или картофель",
+      "соусы"
+    ],
+    "tip": "Попросить соусы отдельно",
+    "photos": [
+      {
+        "src": "photos/dishes/seafood-platter/1.webp",
+        "thumb": "photos/dishes/seafood-platter/1-thumb.webp",
+        "author": "Benreis",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fischplatte.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/seafood-platter/2.webp",
+        "thumb": "photos/dishes/seafood-platter/2-thumb.webp",
+        "author": "Kgbo",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seafood_plater_at_Gold_Coast_Queensland,_Australia,_2019.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "poke-bowl",
+    "name": "Поке",
+    "nameLocal": "Poke bowl",
+    "emoji": "🥗",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Рис, рыба и овощи в одной миске",
+    "inside": [
+      "рис",
+      "тунец",
+      "авокадо",
+      "манго",
+      "огурец",
+      "соевый соус",
+      "кунжут"
+    ],
+    "tip": "Тунец обычно сырой. Мягкий вариант: с готовой рыбой, курицей или тофу",
+    "photos": [
+      {
+        "src": "photos/dishes/poke-bowl/1.webp",
+        "thumb": "photos/dishes/poke-bowl/1-thumb.webp",
+        "author": "Mojmir Churavy",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poke_Bowl_Losos_Zlaty_Klas_2025.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/poke-bowl/2.webp",
+        "thumb": "photos/dishes/poke-bowl/2-thumb.webp",
+        "author": "Andy Li",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmon_%26_Tuna_Poke_Bowl_(M)_with_Spicy_Mayo_sauce_-_Kitokito_2025-04-25.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "tuna-sashimi",
+    "name": "Сашими из тунца",
+    "nameLocal": "Tuna sashimi",
+    "emoji": "🍣",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Ломтики сырого тунца",
+    "inside": [
+      "сырой тунец",
+      "соевый соус",
+      "васаби",
+      "имбирь"
+    ],
+    "tip": "Сырая рыба в жару — всегда риск. Не перед дальней дорогой",
+    "photos": [
+      {
+        "src": "photos/dishes/tuna-sashimi/1.webp",
+        "thumb": "photos/dishes/tuna-sashimi/1-thumb.webp",
+        "author": "Santiago M. Mola (ColdWind)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assorted_sashimi.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "tom-yum",
+    "name": "Том ям",
+    "nameLocal": "Tom yum",
+    "emoji": "🍲",
+    "group": "sea",
+    "heat": 3,
+    "stomach": "spicy",
+    "short": "Кисло-острый тайский суп",
+    "inside": [
+      "бульон",
+      "креветки",
+      "грибы",
+      "лемонграсс",
+      "лайм",
+      "галангал",
+      "чили"
+    ],
+    "tip": "Просить «no chili», остальной вкус останется",
+    "photos": [
+      {
+        "src": "photos/dishes/tom-yum/1.webp",
+        "thumb": "photos/dishes/tom-yum/1-thumb.webp",
+        "author": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maphrao_on_nam_khon.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/tom-yum/2.webp",
+        "thumb": "photos/dishes/tom-yum/2-thumb.webp",
+        "author": "Tomyumsoup.gif: Kcdtsg derivative work: NativeForeigner (talk)",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomyumsoup.png",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "curd-treacle",
+    "name": "Кёрд с патокой",
+    "nameLocal": "Curd & treacle (kiri pani)",
+    "emoji": "🍯",
+    "group": "sweet",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Густой буйволиный йогурт с пальмовым сиропом",
+    "inside": [
+      "йогурт из буйволиного молока",
+      "сироп пальмы китул"
+    ],
+    "tip": "Юг славится кёрдом, его продают в глиняных горшочках",
+    "photos": [
+      {
+        "src": "photos/dishes/curd-treacle/1.webp",
+        "thumb": "photos/dishes/curd-treacle/1-thumb.webp",
+        "author": "Hafiz Issadeen, Dharga Town, Sri Lanka",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curd_and_treacle.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/curd-treacle/2.webp",
+        "thumb": "photos/dishes/curd-treacle/2-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curd_%26_treacle-Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "watalappam",
+    "name": "Ваталаппам",
+    "nameLocal": "Watalappam",
+    "emoji": "🍮",
+    "group": "sweet",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Кокосовый пудинг с карамельным вкусом",
+    "inside": [
+      "кокосовое молоко",
+      "пальмовый сахар джаггери",
+      "яйца",
+      "кардамон",
+      "мускатный орех",
+      "кешью"
+    ],
+    "tip": "Не брать при аллергии на яйца и орехи",
+    "photos": [
+      {
+        "src": "photos/dishes/watalappam/1.webp",
+        "thumb": "photos/dishes/watalappam/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Watalappan-Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pani-pol",
+    "name": "Сладкие роти с кокосом",
+    "nameLocal": "Pani roti / pani pol",
+    "emoji": "🥞",
+    "group": "sweet",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Тонкий блинчик с кокосом в сиропе",
+    "inside": [
+      "мука",
+      "яйцо",
+      "тёртый кокос",
+      "сироп китул или джаггери",
+      "кардамон"
+    ],
+    "tip": "Вкусно к чаю или на завтрак",
+    "photos": [
+      {
+        "src": "photos/dishes/pani-pol/1.webp",
+        "thumb": "photos/dishes/pani-pol/1-thumb.webp",
+        "author": "Rangani Kaushalya",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_cuisine_-_Pani_roti.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "kokis-kavum",
+    "name": "Кокис и кавум",
+    "nameLocal": "Kokis & kavum",
+    "emoji": "🌼",
+    "group": "sweet",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Новогодние сладости: хрустящий цветок и жареный пряник",
+    "inside": [
+      "рисовая мука",
+      "кокосовое молоко",
+      "сироп китул",
+      "масло для жарки"
+    ],
+    "tip": "Их готовят к ланкийскому Новому году в апреле, но в лавках бывают и раньше",
+    "photos": [
+      {
+        "src": "photos/dishes/kokis-kavum/1.webp",
+        "thumb": "photos/dishes/kokis-kavum/1-thumb.webp",
+        "author": "Chamal N",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kokis.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/kokis-kavum/2.webp",
+        "thumb": "photos/dishes/kokis-kavum/2-thumb.webp",
+        "author": "Chamal N",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Konda_Kavum_01.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "gelato",
+    "name": "Джелато",
+    "nameLocal": "Gelato",
+    "emoji": "🍦",
+    "group": "sweet",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Спасение после прогулки по форту",
+    "inside": [
+      "молоко или фруктовое пюре",
+      "сахар",
+      "кокос, кешью, манго"
+    ],
+    "tip": "В Isle of Gelato хвалят кокос и кешью",
+    "photos": [
+      {
+        "src": "photos/dishes/gelato/1.webp",
+        "thumb": "photos/dishes/gelato/1-thumb.webp",
+        "author": "Filipe Fortes from New York, United States",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Championship_Gelato.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/gelato/2.webp",
+        "thumb": "photos/dishes/gelato/2-thumb.webp",
+        "author": "4028mdk09",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Becher_gemischtes_Eis_mit_Sahne.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "king-coconut",
+    "name": "Королевский кокос",
+    "nameLocal": "King coconut (thambili)",
+    "emoji": "🥥",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Оранжевый кокос с прохладной сладкой водой",
+    "inside": [
+      "кокосовая вода и ничего больше"
+    ],
+    "tip": "Открывают при вас. Лучший напиток в жару. Просить свою трубочку",
+    "photos": [
+      {
+        "src": "photos/dishes/king-coconut/1.webp",
+        "thumb": "photos/dishes/king-coconut/1-thumb.webp",
+        "author": "Kalai",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_Coconut.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/king-coconut/2.webp",
+        "thumb": "photos/dishes/king-coconut/2-thumb.webp",
+        "author": "Sgroey",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meal_at_Matey_Hut,_Ella,_Sri_Lanka.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fruit",
+    "name": "Фрукты",
+    "nameLocal": "Fruit platter",
+    "emoji": "🍍",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Манго, папайя, ананас, маленькие бананы",
+    "inside": [
+      "папайя",
+      "ананас",
+      "банан",
+      "манго",
+      "арбуз",
+      "лайм"
+    ],
+    "tip": "Мыть и чистить самим или брать в проверенном кафе",
+    "photos": [
+      {
+        "src": "photos/dishes/fruit/1.webp",
+        "thumb": "photos/dishes/fruit/1-thumb.webp",
+        "author": "Eleleleven from Bielefeld, Deutschland",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Obststand_(25537038360).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fruit/2.webp",
+        "thumb": "photos/dishes/fruit/2-thumb.webp",
+        "author": "Kaz.renders",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:0010jaz.renders.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fruit/3.webp",
+        "thumb": "photos/dishes/fruit/3-thumb.webp",
+        "author": "Anagoria",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20241003_Fruit_Platter_anagoria.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "mango-lassi",
+    "name": "Ласси и шейки",
+    "nameLocal": "Lassi / milkshake",
+    "emoji": "🥭",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Густой и холодный, вместо десерта",
+    "inside": [
+      "йогурт или молоко",
+      "манго или банан",
+      "сахар",
+      "лёд"
+    ],
+    "tip": "Просить «no ice», если не уверены в воде",
+    "photos": [
+      {
+        "src": "photos/dishes/mango-lassi/1.webp",
+        "thumb": "photos/dishes/mango-lassi/1-thumb.webp",
+        "author": "Gupchup",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_made_out_of_Mango_pulp_and_Milk.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/mango-lassi/2.webp",
+        "thumb": "photos/dishes/mango-lassi/2-thumb.webp",
+        "author": "Misaochan",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "ceylon-tea",
+    "name": "Цейлонский чай",
+    "nameLocal": "Ceylon tea",
+    "emoji": "🫖",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Чёрный, белый или с молоком",
+    "inside": [
+      "чайный лист",
+      "по желанию молоко, имбирь, джаггери"
+    ],
+    "tip": "19.03 на Ханданугоде пробуем белый чай",
+    "photos": [
+      {
+        "src": "photos/dishes/ceylon-tea/1.webp",
+        "thumb": "photos/dishes/ceylon-tea/1-thumb.webp",
+        "author": "Buileducanh (thảo luận)",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tach_tra_o_sri_lanka.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/ceylon-tea/2.webp",
+        "thumb": "photos/dishes/ceylon-tea/2-thumb.webp",
+        "author": "nasir khan from Dhaka, Bangladesh",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:-tea_-fresh_(37211295550).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "ginger-beer",
+    "name": "Имбирный лимонад",
+    "nameLocal": "Ginger beer (EGB)",
+    "emoji": "🫚",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Местная газировка с настоящим жгучим имбирём",
+    "inside": [
+      "вода",
+      "сахар",
+      "имбирь"
+    ],
+    "tip": "Безалкогольный, хотя в названии «beer»",
+    "photos": [
+      {
+        "src": "photos/dishes/ginger-beer/1.webp",
+        "thumb": "photos/dishes/ginger-beer/1-thumb.webp",
+        "author": "Kritzolina",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korfiotisches_Ingwerbier_01.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/ginger-beer/2.webp",
+        "thumb": "photos/dishes/ginger-beer/2-thumb.webp",
+        "author": "GINGEUR",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GINGEUR_-_The_french_organic_ginger_beer.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "smoothie-bowl",
+    "name": "Смузи-боул",
+    "nameLocal": "Smoothie bowl",
+    "emoji": "🍓",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Густое ледяное пюре с фруктами и гранолой",
+    "inside": [
+      "банан",
+      "манго, питахайя или асаи",
+      "гранола",
+      "кокос",
+      "семечки"
+    ],
+    "tip": "В ответственный день лучше заменить на горячий завтрак",
+    "photos": [
+      {
+        "src": "photos/dishes/smoothie-bowl/1.webp",
+        "thumb": "photos/dishes/smoothie-bowl/1-thumb.webp",
+        "author": "A Healthier Michigan from Detroit, United States",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acai_Berry_Bowl_(34046937903).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/smoothie-bowl/2.webp",
+        "thumb": "photos/dishes/smoothie-bowl/2-thumb.webp",
+        "author": "https://www.flickr.com/photos/charlieontravel/",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegetarian_Food_Acai_Bowl_at_Ojo_de_Agua.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/smoothie-bowl/3.webp",
+        "thumb": "photos/dishes/smoothie-bowl/3-thumb.webp",
+        "author": "Zucchiniconfit",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smoothie_Bowl_Art_2025.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "avocado-toast",
+    "name": "Тост с авокадо",
+    "nameLocal": "Avocado toast",
+    "emoji": "🥑",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Понятный завтрак почти в каждом кафе юга",
+    "inside": [
+      "хлеб на закваске",
+      "авокадо",
+      "лайм",
+      "яйцо по желанию"
+    ],
+    "tip": "Хлопья чили сверху попросить убрать",
+    "photos": [
+      {
+        "src": "photos/dishes/avocado-toast/1.webp",
+        "thumb": "photos/dishes/avocado-toast/1-thumb.webp",
+        "author": "Jami430",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avocado_toast_in_Stockholm,_Sweden.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/avocado-toast/2.webp",
+        "thumb": "photos/dishes/avocado-toast/2-thumb.webp",
+        "author": "Luca Nebuloni from Milan, Italy",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pancakes",
+    "name": "Панкейки",
+    "nameLocal": "Pancakes",
+    "emoji": "🥞",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Стопка с фруктами",
+    "inside": [
+      "мука",
+      "яйцо",
+      "молоко",
+      "банан",
+      "сироп или мёд"
+    ],
+    "tip": "По-ланкийски «pancake» — тонкий блинчик с кокосом, уточнить какой",
+    "photos": [
+      {
+        "src": "photos/dishes/pancakes/1.webp",
+        "thumb": "photos/dishes/pancakes/1-thumb.webp",
+        "author": "Tak H. from Chiba, Japan",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%AA%E3%82%B3%E3%83%83%E3%82%BF%E3%83%91%E3%83%B3%E3%82%B1%E3%83%BC%E3%82%AD_(34831162043).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pancakes/2.webp",
+        "thumb": "photos/dishes/pancakes/2-thumb.webp",
+        "author": "george ruiz",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Breakfast_at_yak%27s_koffee_shop_and_cafe,_just_south_of_mount_shasta_(14839191208).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "eggs-benedict",
+    "name": "Яйца Бенедикт",
+    "nameLocal": "Eggs Benedict",
+    "emoji": "🍳",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Яйца пашот на булочке под соусом",
+    "inside": [
+      "булочка",
+      "яйца пашот",
+      "голландский соус",
+      "бекон, лосось или шпинат"
+    ],
+    "tip": "Желток и соус почти сырые, берём только в надёжном кафе",
+    "photos": [
+      {
+        "src": "photos/dishes/eggs-benedict/1.webp",
+        "thumb": "photos/dishes/eggs-benedict/1-thumb.webp",
+        "author": "Jon Mountjoy",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eggs_Benedict-01-cropped.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/eggs-benedict/2.webp",
+        "thumb": "photos/dishes/eggs-benedict/2-thumb.webp",
+        "author": "Mark Miller",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "burger",
+    "name": "Бургер",
+    "nameLocal": "Burger",
+    "emoji": "🍔",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Когда хочется знакомого",
+    "inside": [
+      "булочка",
+      "курица, говядина, рыба или цветок банана",
+      "овощи",
+      "соус"
+    ],
+    "tip": "В Shady Lane бургер вегетарианский, с котлетой из цветка банана",
+    "photos": [
+      {
+        "src": "photos/dishes/burger/1.webp",
+        "thumb": "photos/dishes/burger/1-thumb.webp",
+        "author": "JIP",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jalape%C3%B1o_and_bacon_hamburger_at_O%27Learys.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/burger/2.webp",
+        "thumb": "photos/dishes/burger/2-thumb.webp",
+        "author": "Jubair1985",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burger_c_minor_cafe.png",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Пицца из печи",
+    "nameLocal": "Wood-fired pizza",
+    "emoji": "🍕",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Мягкий ужин без специй",
+    "inside": [
+      "тесто",
+      "томатный соус",
+      "моцарелла",
+      "начинка"
+    ],
+    "tip": "Самый спокойный вариант, если живот устал от карри",
+    "photos": [
+      {
+        "src": "photos/dishes/pizza/1.webp",
+        "thumb": "photos/dishes/pizza/1-thumb.webp",
+        "author": "Mario56",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pizza/2.webp",
+        "thumb": "photos/dishes/pizza/2-thumb.webp",
+        "author": "Valerio Capello at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pasta",
+    "name": "Паста",
+    "nameLocal": "Pasta",
+    "emoji": "🍝",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Спагетти или пенне в знакомых соусах",
+    "inside": [
+      "паста",
+      "сливки, томаты или песто",
+      "сыр",
+      "курица или креветки по желанию"
+    ],
+    "tip": "«Arrabbiata» — острый соус, остальные мягкие",
+    "photos": [
+      {
+        "src": "photos/dishes/pasta/1.webp",
+        "thumb": "photos/dishes/pasta/1-thumb.webp",
+        "author": "Qaedi Shamsuddin",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Homemade_seafood_pasta.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pasta/2.webp",
+        "thumb": "photos/dishes/pasta/2-thumb.webp",
+        "author": "pelican from Tokyo, Japan",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bacon_and_maitake_mushroom_spaghetti_(6362929143).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "lasagne",
+    "name": "Лазанья",
+    "nameLocal": "Lasagne",
+    "emoji": "🍲",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Слоёный пирог из пасты с мясным соусом",
+    "inside": [
+      "листы пасты",
+      "говядина",
+      "томатный соус",
+      "бешамель",
+      "сыр"
+    ],
+    "tip": "Сытно, одной порции хватает надолго",
+    "photos": [
+      {
+        "src": "photos/dishes/lasagne/1.webp",
+        "thumb": "photos/dishes/lasagne/1-thumb.webp",
+        "author": "jules / stonesoup",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/lasagne/2.webp",
+        "thumb": "photos/dishes/lasagne/2-thumb.webp",
+        "author": "Jon Sullivan (PDphoto.org)",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lasagna.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "focaccia",
+    "name": "Сэндвич на фокачче",
+    "nameLocal": "Focaccia sandwich",
+    "emoji": "🥪",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Мягкий итальянский хлеб с начинкой",
+    "inside": [
+      "фокачча",
+      "моцарелла",
+      "помидоры",
+      "песто или ветчина",
+      "руккола"
+    ],
+    "tip": "Удобно взять с собой на пляж",
+    "photos": [
+      {
+        "src": "photos/dishes/focaccia/1.webp",
+        "thumb": "photos/dishes/focaccia/1-thumb.webp",
+        "author": "Anna Korcheva",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandwich_with_vegan_cheese,_tomatoes_and_basil.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/focaccia/2.webp",
+        "thumb": "photos/dishes/focaccia/2-thumb.webp",
+        "author": "Missvain",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scandia_Bakery_-_December_2025_-_Sarah_Stierch_01.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "bruschetta",
+    "name": "Брускетта",
+    "nameLocal": "Bruschetta",
+    "emoji": "🍅",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Хрустящий хлеб с помидорами на закуску",
+    "inside": [
+      "поджаренный хлеб",
+      "помидоры",
+      "базилик",
+      "оливковое масло",
+      "чеснок"
+    ],
+    "tip": "Берём одну на двоих, пока готовят горячее",
+    "photos": [
+      {
+        "src": "photos/dishes/bruschetta/1.webp",
+        "thumb": "photos/dishes/bruschetta/1-thumb.webp",
+        "author": "Takeaway",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Bruschetta_The_Larder_Chiang_Mai.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/bruschetta/2.webp",
+        "thumb": "photos/dishes/bruschetta/2-thumb.webp",
+        "author": "cyclonebill from Copenhagen, Denmark",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bruschetta_(4848753783).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "schnitzel",
+    "name": "Шницель",
+    "nameLocal": "Chicken schnitzel",
+    "emoji": "🍗",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Тонкая курица в хрустящей панировке",
+    "inside": [
+      "куриное филе",
+      "панировка",
+      "яйцо",
+      "картофель на гарнир"
+    ],
+    "tip": "Самая домашняя еда на острове",
+    "photos": [
+      {
+        "src": "photos/dishes/schnitzel/1.webp",
+        "thumb": "photos/dishes/schnitzel/1-thumb.webp",
+        "author": "Anagoria",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-04-25_Parmesanschnitzel_mit_Kohlrabi_anagoria.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/schnitzel/2.webp",
+        "thumb": "photos/dishes/schnitzel/2-thumb.webp",
+        "author": "Deodora333",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%B8_%D1%88%D0%BD%D0%B8%D1%86%D0%BB%D0%B8.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "syrniki",
+    "name": "Сырники",
+    "nameLocal": "Syrniki",
+    "emoji": "🧀",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Творожные оладьи, как дома",
+    "inside": [
+      "творог",
+      "яйцо",
+      "мука",
+      "сметана, ягоды или джем"
+    ],
+    "tip": "Есть в Lolami Cafe",
+    "photos": [
+      {
+        "src": "photos/dishes/syrniki/1.webp",
+        "thumb": "photos/dishes/syrniki/1-thumb.webp",
+        "author": "Sirex at Lithuanian Wikibooks",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Var%C5%A1k%C4%97%C4%8Diai.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/syrniki/2.webp",
+        "thumb": "photos/dishes/syrniki/2-thumb.webp",
+        "author": "The original uploader was Turzh at Ukrainian Wikipedia.",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B8%D1%80%D0%BD%D0%B8%D0%BA%D0%B8.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "french-toast",
+    "name": "Французские тосты",
+    "nameLocal": "French toast",
+    "emoji": "🍞",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Хлеб в яйце и молоке, обжаренный до корочки",
+    "inside": [
+      "бриошь",
+      "яйцо",
+      "молоко",
+      "банан или фрукты",
+      "сироп"
+    ],
+    "tip": "Сладкий завтрак, одной порции хватает на двоих с кофе",
+    "photos": [
+      {
+        "src": "photos/dishes/french-toast/1.webp",
+        "thumb": "photos/dishes/french-toast/1-thumb.webp",
+        "author": "Ralph Daily from Birmingham, United States",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:French_Toast_(16251867289).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/french-toast/2.webp",
+        "thumb": "photos/dishes/french-toast/2-thumb.webp",
+        "author": "Ralph Daily",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_French_Toast.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "croque-madame",
+    "name": "Крок-мадам",
+    "nameLocal": "Croque madame",
+    "emoji": "🥪",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Горячий бутерброд с яичницей сверху",
+    "inside": [
+      "хлеб",
+      "ветчина",
+      "сыр",
+      "соус бешамель",
+      "яйцо"
+    ],
+    "tip": "Попросить яйцо «well done»",
+    "photos": [
+      {
+        "src": "photos/dishes/croque-madame/1.webp",
+        "thumb": "photos/dishes/croque-madame/1-thumb.webp",
+        "author": "Kykk wiki",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Croque-madame_at_cafe_kocsi.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/croque-madame/2.webp",
+        "thumb": "photos/dishes/croque-madame/2-thumb.webp",
+        "author": "Benreis",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Croque-Cheval_Fritessalade_Arcachon.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "caesar",
+    "name": "Салат «Цезарь»",
+    "nameLocal": "Caesar salad",
+    "emoji": "🥬",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Хрустящий салат с пармезаном",
+    "inside": [
+      "листья салата",
+      "пармезан",
+      "сухарики",
+      "соус",
+      "часто курица"
+    ],
+    "tip": "Свежая зелень, поэтому только в хорошем кафе",
+    "photos": [
+      {
+        "src": "photos/dishes/caesar/1.webp",
+        "thumb": "photos/dishes/caesar/1-thumb.webp",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crown_and_Greyhound,_Dulwich,_London_(5112135864).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/caesar/2.webp",
+        "thumb": "photos/dishes/caesar/2-thumb.webp",
+        "author": "Benreis",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_Feehans_Bar.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "cheesecake",
+    "name": "Чизкейк",
+    "nameLocal": "Cheesecake",
+    "emoji": "🍰",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Здесь его часто делают с маракуйей",
+    "inside": [
+      "сливочный сыр",
+      "печенье",
+      "сливки",
+      "маракуйя или ягоды"
+    ],
+    "tip": "Взять к кофе после прогулки",
+    "photos": [
+      {
+        "src": "photos/dishes/cheesecake/1.webp",
+        "thumb": "photos/dishes/cheesecake/1-thumb.webp",
+        "author": "Benoît Prieur",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A%C3%A9roport_de_Moscou-Cheremetievo_en_mai_2018_-_cheesecake.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/cheesecake/2.webp",
+        "thumb": "photos/dishes/cheesecake/2-thumb.webp",
+        "author": "Michal Osmenda from Brussels, Belgium",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_cheesecake_in_Kardamena,_Kos,_Greece_(5654103901).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "tiramisu",
+    "name": "Тирамису",
+    "nameLocal": "Tiramisu",
+    "emoji": "☕",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Кофейный десерт с нежным кремом",
+    "inside": [
+      "печенье савоярди",
+      "кофе",
+      "маскарпоне",
+      "какао",
+      "яйцо"
+    ],
+    "tip": "В креме бывает сырое яйцо",
+    "photos": [
+      {
+        "src": "photos/dishes/tiramisu/1.webp",
+        "thumb": "photos/dishes/tiramisu/1-thumb.webp",
+        "author": "Javier Lastras",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dessert_Tiramisu.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/tiramisu/2.webp",
+        "thumb": "photos/dishes/tiramisu/2-thumb.webp",
+        "author": "Hungry Dudes",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_serving_of_tiramisu_dusted_with_cacao.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "brownie",
+    "name": "Брауни",
+    "nameLocal": "Chocolate brownie",
+    "emoji": "🍫",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Плотное тёплое шоколадное пирожное",
+    "inside": [
+      "тёмный шоколад",
+      "масло",
+      "яйцо",
+      "сахар",
+      "мука"
+    ],
+    "tip": "Вкуснее с шариком мороженого",
+    "photos": [
+      {
+        "src": "photos/dishes/brownie/1.webp",
+        "thumb": "photos/dishes/brownie/1-thumb.webp",
+        "author": "Janet Hudson",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Forest_brownies_topped_with_pecans.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/brownie/2.webp",
+        "thumb": "photos/dishes/brownie/2-thumb.webp",
+        "author": "Christian Benseler",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brownie_(13081713084).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "coffee",
+    "name": "Кофе",
+    "nameLocal": "Flat white / cappuccino",
+    "emoji": "☕",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Капучино, флэт уайт, айс-латте",
+    "inside": [
+      "эспрессо",
+      "молоко, овсяное или кокосовое"
+    ],
+    "tip": "Кофе в сёрф-кафе юга обычно хороший",
+    "photos": [
+      {
+        "src": "photos/dishes/coffee/1.webp",
+        "thumb": "photos/dishes/coffee/1-thumb.webp",
+        "author": "Cabstarcz",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cappuccino_5.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/coffee/2.webp",
+        "thumb": "photos/dishes/coffee/2-thumb.webp",
+        "author": "Peachyeung316",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Cappuccino_at_Amante.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "calamari",
+    "name": "Жареные кальмары",
+    "nameLocal": "Fried calamari",
+    "emoji": "🦑",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Кольца в лёгкой хрустящей панировке",
+    "inside": [
+      "кальмар",
+      "мука или кляр",
+      "лимон",
+      "соус тартар"
+    ],
+    "tip": "Брать с лимоном, одной порции хватает на двоих",
+    "photos": [
+      {
+        "src": "photos/dishes/calamari/1.webp",
+        "thumb": "photos/dishes/calamari/1-thumb.webp",
+        "author": "الحمازي",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_squid_rings_calamari_served_with_lemon_wedges_and_dipping_sauce.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/calamari/2.webp",
+        "thumb": "photos/dishes/calamari/2-thumb.webp",
+        "author": "El Mono Español",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_squid;_Calamares_fritos_(Las_Siete_Orillas_project)_(2).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "butter-chicken",
+    "name": "Баттер-чикен",
+    "nameLocal": "Butter chicken",
+    "emoji": "🍛",
+    "group": "cafe",
+    "heat": 1,
+    "stomach": "check",
+    "short": "Нежная курица в сливочно-томатном соусе",
+    "inside": [
+      "курица",
+      "томаты",
+      "сливки и масло",
+      "кешью",
+      "мягкие специи"
+    ],
+    "tip": "Самое мягкое из карри. Сказать «not spicy»",
+    "photos": [
+      {
+        "src": "photos/dishes/butter-chicken/1.webp",
+        "thumb": "photos/dishes/butter-chicken/1-thumb.webp",
+        "author": "The original uploader was Leningrad at English Wikipedia.",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butterchicken.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/butter-chicken/2.webp",
+        "thumb": "photos/dishes/butter-chicken/2-thumb.webp",
+        "author": "Joe mon bkk",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_0000x0000_0.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "club-sandwich",
+    "name": "Клубный сэндвич",
+    "nameLocal": "Club sandwich",
+    "emoji": "🥪",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Трёхслойный тёплый сэндвич, часто с картошкой",
+    "inside": [
+      "тосты",
+      "курица или ветчина",
+      "яйцо",
+      "помидор и салат",
+      "майонез"
+    ],
+    "tip": "Сытный обед, удобно делить пополам",
+    "photos": [
+      {
+        "src": "photos/dishes/club-sandwich/1.webp",
+        "thumb": "photos/dishes/club-sandwich/1-thumb.webp",
+        "author": "Weetjesman",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Club_Sandwich_2015.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/club-sandwich/2.webp",
+        "thumb": "photos/dishes/club-sandwich/2-thumb.webp",
+        "author": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_Centre_Club_Sandwich_for_room_service_at_Holiday_Inn_Qingdao_City_Centre_(20191004082448).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "panna-cotta",
+    "name": "Панна-котта",
+    "nameLocal": "Panna cotta",
+    "emoji": "🍮",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Холодный сливочный десерт",
+    "inside": [
+      "сливки",
+      "ваниль",
+      "желатин",
+      "ягодный или фруктовый соус"
+    ],
+    "tip": "Лёгкий десерт после рыбы",
+    "photos": [
+      {
+        "src": "photos/dishes/panna-cotta/1.webp",
+        "thumb": "photos/dishes/panna-cotta/1-thumb.webp",
+        "author": "Roberta F.",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Croatia_Panna_Cotta_2012_roberta_f.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "omelette",
+    "name": "Омлет",
+    "nameLocal": "Omelette",
+    "emoji": "🍳",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Простой завтрак, который есть почти везде",
+    "inside": [
+      "яйца",
+      "сыр",
+      "ветчина, овощи или грибы",
+      "тост"
+    ],
+    "tip": "В местных кафе в омлет кладут чили: сказать «no chili»",
+    "photos": [
+      {
+        "src": "photos/dishes/omelette/1.webp",
+        "thumb": "photos/dishes/omelette/1-thumb.webp",
+        "author": "cogdogblog",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014-365-67_Special_Omelette_Randall_House_(13005188685).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/omelette/2.webp",
+        "thumb": "photos/dishes/omelette/2-thumb.webp",
+        "author": "Javier Lastras from España/Spain",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2707796094_1b7a69b430.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "crepes",
+    "name": "Блинчики",
+    "nameLocal": "Crepes",
+    "emoji": "🥞",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Тонкие блинчики со сладкой или сытной начинкой",
+    "inside": [
+      "мука",
+      "яйцо",
+      "молоко",
+      "фрукты, шоколад или сыр"
+    ],
+    "tip": "Сладкие к кофе, сытные вместо обеда",
+    "photos": [
+      {
+        "src": "photos/dishes/crepes/1.webp",
+        "thumb": "photos/dishes/crepes/1-thumb.webp",
+        "author": "Mark Mitchell",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_Lemon_Blueberry_Crepes.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/crepes/2.webp",
+        "thumb": "photos/dishes/crepes/2-thumb.webp",
+        "author": "No machine-readable author provided. Chensiyuan assumed (based on copyright clai",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crepedelight.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "scrambled-eggs",
+    "name": "Скрэмбл",
+    "nameLocal": "Scrambled eggs",
+    "emoji": "🍳",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Кремовая яичница-болтунья с тостом",
+    "inside": [
+      "яйца",
+      "сливки или масло",
+      "тост"
+    ],
+    "tip": "Самый спокойный завтрак для желудка",
+    "photos": [
+      {
+        "src": "photos/dishes/scrambled-eggs/1.webp",
+        "thumb": "photos/dishes/scrambled-eggs/1-thumb.webp",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carluccios,_Canonbury,_London_(1530796859).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/scrambled-eggs/2.webp",
+        "thumb": "photos/dishes/scrambled-eggs/2-thumb.webp",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cafe_Meze,_Fitzrovia,_London_(5955502015).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "garlic-prawns",
+    "name": "Креветки с чесноком",
+    "nameLocal": "Garlic prawns",
+    "emoji": "🍤",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Креветки в чесночном или сливочном соусе",
+    "inside": [
+      "креветки",
+      "чеснок",
+      "масло или сливки",
+      "зелень"
+    ],
+    "tip": "Попросить хлеб, чтобы собрать соус",
+    "photos": [
+      {
+        "src": "photos/dishes/garlic-prawns/1.webp",
+        "thumb": "photos/dishes/garlic-prawns/1-thumb.webp",
+        "author": "Kgbo",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garlic_prawns_at_Southport_Surf_Life_Saving_Club.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/garlic-prawns/2.webp",
+        "thumb": "photos/dishes/garlic-prawns/2-thumb.webp",
+        "author": "Dixitkedar",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grilled_Garlic_butter_prawns_with_spicy_prawn_heads.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "grilled-prawns",
+    "name": "Креветки на гриле",
+    "nameLocal": "Grilled jumbo prawns",
+    "emoji": "🦐",
+    "group": "sea",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Крупные королевские креветки с огня",
+    "inside": [
+      "креветки",
+      "лимон",
+      "чеснок",
+      "масло"
+    ],
+    "tip": "Цена часто за вес: спросить до заказа",
+    "photos": [
+      {
+        "src": "photos/dishes/grilled-prawns/1.webp",
+        "thumb": "photos/dishes/grilled-prawns/1-thumb.webp",
+        "author": "Thank You (23 Millions+) views from Los Angeles, USA",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grilled_Jumbo_Prawn_(49934463021).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/grilled-prawns/2.webp",
+        "thumb": "photos/dishes/grilled-prawns/2-thumb.webp",
+        "author": "Syced",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vietnam-Hawaii_fusion_food_restaurant_in_Ebisu,_garlic_shrimps.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "pork-ribs",
+    "name": "Свиные рёбра",
+    "nameLocal": "Pork ribs",
+    "emoji": "🍖",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Долго томлёные рёбра в соусе",
+    "inside": [
+      "свиные рёбра",
+      "соус барбекю",
+      "картофель или салат"
+    ],
+    "tip": "Порция большая",
+    "photos": [
+      {
+        "src": "photos/dishes/pork-ribs/1.webp",
+        "thumb": "photos/dishes/pork-ribs/1-thumb.webp",
+        "author": "Gunawan Kartapranata",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/pork-ribs/2.webp",
+        "thumb": "photos/dishes/pork-ribs/2-thumb.webp",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bodeans,_Tower_Hill,_London_(4737185737).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "rosti",
+    "name": "Рёсти и драники",
+    "nameLocal": "Rösti / hash browns",
+    "emoji": "🥔",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Золотистые картофельные оладьи",
+    "inside": [
+      "картофель",
+      "масло",
+      "часто яйцо, грибы или гуакамоле"
+    ],
+    "tip": "Почти наши драники",
+    "photos": [
+      {
+        "src": "photos/dishes/rosti/1.webp",
+        "thumb": "photos/dishes/rosti/1-thumb.webp",
+        "author": "Benutzer:Mussklprozz",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roesti.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "eclair",
+    "name": "Эклер",
+    "nameLocal": "Eclair",
+    "emoji": "🍫",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Заварное пирожное с кремом",
+    "inside": [
+      "заварное тесто",
+      "крем",
+      "глазурь"
+    ],
+    "tip": "Крем в жару портится: брать в кафе с холодильником",
+    "photos": [
+      {
+        "src": "photos/dishes/eclair/1.webp",
+        "thumb": "photos/dishes/eclair/1-thumb.webp",
+        "author": "MOs810",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polish_eclair_from_Poznan.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/eclair/2.webp",
+        "thumb": "photos/dishes/eclair/2-thumb.webp",
+        "author": "Maxperryplatypus",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:021_Maclair_egg_custard_with_nutmeg.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "grilled-chicken",
+    "name": "Курица на гриле",
+    "nameLocal": "Grilled chicken",
+    "emoji": "🍗",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Курица с огня, часто в медовом маринаде",
+    "inside": [
+      "курица",
+      "мёд или травы",
+      "овощи или картофель"
+    ],
+    "tip": "Хороший выбор, если рыба надоела",
+    "photos": [
+      {
+        "src": "photos/dishes/grilled-chicken/1.webp",
+        "thumb": "photos/dishes/grilled-chicken/1-thumb.webp",
+        "author": "thebittenword.com",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbecue_chicken-05.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/grilled-chicken/2.webp",
+        "thumb": "photos/dishes/grilled-chicken/2-thumb.webp",
+        "author": "Diana from Pennsylvania USA",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbecued_chicken_drumsticks-02.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "salmon-toast",
+    "name": "Тост с лососем",
+    "nameLocal": "Salmon toast",
+    "emoji": "🍞",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Хлеб на закваске с лососем",
+    "inside": [
+      "хлеб",
+      "лосось",
+      "сливочный сыр",
+      "зелень"
+    ],
+    "tip": "Лосось здесь привозной и слабосолёный, поэтому дороже",
+    "photos": [
+      {
+        "src": "photos/dishes/salmon-toast/1.webp",
+        "thumb": "photos/dishes/salmon-toast/1-thumb.webp",
+        "author": "Andy Li",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SMOKED_SALMON_TOAST_-_17_GRAMS_2025-09-20.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/salmon-toast/2.webp",
+        "thumb": "photos/dishes/salmon-toast/2-thumb.webp",
+        "author": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_smoked_salmon_and_egg_salad_toasted_baguette.JPG",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fries",
+    "name": "Картофель фри",
+    "nameLocal": "French fries",
+    "emoji": "🍟",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Хрустящая картошка к чему угодно",
+    "inside": [
+      "картофель",
+      "соль",
+      "соус"
+    ],
+    "tip": "Просить без специй: «just salt»",
+    "photos": [
+      {
+        "src": "photos/dishes/fries/1.webp",
+        "thumb": "photos/dishes/fries/1-thumb.webp",
+        "author": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022-05-30_20_29_47_Freshly-prepared_home-made_french_fries_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fries/2.webp",
+        "thumb": "photos/dishes/fries/2-thumb.webp",
+        "author": "Willis Lam",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buffalo_Burgers_French_Fries_(28290272445).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "matcha",
+    "name": "Матча-латте",
+    "nameLocal": "Matcha latte",
+    "emoji": "🍵",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Зелёный чай с молоком, горячий или со льдом",
+    "inside": [
+      "матча",
+      "молоко, овсяное или кокосовое"
+    ],
+    "tip": "Можно попросить без сахара",
+    "photos": [
+      {
+        "src": "photos/dishes/matcha/1.webp",
+        "thumb": "photos/dishes/matcha/1-thumb.webp",
+        "author": "Irvan Ary Maulana",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/matcha/2.webp",
+        "thumb": "photos/dishes/matcha/2-thumb.webp",
+        "author": "Andy Li",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matcha_Latte_-_17_GRAMS_2024-02-05.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fried-prawns",
+    "name": "Креветки в кляре",
+    "nameLocal": "Batter-fried prawns",
+    "emoji": "🍤",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Хрустящие креветки с соусом",
+    "inside": [
+      "креветки",
+      "кляр или панировка",
+      "соус"
+    ],
+    "tip": "Если соус острый, просить отдельно",
+    "photos": [
+      {
+        "src": "photos/dishes/fried-prawns/1.webp",
+        "thumb": "photos/dishes/fried-prawns/1-thumb.webp",
+        "author": "Avinashvh1n1",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Fried_Prawns_-_Goa.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/fried-prawns/2.webp",
+        "thumb": "photos/dishes/fried-prawns/2-thumb.webp",
+        "author": "jeffreyw",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deep-fried_foods_with_dipping_sauce.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "prawn-curry",
+    "name": "Креветочное карри",
+    "nameLocal": "Prawn curry",
+    "emoji": "🍤",
+    "group": "sea",
+    "heat": 2,
+    "stomach": "spicy",
+    "short": "Креветки в кокосовом соусе со специями",
+    "inside": [
+      "креветки",
+      "кокосовое молоко",
+      "листья карри",
+      "чили",
+      "куркума"
+    ],
+    "tip": "Просить «less spicy» и рис",
+    "photos": [
+      {
+        "src": "photos/dishes/prawn-curry/1.webp",
+        "thumb": "photos/dishes/prawn-curry/1-thumb.webp",
+        "author": "Ravirajdayal",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_Curry.JPG",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/prawn-curry/2.webp",
+        "thumb": "photos/dishes/prawn-curry/2-thumb.webp",
+        "author": "Joegoaukfishcurry2",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawns_Curry_from_Goa.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "fresh-juice",
+    "name": "Свежий сок",
+    "nameLocal": "Fresh juice",
+    "emoji": "🧃",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Манго, ананас, арбуз, маракуйя, лайм",
+    "inside": [
+      "свежие фрукты",
+      "иногда вода и сахар"
+    ],
+    "tip": "Просить «no ice, no sugar, no water»",
+    "photos": [
+      {
+        "src": "photos/dishes/fresh-juice/1.webp",
+        "thumb": "photos/dishes/fresh-juice/1-thumb.webp",
+        "author": "El Mono Español",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batido_de_mango.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "lemonade",
+    "name": "Домашний лимонад",
+    "nameLocal": "Lemonade / lime soda",
+    "emoji": "🍋",
+    "group": "drink",
+    "heat": 0,
+    "stomach": "check",
+    "short": "Лайм с газировкой, сладкий или солёный",
+    "inside": [
+      "лайм",
+      "газированная вода",
+      "сахар или соль"
+    ],
+    "tip": "Без льда, если не уверены в воде",
+    "photos": [
+      {
+        "src": "photos/dishes/lemonade/1.webp",
+        "thumb": "photos/dishes/lemonade/1-thumb.webp",
+        "author": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019-09-07_15_29_37_Side_view_of_a_plastic_cup_filled_with_lemonade_within_Great_Falls_Park_in_Fairfax_County,_Virginia.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "hummus",
+    "name": "Хумус",
+    "nameLocal": "Hummus",
+    "emoji": "🧆",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Нежная паста с лепёшкой или тостом",
+    "inside": [
+      "нут или тыква",
+      "кунжутная паста",
+      "оливковое масло",
+      "лимон"
+    ],
+    "tip": "Закуска на двоих",
+    "photos": [
+      {
+        "src": "photos/dishes/hummus/1.webp",
+        "thumb": "photos/dishes/hummus/1-thumb.webp",
+        "author": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clifton,_St_Johns_Wood,_London_(3955162263).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/hummus/2.webp",
+        "thumb": "photos/dishes/hummus/2-thumb.webp",
+        "author": "Smart Viral at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ajlun_Breakfast.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  }
+]
