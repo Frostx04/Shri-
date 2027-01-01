@@ -49,7 +49,7 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
           {n ? (
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white" style={{ background: categoryMeta[p!.category].color }}>{n}</span>
           ) : (
-            <span className="text-xl leading-7" aria-hidden>{p?.id === 'hotel' ? '🏠' : kindIcon[s.kind]}</span>
+            <span className="text-xl leading-7" aria-hidden>{p?.id === 'hotel' ? '🏠' : /^Вылет/.test(s.title) ? '✈️' : kindIcon[s.kind]}</span>
           )}
           <div className="min-w-0 flex-1">
             <h3 className="font-sans font-bold leading-snug">{s.title}</h3>
