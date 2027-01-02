@@ -6603,7 +6603,14 @@
         "dish": "pizza",
         "note": "говяжья салями, есть чили",
         "stomach": "spicy",
-        "noPhoto": true
+        "photo": {
+          "src": "photos/menu/pepperoni.webp",
+          "thumb": "photos/menu/pepperoni-thumb.webp",
+          "author": "Andy Li",
+          "license": "CC0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pepperoni_pizza-_boella_co._2024-02-17.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Spaghetti Carbonara",
