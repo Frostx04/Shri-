@@ -95,6 +95,32 @@
     ]
   },
   {
+    "id": "sri-lankan-breakfast",
+    "name": "Ланкийский завтрак",
+    "nameLocal": "Sri Lankan breakfast",
+    "emoji": "🍛",
+    "group": "breakfast",
+    "heat": 2,
+    "stomach": "check",
+    "short": "Рисовая лапша или хопперы с карри и самболом",
+    "inside": [
+      "стринг-хопперы или хопперы",
+      "дал или мягкое карри",
+      "кокосовый самбол"
+    ],
+    "tip": "В каждом кафе набор свой, спросить, что сегодня. Самбол острый, просить отдельно",
+    "photos": [
+      {
+        "src": "photos/dishes/sri-lankan-breakfast/1.webp",
+        "thumb": "photos/dishes/sri-lankan-breakfast/1-thumb.webp",
+        "author": "Honeplus",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_breakfast_by_String_hoppers.jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
     "id": "kiribath",
     "name": "Кирибат",
     "nameLocal": "Kiribath (milk rice)",
@@ -1784,6 +1810,41 @@
         "author": "Luca Nebuloni from Milan, Italy",
         "license": "CC BY 2.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg",
+        "provider": "wikimedia"
+      }
+    ]
+  },
+  {
+    "id": "quinoa-bowl",
+    "name": "Боул с киноа",
+    "nameLocal": "Quinoa bowl",
+    "emoji": "🥗",
+    "group": "cafe",
+    "heat": 0,
+    "stomach": "ok",
+    "short": "Тёплая крупа с овощами и соусом",
+    "inside": [
+      "киноа",
+      "овощи",
+      "бобовые",
+      "соус"
+    ],
+    "tip": "Часто бывает с орехами, при аллергии спросить",
+    "photos": [
+      {
+        "src": "photos/dishes/quinoa-bowl/1.webp",
+        "thumb": "photos/dishes/quinoa-bowl/1-thumb.webp",
+        "author": "Joey Doll",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quinoa_salad_(29307761548).jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/quinoa-bowl/2.webp",
+        "thumb": "photos/dishes/quinoa-bowl/2-thumb.webp",
+        "author": "Geoff Peters from Vancouver, BC, Canada",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg",
         "provider": "wikimedia"
       }
     ]

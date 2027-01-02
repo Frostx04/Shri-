@@ -1821,7 +1821,8 @@
         "nameRu": "Боул с овощами и киноа",
         "priceLkr": 2800,
         "checkedAt": "2027-01-01",
-        "note": "нут, брокколи, тахини, миндаль"
+        "note": "нут, брокколи, тахини, миндаль",
+        "dish": "quinoa-bowl"
       },
       {
         "name": "Crispy Panko Prawn Bowl",
@@ -5794,7 +5795,8 @@
         "nameRu": "Ланкийский завтрак",
         "priceLkr": 3500,
         "checkedAt": "2027-01-01",
-        "note": "с соком дня и чаем или кофе"
+        "note": "с соком дня и чаем или кофе",
+        "dish": "sri-lankan-breakfast"
       },
       {
         "name": "Avocado toast",
