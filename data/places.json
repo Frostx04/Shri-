@@ -653,12 +653,18 @@
     "whatToDo": [
       "Смотреть кормление"
     ],
-    "whenToCome": "По плану к 10:30, накануне уточнить время у водителя",
+    "whenToCome": "По плану к 10:30, лучше за 15–20 минут",
     "bring": [],
     "pitfalls": [
-      "Время кормления бывает разным: 10:30, 14:30 и 18:00 или 9:00, 12:00, 15:00 и 18:00. Сафари подстраиваем под ответ водителя"
+      "Чаще всего называют кормления в 10:30, 14:30 и 18:00, но встречается и 9:00, 12:00, 15:00, 18:00. Накануне попросить водителя позвонить в центр: номер в карточке"
     ],
-    "contacts": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94472232147",
+        "label": "Слоновий центр"
+      }
+    ],
     "photos": [
       {
         "src": "photos/elephant-transit-home/1.webp",
@@ -693,7 +699,7 @@
     "region": "Мирисса",
     "inPlan": true,
     "photoQuery": "Elephant Transit Home Udawalawe|Elephant Transit Home",
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02"
   },
   {
     "id": "handunugoda",
@@ -1418,6 +1424,67 @@
     "hours": "08:00–16:00, Вт выходной",
     "cuisine": "завтраки, вегетарианская",
     "checkedAt": "2027-01-01"
+  },
+  {
+    "category": "food",
+    "tier": "good",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "photos": [],
+    "stomach": "ok",
+    "avoid": false,
+    "inPlan": false,
+    "checkedAt": "2027-01-02",
+    "id": "barista-mirissa",
+    "name": "Barista Mirissa",
+    "nameLocal": "Barista Mirissa",
+    "emoji": "☕",
+    "coords": [
+      5.94756,
+      80.45788
+    ],
+    "coordsVerified": true,
+    "gmapsQuery": "Barista Mirissa, Galle Road, Mirissa, Sri Lanka",
+    "why": [
+      "Сетевая кофейня на главной дороге, открыта весь день"
+    ],
+    "howToGet": "Мирисса, Galle Road.",
+    "transport": "tuktuk",
+    "pitfalls": [
+      "Закрытие в источниках разное: 20:00 или 22:00"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://barista.lk/menu"
+      }
+    ],
+    "sources": "Google Maps, Tripadvisor, Uber Eats — веб-поиск 02.01.2027",
+    "cuisine": "кафе",
+    "region": "Мирисса",
+    "area": "Мирисса",
+    "order": [
+      "Кофе",
+      "Лазанья с курицей"
+    ],
+    "dishes": [
+      "coffee",
+      "lasagne"
+    ],
+    "hours": "08:00–20:00",
+    "menu": [
+      {
+        "name": "Chicken Lasagna + beverage",
+        "nameRu": "Лазанья с курицей и напиток",
+        "priceLkr": 2650,
+        "checkedAt": "2027-01-02",
+        "dish": "lasagne",
+        "note": "обеденный набор"
+      }
+    ],
+    "menuNote": "Цена доставки Uber Eats, в самом кафе может отличаться",
+    "menuUrl": "https://barista.lk/menu"
   },
   {
     "id": "dewmini",
@@ -6240,6 +6307,64 @@
     "menuUrl": "https://www.planbsrilanka.com/"
   },
   {
+    "category": "food",
+    "tier": "good",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "photos": [],
+    "stomach": "ok",
+    "avoid": false,
+    "inPlan": false,
+    "checkedAt": "2027-01-02",
+    "id": "nomad-cafe",
+    "name": "Nomad Café, Велигама",
+    "nameLocal": "Nomad Café Weligama",
+    "emoji": "🍳",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Nomad Cafe, 640 Matara Road, Weligama, Sri Lanka",
+    "why": [
+      "Кофе, завтраки и своя пекарня",
+      "Отдельно хвалят шакшуку и панкейки с маракуйей"
+    ],
+    "howToGet": "Тук-тук или PickMe в соседнюю Велигаму, у развилки Pelena.",
+    "transport": "tuktuk",
+    "pitfalls": [
+      "Утром бывает очередь, лучше прийти к открытию",
+      "Шакшуку просить «not spicy»"
+    ],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94412261077"
+      },
+      {
+        "kind": "site",
+        "value": "https://www.nomadsrilanka.com/"
+      }
+    ],
+    "sources": "nomadsrilanka.com, Tripadvisor, Girl on a Zebra — веб-поиск 02.01.2027",
+    "cuisine": "завтраки, европейская",
+    "region": "Юг",
+    "area": "Велигама",
+    "order": [
+      "Шакшука: яйца в томатном соусе",
+      "Панкейки с маракуйей",
+      "Pastel de nata: португальское пирожное"
+    ],
+    "dishes": [
+      "pancakes",
+      "coffee"
+    ],
+    "hours": "08:00–18:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.7,
+      "count": 343
+    }
+  },
+  {
     "id": "moochies",
     "name": "Moochies",
     "nameLocal": "Moochies Weligama",
@@ -6984,7 +7109,7 @@
     "whenToCome": "По часам работы",
     "bring": [],
     "pitfalls": [
-      "Осенью 2026 ресторан был закрыт на сезон, дату открытия не объявили. Проверить до 21.03. Кофейня внизу работает",
+      "Ресторан на крыше закрыт на сезон, дату открытия не объявили. Внизу, по данным сайта, всё работает. Запасной вариант рядом: Casa Tharin",
       "Только наличные",
       "В среду и субботу вечером музыка и толпа, вход платный",
       "Перерыв на кухне 11:00–12:00: по старым данным"
@@ -7071,10 +7196,60 @@
       "french-toast",
       "scrambled-eggs"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "hours": "07:30–22:00, Ср и Сб до полуночи",
     "menuNote": "Часть меню с сайта кафе, прайс без даты. Паста, рыбный бургер и остальное — на месте",
     "menuUrl": "https://thedoctorshouse.lk/"
+  },
+  {
+    "category": "food",
+    "tier": "good",
+    "whatToDo": [],
+    "whenToCome": "По часам работы",
+    "bring": [],
+    "photos": [],
+    "stomach": "ok",
+    "avoid": false,
+    "inPlan": false,
+    "checkedAt": "2027-01-02",
+    "id": "casa-tharin",
+    "name": "Casa Tharin, Мадиха",
+    "nameLocal": "Cafe Casa Tharin Madiha",
+    "emoji": "🥑",
+    "coords": null,
+    "coordsVerified": false,
+    "gmapsQuery": "Casa Tharin Madiha, Matara, Sri Lanka",
+    "why": [
+      "Кафе итальянско-ланкийской семьи, всё вегетарианское",
+      "Гости хвалят тост с авокадо и боулы"
+    ],
+    "howToGet": "Мадиха, рядом с Doctor’s House. Удобно 21.03 по дороге с крокодилов.",
+    "transport": "car_day",
+    "pitfalls": [
+      "Часы в источниках расходятся: открывают в 7:30 или 8:00, закрывают в 16:00–18:00",
+      "Мясных блюд нет"
+    ],
+    "contacts": [
+      {
+        "kind": "site",
+        "value": "https://casatharin.com/cafe-casa-tharin/"
+      }
+    ],
+    "sources": "casatharin.com, Google, Wanderlog, HappyCow, Spinach — веб-поиск 02.01.2027",
+    "cuisine": "завтраки, вегетарианская",
+    "region": "Юг",
+    "area": "Матара и Хирикетия",
+    "order": [
+      "Тост с авокадо",
+      "Смузи-боул с бананом и арахисом или с манго",
+      "Капучино"
+    ],
+    "dishes": [
+      "avocado-toast",
+      "smoothie-bowl",
+      "coffee"
+    ],
+    "hours": "08:00–16:00"
   },
   {
     "id": "niwahana",
