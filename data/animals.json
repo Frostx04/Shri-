@@ -158,7 +158,6 @@
     "group": "mammals",
     "where": [
       "lagoon",
-      "flying-foxes",
       "bat-sanctuary",
       "peradeniya"
     ],
@@ -1569,7 +1568,6 @@
     "where": [
       "dambulla",
       "sigiriya",
-      "flying-foxes",
       "bat-sanctuary"
     ],
     "chance": "medium",
@@ -1627,7 +1625,6 @@
     "family": "bats",
     "where": [
       "peradeniya",
-      "flying-foxes",
       "bat-sanctuary",
       "lagoon"
     ],
