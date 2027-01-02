@@ -1161,7 +1161,40 @@
       "Обезьяны: еду не держать в руках"
     ],
     "contacts": [],
-    "photos": [],
+    "photos": [
+      {
+        "src": "photos/mulkirigala/1.webp",
+        "thumb": "photos/mulkirigala/1-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mulkirigala_Rock_Temple_-_D.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/mulkirigala/2.webp",
+        "thumb": "photos/mulkirigala/2-thumb.webp",
+        "author": "Dan arndt",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mulkirigala_Rock_Temple_-_C.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/mulkirigala/3.webp",
+        "thumb": "photos/mulkirigala/3-thumb.webp",
+        "author": "L Manju",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mulkirigala_temple_3.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/mulkirigala/4.webp",
+        "thumb": "photos/mulkirigala/4-thumb.webp",
+        "author": "L Manju",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mulkirigala_temple_5.jpg",
+        "provider": "wikimedia"
+      }
+    ],
     "sources": "Общий чат 01.2025, 02.2026, 10.2026",
     "costNote": "Цену машины уточнить у водителя",
     "region": "Мирисса",

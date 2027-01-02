@@ -32,7 +32,13 @@ export function SyncSection() {
     catch (e) { setMsg(`Ошибка: ${(e as Error).message}`); }
   };
   const share = async () => {
+    const f = new File([JSON.stringify(exportData())], `sri-lanka-progress-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+    if (navigator.canShare?.({ files: [f] })) {
+      try { await navigator.share({ files: [f], title: 'Прогресс поездки' }); return; }
+      catch (e) { if ((e as Error).name === 'AbortError') return; }
+    }
     const link = await exportLink();
+    if (link.length > 4000) { setMsg('Записей много, ссылка обрежется. Нажмите «Скачать файл» и отправьте его'); return; }
     if (navigator.share) { try { await navigator.share({ title: 'Прогресс поездки', url: link }); return; } catch { /* отмена */ } }
     setMsg((await copyText(link)) ? 'Ссылка скопирована, осталось отправить её на второй телефон' : link);
   };
@@ -66,12 +72,12 @@ export function SyncSection() {
       </Section>
       <Section title="Экспорт и импорт">
         <div className="card grid gap-2 p-4">
-          <button className="btn" onClick={share}><Link2 size={18} /> Отправить ссылкой</button>
-          <button className="btn" onClick={download}><Download size={18} /> Скачать файл (JSON)</button>
+          <button className="btn" onClick={share}><Link2 size={18} /> Отправить на второй телефон</button>
+          <button className="btn" onClick={download}><Download size={18} /> Скачать файл</button>
           <button className="btn" onClick={() => file.current?.click()}><Upload size={18} /> Загрузить файл</button>
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
           {msg && <p className="break-all rounded-xl bg-surface-2 p-2 text-sm">{msg}</p>}
-          <p className="text-xs text-soft">При импорте побеждает более свежая запись — ничего не затрётся старым.</p>
+          <p className="text-xs text-soft">На втором телефоне нажмите «Загрузить файл». Останется более свежая запись, старое ничего не затрёт.</p>
           <button className="btn mt-6 border border-[#e05a5a]/50 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
             <Trash2 size={18} /> Сбросить прогресс
           </button>

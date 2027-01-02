@@ -29,6 +29,7 @@ migrateTiles().catch(() => {});
 registerSW({
   immediate: true,
   onNeedReload: reloadWhenIdle,
+  onOfflineReady: () => dispatchEvent(new Event('sl-offline-ready')),
   onRegisteredSW(_url, r) {
     if (!r) return;
     const check = () => { if (navigator.onLine) r.update().catch(() => {}); };

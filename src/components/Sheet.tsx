@@ -33,6 +33,24 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
     };
   }, [open]);
 
+  // Фокус: внутрь при открытии, по кругу клавишей Tab, обратно при закрытии.
+  useEffect(() => {
+    const el = ref.current;
+    if (!open || !el) return;
+    const before = document.activeElement as HTMLElement | null;
+    el.focus({ preventScroll: true });
+    const tab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const f = [...el.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,textarea')];
+      const first = f[0], last = f[f.length - 1], cur = document.activeElement;
+      if (!first) return;
+      if (e.shiftKey && (cur === first || cur === el)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+    };
+    el.addEventListener('keydown', tab);
+    return () => { el.removeEventListener('keydown', tab); before?.focus?.({ preventScroll: true }); };
+  }, [open]);
+
   // Свайп вниз: обычные (не пассивные) обработчики, чтобы можно было остановить «резинку» iOS.
   useEffect(() => {
     const el = ref.current;
@@ -83,7 +101,7 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
   return createPortal(
     <div className="fixed inset-0 z-[2000] flex items-end justify-center" role="dialog" aria-modal aria-label={label}>
       <button className="backdrop absolute inset-0 bg-black/45" onClick={onClose} aria-label="Закрыть" />
-      <div ref={ref} className="sheet relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[24px] bg-[var(--bg)] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
+      <div ref={ref} tabIndex={-1} className="sheet relative outline-none max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[24px] bg-[var(--bg)] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
         <div className="sticky top-0 z-10 -mx-4 flex h-11 items-center justify-center rounded-t-[24px] bg-[var(--bg)]">
           <span className="h-1.5 w-12 rounded-full bg-[var(--line)]" aria-hidden />
           <button onClick={onClose} aria-label="Закрыть"
