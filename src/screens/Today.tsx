@@ -9,7 +9,7 @@ import { moodMeta } from '../lib/meta';
 export default function Today() {
   const { date, time } = useToday();
   const day = dayByDate.get(date);
-  if (day) return <DayView day={day} back={false} />;
+  if (day) return <DayView day={day} back={false} time={time} />;
   const before = date < info.trip.start;
   const first = days[0];
   const n = diffDays(info.trip.start, date);

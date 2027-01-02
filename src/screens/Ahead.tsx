@@ -5,7 +5,7 @@ import type { Category, Place } from '../data/schema';
 import { days, placeById, plannedPlaceIds, specialDay } from '../lib/data';
 import { categoryMeta, moodMeta } from '../lib/meta';
 import { tripAnimals, byChance, chanceMeta } from '../lib/animals';
-import { isVisited } from '../lib/progress';
+import { isVisited, tripProgress } from '../lib/progress';
 import { useStoreVersion } from '../lib/store';
 import { dayOfMonth, weekdayShort, plural } from '../lib/time';
 import { PageHeader } from '../components/ui';
@@ -102,14 +102,14 @@ function AnimalsStrip() {
           <h2 className="text-[1.3rem] leading-tight">🐾 Кого встретим</h2>
           <p className="text-sm text-soft">{total} {plural(total, 'зверушка', 'зверушки', 'зверушек')} рядом с нашим маршрутом</p>
         </div>
-        <Link to="/animals" className="shrink-0 text-sm font-bold text-accent">альбом →</Link>
+        <Link to="/animals" className="flex min-h-11 shrink-0 items-center pl-3 text-sm font-bold text-accent">альбом →</Link>
       </div>
       <div className="-mb-1 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
         {list.map((a) => (
           <Link key={a.id} to={`/animals/${a.family}`} className="w-28 shrink-0 snap-start">
             <AnimalPhoto a={a} decorative className="aspect-square w-28 rounded-[18px] shadow-sm" />
             <p className="mt-1 text-sm font-bold leading-tight">{a.emoji} {a.name}</p>
-            <span className={`mt-0.5 inline-block rounded-full px-1.5 text-[0.7rem] font-bold ${chanceMeta[a.chance].className}`}>{chanceMeta[a.chance].label}</span>
+            <span className={`mt-0.5 inline-block rounded-full px-1.5 text-[0.7rem] font-bold ${chanceMeta[a.chance].className}`}>{chanceMeta[a.chance].short}</span>
           </Link>
         ))}
       </div>
@@ -145,6 +145,7 @@ function DaysMood() {
 export default function Ahead() {
   useStoreVersion();
   const all = aheadPlaces();
+  const planned = tripProgress().total; // столько же, сколько в «Посетили N из M» на главной
   const hl = highlights();
   const animalsN = tripAnimals().length;
   const used = new Set<string>();
@@ -158,7 +159,7 @@ export default function Ahead() {
       <PageHeader title="Что нас ждёт" subtitle="Места, звери и настроение поездки" back="/" />
 
       <div className="grid grid-cols-3 gap-2 px-4">
-        {([['📍', all.length, plural(all.length, 'место', 'места', 'мест')], ['🐾', animalsN, plural(animalsN, 'зверушка', 'зверушки', 'зверушек')], ['☀️', days.length, plural(days.length, 'день', 'дня', 'дней')]] as const).map(([e, n, l]) => (
+        {([['📍', planned, plural(planned, 'место', 'места', 'мест')], ['🐾', animalsN, plural(animalsN, 'зверушка', 'зверушки', 'зверушек')], ['☀️', days.length, plural(days.length, 'день', 'дня', 'дней')]] as const).map(([e, n, l]) => (
           <div key={l} className="card p-3 text-center">
             <div className="text-2xl">{e}</div>
             <div className="text-xl font-extrabold">{n}</div>

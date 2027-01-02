@@ -41,7 +41,7 @@ function Countdown() {
         {cell(c.hours, ['час', 'часа', 'часов'])}
         {cell(c.minutes, ['минута', 'минуты', 'минут'])}
       </div>
-      <p className="relative mt-3 flex items-center gap-1.5 text-sm opacity-90"><Plane size={16} /> {info.trip.flights[0]}</p>
+      <p className="relative mt-3 flex items-center gap-1.5 text-sm opacity-90"><Plane size={16} className="shrink-0" /> {info.trip.flights[0]}</p>
       <span className="peek -bottom-1 right-4 text-4xl" aria-hidden>🐿️</span>
     </div>
   );
@@ -71,7 +71,7 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
           )}
         </div>
         <div className="text-center text-[1.6rem] leading-none">{day.emoji}</div>
-        <div className="text-[0.74rem] font-bold leading-[1.15] [overflow-wrap:anywhere]">{isHome ? 'Итоги' : day.title}</div>
+        <div className="text-[min(0.74rem,12px)] font-bold leading-[1.15] [overflow-wrap:anywhere]">{isHome ? 'Итоги' : day.title}</div>
       </div>
       {/* Сама дверка */}
       {!(state === 'past') && (
@@ -81,7 +81,7 @@ function Door({ day, state, onTap }: { day: DayPlan; state: DoorState; onTap: (e
           <span className="text-[0.8rem] font-bold uppercase tracking-wide">{weekdayShort(day.date)}</span>
           <span className="mt-1 text-xl">{isHome ? '🎁' : special ? '🌕' : day.emoji}</span>
           <span className="absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#c9a15a] shadow-inner" />
-          {state === 'locked' && <Lock size={14} className="absolute left-2 top-2 opacity-50" />}
+          {state === 'locked' && <Lock size={11} className="absolute left-1.5 top-1.5 opacity-50" />}
         </div>
       )}
     </button>
@@ -207,6 +207,27 @@ export default function Calendar() {
 
   useEffect(() => { if (peek) { const t = setTimeout(() => setPeekOpen(true), 60); return () => clearTimeout(t); } }, [peek]);
 
+  const promo = (
+    <>
+      <AheadTeaser />
+
+      <Link to="/animals" className="jungle-bg leaf-pattern relative mt-3 block overflow-hidden rounded-[22px] p-4 text-white shadow-md" aria-label="Зверушки: шкала">
+        <p className="mb-1 flex items-center justify-between font-bold"><span className="font-display text-xl">🐾 Зверушки</span><span className="text-sm">альбом →</span></p>
+        <div className="rounded-2xl bg-surface p-3 text-[var(--fg)]"><AnimalScale seen={seenCount(tripAnimals())} total={tripAnimals().length} compact /></div>
+      </Link>
+    </>
+  );
+  const doors = (
+    <>
+      <div className="mt-4 grid grid-cols-3 gap-2.5">
+        {days.map((d) => <Door key={d.date} day={d} state={stateOf(d)} onTap={(el) => openDay(d, el)} />)}
+      </div>
+      <p className="mt-3 text-center text-sm text-soft">
+        {phase === 'before' ? 'Дверки откроются в свой день — там план по часам. Что увидим, уже можно смотреть в «Что нас ждёт».' : 'За каждой дверкой — план дня.'}
+      </p>
+    </>
+  );
+
   return (
     <div className="px-4">
       <header className="safe-top relative pb-3 pt-5">
@@ -227,19 +248,7 @@ export default function Calendar() {
         </div>
       )}
 
-      <AheadTeaser />
-
-      <Link to="/animals" className="jungle-bg leaf-pattern relative mt-3 block overflow-hidden rounded-[22px] p-4 text-white shadow-md" aria-label="Зверушки: шкала">
-        <p className="mb-1 flex items-center justify-between font-bold"><span className="font-display text-xl">🐾 Зверушки</span><span className="text-sm">альбом →</span></p>
-        <div className="rounded-2xl bg-surface p-3 text-[var(--fg)]"><AnimalScale seen={seenCount(tripAnimals())} total={tripAnimals().length} compact /></div>
-      </Link>
-
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
-        {days.map((d) => <Door key={d.date} day={d} state={stateOf(d)} onTap={(el) => openDay(d, el)} />)}
-      </div>
-      <p className="mt-3 text-center text-sm text-soft">
-        {phase === 'before' ? 'Дверки откроются в свой день — там план по часам. Что увидим, уже можно смотреть в «Что нас ждёт».' : 'За каждой дверкой — план дня.'}
-      </p>
+      {phase === 'before' ? <>{promo}{doors}</> : <>{doors}{promo}</>}
 
       {(phase === 'after' || today === end) && (
         <section className="mt-5">
@@ -254,7 +263,6 @@ export default function Calendar() {
             <div className={`door-wrap relative mx-auto aspect-[3/4] w-44 ${peekOpen ? 'is-peek' : ''}`}>
               <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[18px] p-3 text-center" style={{ background: moodMeta[peek.mood].bg, color: moodMeta[peek.mood].fg }}>
                 <span className="text-4xl">{peek.emoji}</span>
-                <span className="mt-2 text-sm font-bold leading-snug">{peek.doorTeaser}</span>
               </div>
               <div className="door-panel absolute inset-0 flex flex-col items-center justify-center rounded-[18px] border-2 border-[#d9c39b] bg-[#f6e6c8] text-[#6b4a1d] shadow-lg dark:border-[#5d4d33] dark:bg-[#3a3123] dark:text-[#f0d9ae]">
                 <span className="font-display text-5xl">{dayOfMonth(peek.date)}</span>

@@ -62,7 +62,7 @@ function StarOfDay() {
       <button onClick={() => setOpen(true)} className="card flex w-full items-center gap-3 overflow-hidden p-2 pr-3 text-left">
         <AnimalPhoto a={a} className="h-20 w-20 shrink-0 rounded-2xl" />
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[var(--color-coral)]"><Sparkles size={14} /> Зверушка дня</span>
+          <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[#b8432a] dark:text-[#ff9a80]"><Sparkles size={14} /> Зверушка дня</span>
           <span className="block font-display text-xl leading-tight">{a.name}</span>
           <span className="line-clamp-2 text-sm text-soft">{a.note || fam.blurb}</span>
         </span>
@@ -143,7 +143,7 @@ export function AnimalFamily() {
     <div className="pb-6">
       <header className="safe-top relative overflow-hidden px-4 pb-6 pt-4 text-white" style={{ background: m.color }}>
         {c && <img data-thumb={c.photos[0].thumb && photoUrl(c.photos[0].thumb)} src={photoUrl(c.photos[0].src)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
-        <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${m.color}55, ${m.color}f0)` }} />
+        <div className="absolute inset-0" style={{ background: `linear-gradient(rgba(0,0,0,.32), rgba(0,0,0,.32)), linear-gradient(180deg, ${m.color}55, ${m.color}f0)` }} />
         <div className="relative">
           <button onClick={() => nav('/animals')} className="-ml-2 grid h-11 w-11 place-items-center rounded-full bg-black/20" aria-label="Ко всем зверушкам"><ChevronLeft size={26} /></button>
           <p className="mt-2 text-5xl">{m.emoji}</p>

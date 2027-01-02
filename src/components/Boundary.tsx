@@ -12,7 +12,7 @@ export class Boundary extends Component<{ children: ReactNode; what?: string }, 
       <div className="m-4 rounded-2xl bg-surface-2 p-4 text-center" role="alert">
         <p className="font-bold">{this.props.what ?? 'Экран'} не загрузился</p>
         <p className="mb-3 mt-1 text-sm text-soft">Скорее всего, пропала сеть. Отметки и заметки на месте.</p>
-        <button className="btn" onClick={() => location.reload()}><RefreshCw size={18} /> Повторить</button>
+        <button className="btn" onClick={() => { if (navigator.onLine || navigator.serviceWorker?.controller) location.reload(); else alert('Сети пока нет. Попробуйте, когда она появится'); }}><RefreshCw size={18} /> Повторить</button>
       </div>
     );
   }

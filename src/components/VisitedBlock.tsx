@@ -26,7 +26,7 @@ export function VisitedBlock({ place }: { place: Place }) {
           <label className="flex items-center gap-2 text-sm text-soft">
             <CalendarDays size={16} /> Когда:
             <input type="date" value={visit.at} min="2027-03-13" max="2027-03-24" onChange={(e) => e.target.value && setVisit({ at: e.target.value })}
-              className="rounded-lg border border-line bg-surface-2 px-2 py-1 font-semibold text-[var(--fg)]" aria-label="Дата посещения" />
+              className="min-h-11 rounded-lg border border-line bg-surface-2 px-2 font-semibold text-[var(--fg)]" aria-label="Дата посещения" />
             <span className="hidden sm:inline">{formatDayRu(visit.at)}</span>
           </label>
           <div>

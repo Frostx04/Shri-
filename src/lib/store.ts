@@ -8,7 +8,8 @@ import { useSyncExternalStore } from 'react';
 
 export interface Entry<T = unknown> { v: T | null; t: number; d: string }
 
-const idb = typeof indexedDB !== 'undefined' ? createStore('sri-lanka-2027', 'progress') : null;
+const openDb = () => createStore('sri-lanka-2027', 'progress');
+let idb = typeof indexedDB !== 'undefined' ? openDb() : null;
 const data = new Map<string, Entry>();
 const listeners = new Set<() => void>();
 const changeHooks = new Set<(key: string, e: Entry) => void>();
@@ -31,7 +32,23 @@ export function deviceId(): string {
 let saveError = false;
 /** Не удалось записать в память телефона — предупреждаем, иначе отметка молча пропадёт после перезапуска. */
 export const saveFailed = () => saveError;
-function onSaveError() { saveError = true; emit(); }
+const unsaved = new Set<string>();
+let askedPersist = false;
+/** Пишем; при сбое открываем базу заново (iOS закрывает соединение в фоне) и повторяем всё, что не записалось. */
+async function save(key: string) {
+  if (!idb) return;
+  if (!askedPersist) { askedPersist = true; navigator.storage?.persist?.().catch(() => {}); } // просим телефон не чистить отметки
+  unsaved.add(key);
+  const write = async () => { for (const k of [...unsaved]) { const e = data.get(k); if (e) await idbSet(k, e, idb!); if (data.get(k) === e) unsaved.delete(k); } };
+  let ok = true;
+  try { await write(); } catch { idb = openDb(); try { await write(); } catch { ok = false; } }
+  if (saveError === ok) { saveError = !ok; emit(); }
+}
+
+/** Подхватить записи, сделанные в другой вкладке этого же приложения. */
+export async function refresh() {
+  if (idb) try { merge(Object.fromEntries(await entries<string, Entry>(idb))); } catch { /* останемся с тем, что в памяти */ }
+}
 
 function emit() {
   version++;
@@ -58,19 +75,19 @@ export function get<T>(key: string): T | undefined {
 export function set<T>(key: string, value: T | null | undefined, opts: { t?: number; d?: string; silent?: boolean } = {}) {
   const e: Entry = { v: value ?? null, t: opts.t ?? Math.max(Date.now(), (data.get(key)?.t ?? 0) + 1), d: opts.d ?? deviceId() };
   data.set(key, e);
-  if (idb) idbSet(key, e, idb).catch(onSaveError);
+  void save(key);
   emit();
   if (!opts.silent) changeHooks.forEach((h) => h(key, e));
 }
 
 /** Слить внешние записи (импорт/синк): побеждает более позднее t. Возвращает число применённых. */
-export function merge(incoming: Record<string, Entry>): number {
+export function merge(incoming: Record<string, Entry>, serverWins = false): number {
   let n = 0;
   for (const [k, e] of Object.entries(incoming)) {
     const cur = data.get(k);
-    if (!cur || e.t > cur.t) {
+    if (!cur || e.t > cur.t || (e.t === cur.t && (serverWins ? e.d !== cur.d : e.d > cur.d))) {
       data.set(k, e);
-      if (idb) idbSet(k, e, idb).catch(onSaveError);
+      void save(k);
       n++;
     }
   }

@@ -6,6 +6,7 @@ import {
 import type { ReactNode } from 'react';
 import type { Contact } from '../data/schema';
 import { getPlace, daysForPlace, templateById } from '../lib/data';
+import { hasTier } from './Places';
 import { gmapsLink, contactHref, gmapsSearch } from '../lib/links';
 import { transportMeta, tripTypeMeta } from '../lib/meta';
 import { formatDayRu, formatDuration } from '../lib/time';
@@ -70,7 +71,7 @@ export default function PlaceCard() {
 
       <header className="-mt-5 relative rounded-t-[22px] bg-[var(--bg)] px-4 pt-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <TierBadge tier={p.tier} />
+          {hasTier(p) && <TierBadge tier={p.tier} />}
           <CategoryBadge category={p.category} />
           {p.category === 'food' && <StomachBadge stomach={p.stomach} />}
           {p.tripType && <span className="chip">{tripTypeMeta[p.tripType].emoji} {tripTypeMeta[p.tripType].label}</span>}
@@ -83,13 +84,13 @@ export default function PlaceCard() {
         {planned.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {planned.map((d) => (
-              <Link key={d} to={`/day/${d}`} className="chip bg-[var(--accent)]/15 text-accent"><CalendarDays size={14} /> {formatDayRu(d)}</Link>
+              <Link key={d} to={`/day/${d}`} className="chip min-h-11 bg-[var(--accent)]/15 text-accent"><CalendarDays size={14} /> {formatDayRu(d)}</Link>
             ))}
           </div>
         )}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a className={p.avoid ? "btn" : "btn btn-primary"} href={gmapsLink(p)} target="_blank" rel="noreferrer"><Navigation size={18} /> Маршрут</a>
-          <a className="btn" href={gmapsSearch(p.gmapsQuery)} target="_blank" rel="noreferrer"><MapPin size={18} /> Google Maps</a>
+          <a className="btn" href={gmapsSearch(p.gmapsQuery)} target="_blank" rel="noreferrer"><MapPin size={18} /> На карте</a>
         </div>
         {!p.inPlan && !p.avoid && p.category !== 'food' && <div className="mt-2"><PlanButtons place={p} /></div>}
         {!p.coordsVerified && p.coords && <p className="mt-1.5 text-xs text-soft">Точка на карте приблизительная.</p>}
@@ -105,7 +106,7 @@ export default function PlaceCard() {
 
       <AnimalChips placeIds={[p.id]} title="Кого здесь можно встретить" />
 
-      {!p.avoid && <Block icon={<Sparkles size={20} />} title={p.category === 'food' ? 'Почему сюда' : 'Зачем едем'}>{why.length ? <Bullets items={why} /> : <Todo />}</Block>}
+      {!p.avoid && <Block icon={<Sparkles size={20} />} title={p.category === 'food' ? 'Почему сюда' : p.category === 'medical' ? 'Что это' : 'Зачем едем'}>{why.length ? <Bullets items={why} /> : <Todo />}</Block>}
 
       <Block icon={<Route size={20} />} title="Как добраться">
         <p className="leading-relaxed">{stripPrices(p.howToGet)}</p>
@@ -116,13 +117,13 @@ export default function PlaceCard() {
         </div>
       </Block>
 
-      <VisitedBlock place={p} />
+      {p.category !== 'medical' && <VisitedBlock place={p} />}
 
       {p.category !== 'hotel' && !((p.category === 'food' || p.category === 'yoga') && !what.length) && <Block icon={<ListChecks size={20} />} title="Чем заняться">{what.length ? <Bullets items={what} /> : <Todo />}</Block>}
 
       <Block icon={<Clock size={20} />} title="Когда приезжать">
-        {isTodo(p.whenToCome) ? <Todo /> : <p>{stripPrices(p.whenToCome)}</p>}
-        {p.hours && <p className="mt-1 text-soft">Часы: {p.hours}</p>}
+        {p.hours && <p>Открыто: {p.hours}</p>}
+        {(!p.hours || p.category !== 'food') && (isTodo(p.whenToCome) ? <Todo /> : <p>{stripPrices(p.whenToCome)}</p>)}
       </Block>
 
       {p.category === 'food' && !p.avoid && <PlaceMenuExtra place={p} />}

@@ -11,7 +11,7 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
   const [wish, setWish] = useValue<boolean>(K.wish(place.id));
   const [addTo, setAddTo] = useValue<string>(K.addTo(place.id));
   const [pick, setPick] = useState(false);
-  const cls = compact ? 'btn min-h-10 px-3 text-sm' : 'btn';
+  const cls = compact ? 'btn px-3 text-sm whitespace-nowrap' : 'btn whitespace-nowrap';
   return (
     <>
       <div className={`flex gap-1.5 ${compact ? 'flex-nowrap' : 'flex-wrap'}`}>
@@ -19,7 +19,7 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
           <CalendarPlus size={16} /> {addTo ? `В плане ${formatShort(addTo)}` : compact ? 'В план' : 'В план на день…'}
         </button>
         <button className={`${cls} ${wish ? 'bg-[var(--color-coral)] text-white' : ''}`} aria-pressed={!!wish} onClick={(e) => { e.preventDefault(); setWish(wish ? null : true); }}>
-          <Heart size={16} className={wish ? 'fill-current' : ''} /> {wish ? (compact ? 'Хотим' : 'В вишлисте') : compact ? 'Потом' : 'В следующий раз'}
+          <Heart size={16} className={wish ? 'fill-current' : ''} /> {wish ? 'Отложили' : 'На потом'}
         </button>
       </div>
       <Sheet open={pick} onClose={() => setPick(false)} label="Выбрать день">
@@ -29,7 +29,7 @@ export function PlanButtons({ place, compact }: { place: Place; compact?: boolea
           {days.slice(1, -1).map((d) => (
             <li key={d.date}>
               <button className={`btn w-full justify-start ${addTo === d.date ? 'btn-primary' : ''}`} onClick={() => { setAddTo(d.date); setPick(false); }}>
-                {d.emoji} {formatDayRu(d.date)} <span className="truncate font-normal opacity-75">— {d.title}</span>
+                <span className="shrink-0 whitespace-nowrap">{d.emoji} {formatDayRu(d.date)}</span> <span className="truncate font-normal opacity-75">— {d.title}</span>
               </button>
             </li>
           ))}

@@ -13,7 +13,7 @@ export function PlaceMenuExtra({ place }: { place: Place }) {
   const [name, setName] = useState('');
   const [spicy, setSpicy] = useState(false);
   useStoreVersion();
-  const old = items ?? [];
+  const old = Array.isArray(items) ? items : [];
   const list = [
     ...old.map((m, i) => ({ m, del: () => setItems(old.filter((_, k) => k !== i)) })),
     ...keys(K.menuItem(place.id, '')).sort().map((k) => ({ m: get<MenuItem>(k)!, del: () => set(k, null) })),
@@ -40,11 +40,11 @@ export function PlaceMenuExtra({ place }: { place: Place }) {
         </>
       )}
       {open ? (
-        <div className="card space-y-2 p-3">
+        <div data-busy className="card space-y-2 p-3">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Блюдо, напр. Chicken kottu" aria-label="Название блюда"
             className="min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3" />
           <div className="flex gap-2">
-            <label className="flex items-center gap-2 rounded-xl bg-surface-2 px-3"><input type="checkbox" checked={spicy} onChange={(e) => setSpicy(e.target.checked)} className="h-5 w-5" /> 🌶️ остро</label>
+            <label className="flex min-h-11 items-center gap-2 rounded-xl bg-surface-2 px-3"><input type="checkbox" checked={spicy} onChange={(e) => setSpicy(e.target.checked)} className="h-5 w-5" /> 🌶️ остро</label>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button className="btn" onClick={() => setOpen(false)}>Отмена</button>

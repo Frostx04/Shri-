@@ -12,7 +12,7 @@ import { Cluster } from './Cluster';
 export default function CountryMap({ list }: { list: Place[] }) {
   const pts = list.filter((p) => p.coords);
   return (
-    <MapBase className="h-[48dvh] w-full" bounds={[...pts.map((p) => p.coords!), hotel.coords!]}>
+    <MapBase className="h-[48dvh] w-full" bounds={[[5.9, 79.7], [9.8, 81.8]]}>
       <Cluster radius={50}>
       {pts.map((p) => (
         <Marker key={p.id} position={p.coords!}

@@ -81,6 +81,7 @@
   padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
   background: var(--surface-2); color: var(--fg); white-space: nowrap;
   border: 1px solid transparent;
+  & > svg { flex-shrink: 0; }
 }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
@@ -88,6 +89,7 @@
   background: var(--surface-2); color: var(--fg);
   transition: transform 0.12s ease, background 0.2s;
   &:active { transform: scale(0.97); }
+  & > svg { flex-shrink: 0; }
 }
 @utility btn-primary { background: var(--accent); color: var(--on-accent); }
 

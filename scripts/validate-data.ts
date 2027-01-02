@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import * as S from '../src/data/schema.ts';
+import { dayStops } from '../src/lib/travel.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const read = (f: string) => JSON.parse(readFileSync(resolve(root, 'data', f), 'utf8'));
@@ -69,6 +70,14 @@ for (const d of days) {
     if (prev && s.time < prev) warnings.push(`days.${d.date}.steps[${i}]: время ${s.time} раньше предыдущего`);
     prev = s.time;
   });
+  // Линии на карте считаются заранее: план поменяли — маршрут надо пересчитать.
+  const file = resolve(root, `public/routes/day-${d.date.slice(8, 10)}.json`);
+  if (existsSync(file)) {
+    const { order } = dayStops(d, (id) => places.find((p) => p.id === id));
+    const want = order.slice(1).map((id, k) => `${order[k]}>${id}`).join(' ');
+    const have = JSON.parse(readFileSync(file, 'utf8')).features.map((x: { properties: { from: string; to: string } }) => `${x.properties.from}>${x.properties.to}`).join(' ');
+    if (want !== have) errors.push(`days.${d.date}: маршрут на карте не совпадает с планом, нужен npm run routes -- --force`);
+  }
 }
 for (const it of itineraries)
   it.days.forEach((d, di) => d.steps.forEach((s, i) => {

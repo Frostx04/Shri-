@@ -53,10 +53,10 @@ export default function Layout() {
           {left.map((t) => <Tab key={t.to} {...t} />)}
           <li className="relative w-[62px] shrink-0">
             <NavLink to="/animals" aria-label="Зверушки"
-              className={`paw-btn absolute left-1/2 top-0 grid h-[3.4rem] w-[3.4rem] -translate-x-1/2 -translate-y-[42%] place-items-center rounded-full text-white transition-transform active:scale-95 ${onAnimals ? 'bg-[var(--color-jungle)]' : 'bg-[var(--color-coral)]'}`}>
+              className={`paw-btn absolute left-1/2 top-0 grid h-[54px] w-[54px] -translate-x-1/2 -translate-y-[42%] place-items-center rounded-full text-white transition-transform active:scale-95 ${onAnimals ? 'bg-[var(--color-jungle)]' : 'bg-[var(--color-coral)]'}`}>
               <PawPrint size={27} strokeWidth={2.2} aria-hidden />
             </NavLink>
-            <span className={`absolute inset-x-0 bottom-[0.55rem] text-center text-[10.5px] font-semibold tracking-tight ${onAnimals ? 'text-[var(--color-jungle)]' : 'text-soft'}`}>Зверушки</span>
+            <span className={`absolute inset-x-0 bottom-[0.55rem] text-center text-[10.5px] font-semibold tracking-tight ${onAnimals ? 'text-accent' : 'text-soft'}`}>Зверушки</span>
           </li>
           {right.map((t) => <Tab key={t.to} {...t} />)}
         </ul>

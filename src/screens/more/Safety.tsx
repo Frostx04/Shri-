@@ -5,20 +5,30 @@ import { stripPriceList } from '../../lib/noPrices';
 
 const linkLabels: Record<string, string> = { cars: 'Машины с водителем (Telegram)', reviews: 'Отзывы о Шри-Ланке (Telegram)', exchange: 'Обмен валют (Telegram)' };
 
+const TOPICS: [string, RegExp][] = [
+  ['До поездки', /ETA|Arrival|Страховка|вакцин|прививк|впервые летит|сигарет|Аптечка/],
+  ['Животные', /собак|Обезьян|змеи|Скорпион|Сафари/],
+  ['Океан и солнце', /Океан|рип|Солнце|Жара|Медуза|песке/],
+  ['Здоровье', /./],
+];
+
 export default function Safety() {
+  // Каждый совет попадает в первый подходящий раздел; животных проверяем раньше, чтобы укусы не ушли в «До поездки».
+  const order = [1, 0, 2, 3];
+  const topicOf = (r: string) => order.find((i) => TOPICS[i][1].test(r))!;
+  const tips = stripPriceList(info.safety);
+  const groups = TOPICS.map(([title], i) => ({ title, list: tips.filter((r) => topicOf(r) === i) })).filter((g) => g.list.length);
   return (
     <div>
       <PageHeader back="/more" title="Правила и безопасность" subtitle="Прочитать до поездки и перечитать на месте" />
       <Section title="Как ездить и заказывать" icon={<BookOpen size={20} className="text-accent" />}>
         <ul className="card divide-y divide-[var(--line)]">{stripPriceList(info.rules).map((r) => <li key={r} className="p-3">{r}</li>)}</ul>
       </Section>
-      <Section title="Безопасность" icon={<ShieldAlert size={20} className="text-accent" />}>
-        <ul className="space-y-2">
-          {stripPriceList(info.safety).map((r, i) => (
-            <li key={r} className={`rounded-2xl p-3 ${i < 3 ? 'border border-[#e9c46a] bg-[#fff4d1] font-semibold text-[#5c4300] dark:border-[#7a6420] dark:bg-[#3a3015] dark:text-[#f7e2a6]' : 'card'}`}>{r}</li>
-          ))}
-        </ul>
-      </Section>
+      {groups.map(({ title, list }) => (
+        <Section key={title} title={title} icon={<ShieldAlert size={20} className="text-accent" />}>
+          <ul className="card divide-y divide-[var(--line)]">{list.map((r) => <li key={r} className="p-3">{r}</li>)}</ul>
+        </Section>
+      ))}
       <Section title="Куда не едем" icon={<Ban size={20} className="text-[#c23a3a]" />}>
         <p className="mb-2 text-sm text-soft">Там животных мучают или туристов обманывают, поэтому не едем.</p>
         <ul className="card divide-y divide-[var(--line)]">{stripPriceList(info.dontGo).map((r) => <li key={r} className="flex gap-2 p-3"><span aria-hidden>⛔</span>{r}</li>)}</ul>

@@ -301,7 +301,7 @@
       "udawalawe"
     ],
     "chance": "medium",
-    "note": "",
+    "note": "Ходит семьями, близко не подходим",
     "photoQuery": "Sus scrofa",
     "photos": [
       {
@@ -330,11 +330,11 @@
     "photoQuery": "Funambulus palmarum",
     "photos": [
       {
-        "src": "photos/animals/palm-squirrel/2.webp",
-        "thumb": "photos/animals/palm-squirrel/2-thumb.webp",
+        "src": "photos/animals/palm-squirrel/2b.webp",
+        "thumb": "photos/animals/palm-squirrel/2b-thumb.webp",
         "author": "Daniel S. Katz",
         "license": "CC BY 4.0",
-        "sourceUrl": "https://www.inaturalist.org/observations/162870623",
+        "sourceUrl": "https://www.inaturalist.org/observations/159626848",
         "provider": "inaturalist"
       }
     ],
@@ -796,7 +796,7 @@
       "snake-farm"
     ],
     "chance": "high",
-    "note": "На змеиной ферме дают подержать",
+    "note": "Живёт на змеиной ферме. Смотрим, в руки не берём",
     "photoQuery": "Python molurus",
     "photos": [
       {
@@ -983,7 +983,7 @@
       "sinharaja"
     ],
     "chance": "medium",
-    "note": "Белый самец с длиннющим хвостом",
+    "note": "Местные самцы рыжие с длинным хвостом, белые прилетают на зиму",
     "photoQuery": "Terpsiphone paradisi",
     "photos": [
       {
@@ -1039,7 +1039,7 @@
   },
   {
     "id": "hornbill",
-    "name": "Цейлонский птица-носорог",
+    "name": "Цейлонская птица-носорог",
     "latin": "Ocyceros gingalensis",
     "emoji": "🦤",
     "group": "birds",
@@ -1048,7 +1048,7 @@
       "udawalawe"
     ],
     "chance": "medium",
-    "note": "",
+    "note": "Крупная лесная птица с большим изогнутым клювом",
     "photoQuery": "Ocyceros gingalensis",
     "photos": [
       {
@@ -1114,15 +1114,15 @@
       "bundala"
     ],
     "chance": "medium",
-    "note": "",
+    "note": "Ловит рыбу огромным клювом-мешком",
     "photoQuery": "Pelecanus philippensis",
     "photos": [
       {
-        "src": "photos/animals/pelican/1.webp",
-        "thumb": "photos/animals/pelican/1-thumb.webp",
-        "author": "Seth Wollney",
+        "src": "photos/animals/pelican/1b.webp",
+        "thumb": "photos/animals/pelican/1b-thumb.webp",
+        "author": "Navin Sasikumar",
         "license": "CC BY 4.0",
-        "sourceUrl": "https://www.inaturalist.org/observations/193356519",
+        "sourceUrl": "https://www.inaturalist.org/observations/180829080",
         "provider": "inaturalist"
       }
     ],
@@ -1237,7 +1237,7 @@
       "sinharaja"
     ],
     "chance": "medium",
-    "note": "",
+    "note": "Высматривает добычу с высокой ветки",
     "photoQuery": "Spilornis cheela",
     "photos": [
       {
@@ -1497,7 +1497,7 @@
   {
     "id": "dusky-squirrel",
     "name": "Тёмная полосатая белка",
-    "latin": "Funambulus sublineatus",
+    "latin": "Funambulus obscurus",
     "emoji": "🐿️",
     "group": "mammals",
     "family": "squirrels",
@@ -1509,19 +1509,19 @@
     "note": "Самая маленькая белка острова, живёт во влажных лесах",
     "photos": [
       {
-        "src": "photos/animals/dusky-squirrel/1.webp",
-        "thumb": "photos/animals/dusky-squirrel/1-thumb.webp",
-        "author": "Ashwin Viswanathan",
-        "license": "CC BY 4.0",
-        "sourceUrl": "https://www.inaturalist.org/observations/29500924",
-        "provider": "inaturalist"
-      },
-      {
         "src": "photos/animals/dusky-squirrel/2.webp",
         "thumb": "photos/animals/dusky-squirrel/2-thumb.webp",
         "author": "Ashwin Srinivasan",
         "license": "CC BY 4.0",
         "sourceUrl": "https://www.inaturalist.org/observations/378016409",
+        "provider": "inaturalist"
+      },
+      {
+        "src": "photos/animals/dusky-squirrel/1.webp",
+        "thumb": "photos/animals/dusky-squirrel/1-thumb.webp",
+        "author": "Ashwin Viswanathan",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://www.inaturalist.org/observations/29500924",
         "provider": "inaturalist"
       }
     ]
@@ -1716,7 +1716,6 @@
     "group": "mammals",
     "family": "hoofed",
     "where": [
-      "sinharaja",
       "udawalawe",
       "wilpattu"
     ],
@@ -2014,7 +2013,7 @@
       "hikkaduwa"
     ],
     "chance": "low",
-    "note": "Самая маленькая морская черепаха",
+    "note": "Одна из самых маленьких морских черепах",
     "photos": [
       {
         "src": "photos/animals/olive-ridley/2.webp",
@@ -2605,7 +2604,7 @@
   },
   {
     "id": "malabar-hornbill",
-    "name": "Малабарский птица-носорог",
+    "name": "Малабарская птица-носорог",
     "latin": "Anthracoceros coronatus",
     "emoji": "🦤",
     "group": "birds",
@@ -2660,7 +2659,7 @@
   },
   {
     "id": "crow-pheasant",
-    "name": "Большая кукаль",
+    "name": "Большой кукаль",
     "latin": "Centropus sinensis",
     "emoji": "🐦‍⬛",
     "group": "birds",
@@ -2825,7 +2824,7 @@
       "hotel"
     ],
     "chance": "high",
-    "note": "Кричит «did-he-do-it?» если подойти близко",
+    "note": "Громко кричит, если подойти близко",
     "photos": [
       {
         "src": "photos/animals/lapwing/1.webp",
@@ -3068,7 +3067,7 @@
   {
     "id": "atlas-moth",
     "name": "Павлиноглазка атлас",
-    "latin": "Attacus atlas",
+    "latin": "Attacus taprobanis",
     "emoji": "🦋",
     "group": "other",
     "family": "bugs",
@@ -3272,11 +3271,11 @@
     "note": "Сидят у фонарей после дождя",
     "photos": [
       {
-        "src": "photos/animals/asian-toad/2.webp",
-        "thumb": "photos/animals/asian-toad/2-thumb.webp",
-        "author": "Andre Hosper",
-        "license": "CC BY 4.0",
-        "sourceUrl": "https://www.inaturalist.org/observations/15614159",
+        "src": "photos/animals/asian-toad/2b.webp",
+        "thumb": "photos/animals/asian-toad/2b-thumb.webp",
+        "author": "georgiasteel",
+        "license": "CC0",
+        "sourceUrl": "https://www.inaturalist.org/observations/139512438",
         "provider": "inaturalist"
       }
     ]

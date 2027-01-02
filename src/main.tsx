@@ -12,7 +12,8 @@ import { registerSW } from 'virtual:pwa-register';
 function reloadWhenIdle() {
   const el = document.activeElement;
   const typing = (el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !['checkbox', 'file'].includes(el.type))) && !!el.value;
-  if (typing) setTimeout(reloadWhenIdle, 3000);
+  const busy = document.querySelector('[role=dialog],[data-busy]');
+  if (typing || busy) setTimeout(reloadWhenIdle, 3000);
   else location.reload();
 }
 
@@ -24,11 +25,23 @@ addEventListener('error', (e) => {
 
 migrateTiles().catch(() => {});
 
+if ('serviceWorker' in navigator) {
+  let had = !!navigator.serviceWorker.controller, planned = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (had && !planned) { planned = true; reloadWhenIdle(); }
+    had = true;
+  });
+}
+
+const skipSheetEntry = () => { if (history.state?.sheet && !document.querySelector('[role=dialog]')) history.back(); };
+addEventListener('popstate', skipSheetEntry);
+skipSheetEntry();
+
 // Обновления приходят сами: новая версия ставится в фоне и страница перезагружается.
 // Проверяем при каждом возвращении в приложение и раз в час.
 registerSW({
   immediate: true,
-  onNeedReload: reloadWhenIdle,
+  onNeedReload: () => {}, // перезагружаем сами по controllerchange
   onOfflineReady: () => dispatchEvent(new Event('sl-offline-ready')),
   onRegisteredSW(_url, r) {
     if (!r) return;

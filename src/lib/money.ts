@@ -57,9 +57,10 @@ export const lkrToUzs = (lkr: number, rate: number) => Math.round((lkr * rate) /
 export const formatSum = (uzs: number) =>
   uzs >= 1_000_000 ? `${(uzs / 1_000_000).toFixed(1).replace('.', ',')}${nbsp}млн${nbsp}сум` : `${fmtNum(uzs)}${nbsp}сум`;
 
+const DRINKS = new Set(['coffee', 'fresh-juice', 'lemonade', 'mango-lassi', 'matcha', 'ceylon-tea', 'ginger-beer', 'king-coconut']);
 /** Типичная цена блюда в кафе: медиана меню без напитков. Меньше четырёх цен — не показываем. */
 export function medianLkr(menu: { priceLkr: number; dish?: string }[]): number | null {
-  const a = menu.filter((m) => m.priceLkr > 0 && m.dish !== 'coffee').map((m) => m.priceLkr).sort((x, y) => x - y);
+  const a = menu.filter((m) => m.priceLkr > 0 && !DRINKS.has(m.dish ?? '')).map((m) => m.priceLkr).sort((x, y) => x - y);
   if (a.length < 4) return null;
   const i = a.length >> 1;
   return a.length % 2 ? a[i] : (a[i - 1] + a[i]) / 2;

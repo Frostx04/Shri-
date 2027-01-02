@@ -54,7 +54,7 @@
     "whatToDo": [
       "Обменник сразу справа после паспортного контроля (02.11.2026 курс 329,75)",
       "Показать ETA — письмо и скрин",
-      "Сим-карта: надёжнее eSIM до вылета"
+      "Сим-карта: надёжнее поставить eSIM до вылета"
     ],
     "whenToCome": "Прилёт 16:35",
     "bring": [],
@@ -188,7 +188,7 @@
       "Черепахи у берега по утрам, около 8:00",
       "Secret Beach — природные «лягушатники» без волн, рыбки"
     ],
-    "howToGet": "Пешком: к главному пляжу и налево вдоль берега к Coconut Tree Hill. Secret Beach — по другую сторону мыса, пешком или тук-тук.",
+    "howToGet": "Пешком: к главному пляжу и налево вдоль берега к Coconut Tree Hill. Secret Beach — в другой стороне, к западу от гавани, около 2 км. Туда на тук-туке, последний участок пешком.",
     "transport": "walk",
     "whatToDo": [
       "Смотреть черепах в воде с маской",
@@ -442,6 +442,7 @@
       "Репеллент"
     ],
     "pitfalls": [
+      "Входов несколько, Pitadeniya и Kurulugala далеко друг от друга. Спросить у Ачи, какой наш",
       "Шлёпанцы и шорты не подойдут",
       "Ливень → переносим на 22.03, спросить у Ачи заранее",
       "Животных руками не трогать"
@@ -463,19 +464,19 @@
     ],
     "photos": [
       {
-        "src": "photos/sinharaja/1.webp",
-        "thumb": "photos/sinharaja/1-thumb.webp",
-        "author": "Rainbirder",
-        "license": "CC BY-SA 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/50079771@N08/4712453888",
-        "provider": "openverse"
-      },
-      {
         "src": "photos/sinharaja/2.webp",
         "thumb": "photos/sinharaja/2-thumb.webp",
         "author": "rapidtravelchai",
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/65638600@N05/6087134710",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/sinharaja/1.webp",
+        "thumb": "photos/sinharaja/1-thumb.webp",
+        "author": "Rainbirder",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/50079771@N08/4712453888",
         "provider": "openverse"
       }
     ],
@@ -562,9 +563,9 @@
     "why": [
       "Утренний джип: сотни слонов, крокодилы, павлины, мангусты, буйволы, олени",
       "Слонята в Elephant Transit Home: без цепей, их выпускают в дикую природу",
-      "«Лучше Ялы» — 91 хороший отзыв против 12"
+      "«Лучше Ялы» — хороших отзывов 91, плохих 12"
     ],
-    "howToGet": "Выезд 5:00, дорога ~3 часа. Джип ~8:30–11:30, потом слонята и обед, домой засветло. Джип и вход на кассе у ворот.",
+    "howToGet": "Выезд 5:00, дорога ~3 часа. Джип ~7:45–10:15, потом слонята и обед, домой засветло. Джип и вход на кассе у ворот.",
     "transport": "car_day",
     "whatToDo": [
       "Кормление слонят (смотреть, руками нельзя)",
@@ -591,6 +592,14 @@
     ],
     "photos": [
       {
+        "src": "photos/udawalawe/3.webp",
+        "thumb": "photos/udawalawe/3-thumb.webp",
+        "author": "CharlieOnTravel",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/143738113@N06/41902197311",
+        "provider": "openverse"
+      },
+      {
         "src": "photos/udawalawe/1.webp",
         "thumb": "photos/udawalawe/1-thumb.webp",
         "author": "CharlieOnTravel",
@@ -604,14 +613,6 @@
         "author": "CharlieOnTravel",
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/143738113@N06/41902204421",
-        "provider": "openverse"
-      },
-      {
-        "src": "photos/udawalawe/3.webp",
-        "thumb": "photos/udawalawe/3-thumb.webp",
-        "author": "CharlieOnTravel",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/143738113@N06/41902197311",
         "provider": "openverse"
       }
     ],
@@ -652,10 +653,10 @@
     "whatToDo": [
       "Смотреть кормление"
     ],
-    "whenToCome": "По плану к 12:00, накануне уточнить время у водителя",
+    "whenToCome": "По плану к 10:30, накануне уточнить время у водителя",
     "bring": [],
     "pitfalls": [
-      "Время кормления бывает разным: чаще 10:30, 14:30 и 18:00. Если в 12:00 не кормят, сначала обед, потом к 14:30 сюда"
+      "Время кормления бывает разным: 10:30, 14:30 и 18:00 или 9:00, 12:00, 15:00 и 18:00. Сафари подстраиваем под ответ водителя"
     ],
     "contacts": [],
     "photos": [
@@ -715,7 +716,7 @@
     "whatToDo": [
       "Экскурсия и дегустация"
     ],
-    "whenToCome": "До обеда, первая остановка дня",
+    "whenToCome": "До обеда, первая остановка дня. Открыто примерно до 16:15",
     "bring": [],
     "pitfalls": [],
     "contacts": [
@@ -777,7 +778,7 @@
     "whatToDo": [
       "Посмотреть экспозицию"
     ],
-    "whenToCome": "До обеда",
+    "whenToCome": "После чайного поместья. Открыто 9:00–17:00",
     "bring": [],
     "pitfalls": [],
     "contacts": [],
@@ -945,7 +946,7 @@
     "coordsVerified": false,
     "gmapsQuery": "Nilwala Crocodile Safari Matara, Sri Lanka",
     "why": [
-      "~15 диких крокодилов двух видов, до 5–6 м",
+      "Дикие гребнистые крокодилы, до 5–6 м",
       "Летучие мыши, обезьяны, вараны",
       "Лодка 2–3 часа на рассвете"
     ],
@@ -1079,25 +1080,25 @@
     "tier": "good",
     "emoji": "🐍",
     "coords": [
-      5.99,
-      80.44
+      6.01686,
+      80.47935
     ],
     "coordsVerified": false,
     "gmapsQuery": "Snake Farm Weligama Traditional Farm, Sri Lanka",
     "why": [
       "Хозяин рассказывает ~30 мин",
-      "Питоны, древесные змеи — неядовитых дают подержать",
+      "Питоны и древесные змеи",
       "Семья спасает раненых змей"
     ],
-    "howToGet": "Weligama – Telijjawila Rd, Udukawa. Тук-тук из Мириссы 15–20 минут, водитель ждёт и везёт обратно.",
+    "howToGet": "Деревня Udukawa по дороге Weligama – Telijjawila, около 10 км. Тук-тук примерно 30 минут, водитель ждёт и везёт обратно.",
     "transport": "tuktuk_wait",
     "whatToDo": [
-      "Подержать питона"
+      "Послушать хозяина, посмотреть змей"
     ],
     "whenToCome": "Утром (7:00–19:00)",
     "bring": [],
     "pitfalls": [
-      "Только неядовитые змеи",
+      "Змей в руки не берём, шоу с коброй не заказываем",
       "Если змей тыкают палкой — уходить",
       "Не путать с фермой Thelijjawila (жалобы, до 5000 ₨)"
     ],
@@ -1123,7 +1124,7 @@
       "note": "Написать 14–19.03, номер взять из карточки в Google Maps. Не ответили — просто приехать утром. Открыты ли в Пойю, спросить"
     },
     "messageTemplateId": "snakes",
-    "travelTimeMin": 20,
+    "travelTimeMin": 30,
     "region": "Мирисса",
     "inPlan": true,
     "photoQuery": "python snake handling Sri Lanka|Indian python"
@@ -1136,8 +1137,8 @@
     "tier": "optional",
     "emoji": "🛕",
     "coords": [
-      6.12722,
-      80.74733
+      6.12305,
+      80.73638
     ],
     "coordsVerified": true,
     "gmapsQuery": "Mulkirigala Rock Temple, Sri Lanka",
@@ -1150,7 +1151,7 @@
     "whatToDo": [
       "Подняться к пещерам и на вершину"
     ],
-    "whenToCome": "После обеда, до 17:30",
+    "whenToCome": "После обеда, до 17:30. Открыт 6:00–18:00, в праздники тоже",
     "bring": [
       "Закрытая одежда для храма",
       "Вода",
@@ -1199,7 +1200,12 @@
     "costNote": "Цену машины уточнить у водителя",
     "region": "Мирисса",
     "inPlan": true,
-    "photoQuery": "Mulkirigala"
+    "photoQuery": "Mulkirigala",
+    "messageTemplateId": "bats",
+    "bookAhead": {
+      "daysBefore": 2,
+      "note": "22.03 праздник: машину заказать 20.03, вечером 21.03 подтвердить"
+    }
   },
   {
     "id": "bat-sanctuary",
@@ -1278,6 +1284,7 @@
     "whenToCome": "Закат",
     "bring": [],
     "pitfalls": [
+      "В Instagram была пометка «временно закрыто». Написать до 19.03. Запасной ужин: Mila или DelTano’s",
       "Про лодку с ужином свежих подтверждений в сети нет. Спросить заранее по телефону или в Instagram; не ответили — просто ужин",
       "Если в вечер живая музыка, за столом бывает громко"
     ],
@@ -1320,7 +1327,8 @@
         "nameRu": "Брускетта с креветками и авокадо",
         "priceLkr": 1900,
         "checkedAt": "2027-01-01",
-        "dish": "bruschetta"
+        "dish": "bruschetta",
+        "noPhoto": true
       },
       {
         "name": "Mango & passion fruit crudo",
@@ -1371,9 +1379,7 @@
     ],
     "whenToCome": "8:00–16:00",
     "bring": [],
-    "pitfalls": [
-      "Вторник — выходной по Tripadvisor"
-    ],
+    "pitfalls": [],
     "contacts": [
       {
         "kind": "phone",
@@ -1571,18 +1577,21 @@
     "category": "medical",
     "tier": "good",
     "emoji": "🏥",
-    "coords": null,
-    "coordsVerified": false,
+    "coords": [
+      5.97491,
+      80.41891
+    ],
+    "coordsVerified": true,
     "gmapsQuery": "Base Hospital Weligama, Sri Lanka",
     "why": [
-      "Ближайшая государственная больница"
+      "Ближайшая крупная государственная больница"
     ],
     "howToGet": "Тук-тук или PickMe в соседнюю Велигаму.",
     "transport": "taxi_app",
     "whatToDo": [
       "При укусе животного спросить: «Do you have rabies vaccine and immunoglobulin?»"
     ],
-    "whenToCome": "Приёмный покой",
+    "whenToCome": "Вход через приёмный покой",
     "bring": [
       "Паспорт",
       "Полис страховки"
@@ -1603,8 +1612,11 @@
     "category": "medical",
     "tier": "good",
     "emoji": "🏥",
-    "coords": null,
-    "coordsVerified": false,
+    "coords": [
+      5.9479,
+      80.54976
+    ],
+    "coordsVerified": true,
     "gmapsQuery": "Matara General Hospital, Sri Lanka",
     "why": [
       "Большая больница района, если в Велигаме не помогли"
@@ -1614,7 +1626,7 @@
     "whatToDo": [
       "При укусе животного спросить: «Do you have rabies vaccine and immunoglobulin?»"
     ],
-    "whenToCome": "Приёмный покой",
+    "whenToCome": "Вход через приёмный покой",
     "bring": [
       "Паспорт",
       "Полис страховки"
@@ -1668,7 +1680,14 @@
     "dishes": [
       "pancakes",
       "coffee"
-    ]
+    ],
+    "hours": "07:00–15:00",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8,
+      "count": 32
+    },
+    "checkedAt": "2027-01-02"
   },
   {
     "id": "bamboo-hut",
@@ -1748,7 +1767,14 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса"
+    "area": "Мирисса",
+    "hours": "09:30–22:30",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 4.8,
+      "count": 6
+    },
+    "checkedAt": "2027-01-02"
   },
   {
     "id": "mila",
@@ -1837,8 +1863,16 @@
         "nameRu": "Пенне с овощами",
         "priceLkr": 3000,
         "checkedAt": "2027-01-01",
-        "note": "с креветкой или курицей +800 ₨",
-        "dish": "pasta"
+        "note": "с креветкой или курицей +29 500 сум",
+        "dish": "pasta",
+        "photo": {
+          "src": "photos/menu/primavera.webp",
+          "thumb": "photos/menu/primavera-thumb.webp",
+          "author": "Jeremy Keith",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pasta_primavera.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Creamy Lemon Garlic Spaghetti",
@@ -1846,14 +1880,23 @@
         "priceLkr": 3000,
         "checkedAt": "2027-01-01",
         "note": "чеснок, пармезан, чёрный перец",
-        "dish": "pasta"
+        "dish": "pasta",
+        "noPhoto": true
       },
       {
         "name": "Crispy Chicken Burger",
         "nameRu": "Бургер с хрустящей курицей",
         "priceLkr": 3600,
         "checkedAt": "2027-01-01",
-        "dish": "burger"
+        "dish": "burger",
+        "photo": {
+          "src": "photos/menu/crispy-chicken-burger.webp",
+          "thumb": "photos/menu/crispy-chicken-burger-thumb.webp",
+          "author": "சௌந்தர்யா சுந்தரம்",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crispy_chicken_burger.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Creamy Tuscan Garlic Prawns",
@@ -1932,7 +1975,8 @@
       "butter-chicken",
       "fish-curry",
       "grilled-prawns",
-      "panna-cotta"
+      "panna-cotta",
+      "quinoa-bowl"
     ],
     "hours": "08:00–23:00",
     "rating": {
@@ -2027,7 +2071,7 @@
     "bring": [],
     "pitfalls": [
       "Панкейки один раз ругали: сыроватые внутри",
-      "На Tripadvisor встречалась пометка «временно закрыто» — перед выходом проверить в Google Maps"
+      "На Tripadvisor встречалась пометка «временно закрыто», но осенью 2026 были свежие отзывы"
     ],
     "contacts": [
       {
@@ -2072,7 +2116,15 @@
         "nameRu": "Эспрессо",
         "priceLkr": 600,
         "checkedAt": "2027-01-01",
-        "dish": "coffee"
+        "dish": "coffee",
+        "photo": {
+          "src": "photos/menu/espresso.webp",
+          "thumb": "photos/menu/espresso-thumb.webp",
+          "author": "Balise42",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Espresso_cup.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Matcha latte",
@@ -2080,7 +2132,7 @@
         "priceLkr": 1300,
         "checkedAt": "2027-01-01",
         "dish": "matcha",
-        "note": "со льдом 1200 ₨"
+        "note": "со льдом 44 000 сум"
       }
     ],
     "avoid": false,
@@ -2130,7 +2182,7 @@
     "whenToCome": "Часы — в Google Maps",
     "bring": [],
     "pitfalls": [
-      "Взвешивать при вас, цену за кг спросить заранее"
+      "Просим взвесить при нас, цену за кг спросить заранее"
     ],
     "contacts": [],
     "photos": [],
@@ -2177,7 +2229,12 @@
     "pitfalls": [
       "Дороже соседей. Пасту в 2026 году ругали: пересолена"
     ],
-    "contacts": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94727909940"
+      }
+    ],
     "photos": [],
     "sources": "Чаты Мириссы 2025–2026",
     "costLkr": [
@@ -2205,7 +2262,8 @@
       "Рыба дня",
       "Бургер с креветками"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "hours": "08:00–22:00"
   },
   {
     "id": "giragala",
@@ -2293,7 +2351,13 @@
       "rice-and-curry",
       "fried-rice"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "hours": "10:00–22:00",
+    "rating": {
+      "source": "Wanderlog",
+      "value": 4.9,
+      "count": 471
+    }
   },
   {
     "id": "fish-point",
@@ -2390,7 +2454,7 @@
   },
   {
     "id": "garlic",
-    "name": "Garlic — НЕ идём",
+    "name": "Garlic",
     "nameLocal": "Garlic Mirissa",
     "category": "food",
     "tier": "optional",
@@ -2428,7 +2492,7 @@
   },
   {
     "id": "solt",
-    "name": "Solt — НЕ идём",
+    "name": "Solt",
     "nameLocal": "Solt Mirissa",
     "category": "food",
     "tier": "optional",
@@ -2463,7 +2527,7 @@
   },
   {
     "id": "curry-gedara",
-    "name": "Curry Gedara — НЕ идём",
+    "name": "Curry Gedara",
     "nameLocal": "Curry Gedara Mirissa",
     "category": "food",
     "tier": "optional",
@@ -2498,7 +2562,7 @@
   },
   {
     "id": "tuana",
-    "name": "Tuana Lounge — НЕ идём",
+    "name": "Tuana Lounge",
     "nameLocal": "Tuana Lounge Mirissa",
     "category": "food",
     "tier": "optional",
@@ -2562,19 +2626,19 @@
     "contacts": [],
     "photos": [
       {
-        "src": "photos/weligama/1.webp",
-        "thumb": "photos/weligama/1-thumb.webp",
-        "author": "Arian Zwegers",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/67769030@N07/6517548593",
-        "provider": "openverse"
-      },
-      {
         "src": "photos/weligama/3.webp",
         "thumb": "photos/weligama/3-thumb.webp",
         "author": "sergei.gussev",
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/133200397@N03/46415124895",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/weligama/1.webp",
+        "thumb": "photos/weligama/1-thumb.webp",
+        "author": "Arian Zwegers",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/67769030@N07/6517548593",
         "provider": "openverse"
       }
     ],
@@ -2708,8 +2772,8 @@
     "tier": "optional",
     "emoji": "🛕",
     "coords": [
-      5.97928,
-      80.69746
+      5.97687,
+      80.69905
     ],
     "coordsVerified": false,
     "gmapsQuery": "Wewurukannala Vihara, Sri Lanka",
@@ -2903,7 +2967,7 @@
     "bring": [],
     "pitfalls": [
       "Черепах не кормить водорослями «за деньги», не трогать",
-      "Черепашьи «фермы-хэтчери» по дороге — мимо"
+      "Черепашьи фермы по дороге пропускаем"
     ],
     "contacts": [],
     "photos": [
@@ -3086,25 +3150,24 @@
     "whenToCome": "Утреннее сафари с ~6:00 или вечернее",
     "bring": [],
     "pitfalls": [
-      "Тарифы DWC меняются — проверить на сайте/портале Department of Wildlife Conservation",
       "Джип договаривать с водителем: время, цена за машину, без «подгона» к животным"
     ],
     "contacts": [],
     "photos": [
-      {
-        "src": "photos/bundala/1.webp",
-        "thumb": "photos/bundala/1-thumb.webp",
-        "author": "H.A.S PhotoDesigns~Heart+Soul~",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/14711897@N08/8222920619",
-        "provider": "openverse"
-      },
       {
         "src": "photos/bundala/2.webp",
         "thumb": "photos/bundala/2-thumb.webp",
         "author": "Thimindu",
         "license": "CC BY-SA 2.0",
         "sourceUrl": "https://www.flickr.com/photos/51327488@N00/8557668017",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/bundala/1.webp",
+        "thumb": "photos/bundala/1-thumb.webp",
+        "author": "H.A.S PhotoDesigns~Heart+Soul~",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/14711897@N08/8222920619",
         "provider": "openverse"
       },
       {
@@ -3138,8 +3201,8 @@
     "tier": "optional",
     "emoji": "🐆",
     "coords": [
-      6.27635,
-      81.40299
+      6.2815,
+      81.41258
     ],
     "coordsVerified": true,
     "gmapsQuery": "Yala National Park, Sri Lanka",
@@ -3487,6 +3550,14 @@
     "contacts": [],
     "photos": [
       {
+        "src": "photos/horton-plains/3.webp",
+        "thumb": "photos/horton-plains/3-thumb.webp",
+        "author": "Lakpura LLC",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/60210556@N03/15871980291",
+        "provider": "openverse"
+      },
+      {
         "src": "photos/horton-plains/1.webp",
         "thumb": "photos/horton-plains/1-thumb.webp",
         "author": "Romain Pontida",
@@ -3500,14 +3571,6 @@
         "author": "Lakpura LLC",
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/60210556@N03/15873325122",
-        "provider": "openverse"
-      },
-      {
-        "src": "photos/horton-plains/3.webp",
-        "thumb": "photos/horton-plains/3-thumb.webp",
-        "author": "Lakpura LLC",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/60210556@N03/15871980291",
         "provider": "openverse"
       }
     ],
@@ -3689,19 +3752,19 @@
     "contacts": [],
     "photos": [
       {
-        "src": "photos/kandy/1.webp",
-        "thumb": "photos/kandy/1-thumb.webp",
-        "author": "midnight_frock",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/137650623@N04/25276845615",
-        "provider": "openverse"
-      },
-      {
         "src": "photos/kandy/2.webp",
         "thumb": "photos/kandy/2-thumb.webp",
         "author": "MaxIFaleel",
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/124898936@N05/16042930945",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/kandy/1.webp",
+        "thumb": "photos/kandy/1-thumb.webp",
+        "author": "midnight_frock",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/137650623@N04/25276845615",
         "provider": "openverse"
       },
       {
@@ -3749,7 +3812,7 @@
       "Королевский ботанический сад: пальмовые аллеи, орхидеи",
       "Летучие лисицы на деревьях"
     ],
-    "whenToCome": "С утра; 7:30–17:00, последний вход 16:30",
+    "whenToCome": "С утра. Открыт с 7:30, время закрытия сверить: 17:00 или 18:00",
     "bring": [],
     "pitfalls": [
       "Днём жарко — вода и шляпа"
@@ -3781,7 +3844,7 @@
     "inPlan": false,
     "costLkr": [
       3000,
-      3000
+      3540
     ],
     "costNote": "3000 ₨ взрослый иностранец (по газете 07.2023, подтверждено гидом 03.2026)",
     "checkedAt": "2026-11-13",
@@ -3870,7 +3933,7 @@
     "coordsVerified": true,
     "gmapsQuery": "Pidurangala Rock, Sri Lanka",
     "why": [
-      "Рассвет с видом на Сигирию, дешевле"
+      "Рассвет с видом на Сигирию"
     ],
     "howToGet": "От Мириссы ~330 км, ~6 ч 30 мин на машине в одну сторону.",
     "transport": "car_day",
@@ -4001,8 +4064,8 @@
     "tier": "good",
     "emoji": "🐘",
     "coords": [
-      8.035,
-      80.884
+      8.03155,
+      80.82577
     ],
     "coordsVerified": false,
     "gmapsQuery": "Minneriya National Park, Sri Lanka",
@@ -4148,19 +4211,19 @@
     "contacts": [],
     "photos": [
       {
-        "src": "photos/anuradhapura/1.webp",
-        "thumb": "photos/anuradhapura/1-thumb.webp",
-        "author": "Kesara Rathnayake (kesara.lk)",
-        "license": "CC BY-SA 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/67322444@N00/17595498912",
-        "provider": "openverse"
-      },
-      {
         "src": "photos/anuradhapura/2.webp",
         "thumb": "photos/anuradhapura/2-thumb.webp",
         "author": "Kesara Rathnayake (kesara.lk)",
         "license": "CC BY-SA 2.0",
         "sourceUrl": "https://www.flickr.com/photos/67322444@N00/18480599079",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/anuradhapura/1.webp",
+        "thumb": "photos/anuradhapura/1-thumb.webp",
+        "author": "Kesara Rathnayake (kesara.lk)",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/67322444@N00/17595498912",
         "provider": "openverse"
       },
       {
@@ -4454,8 +4517,8 @@
     "tier": "optional",
     "emoji": "🐆",
     "coords": [
-      8.44965,
-      80.01673
+      8.30707,
+      80.14882
     ],
     "coordsVerified": false,
     "gmapsQuery": "Wilpattu National Park, Sri Lanka",
@@ -4802,10 +4865,10 @@
     ],
     "coordsVerified": true,
     "whatToDo": [],
-    "whenToCome": "Виньяса 7:30 Пн–Сб, по воскресеньям somatic flow",
+    "whenToCome": "Виньяса 7:30 Пн–Сб, по воскресеньям мягкая йога",
     "bring": [],
     "pitfalls": [
-      "~40 мин от отеля — только если едете в Хирикетию"
+      "~40 мин от отеля — только если едем в Хирикетию"
     ],
     "contacts": [],
     "photos": [],
@@ -4817,7 +4880,7 @@
     "emoji": "🧘",
     "why": [
       "Зал на втором этаже среди деревьев",
-      "Виньяса 7:30 Пн–Сб, по воскресеньям мягкий somatic flow"
+      "Виньяса 7:30 Пн–Сб, по воскресеньям мягкий мягкая йога"
     ],
     "howToGet": "Хирикетия, ~40 минут от отеля на машине",
     "transport": "taxi_app",
@@ -4865,7 +4928,7 @@
         "nameRu": "Буфет «рис и карри»",
         "priceLkr": 1500,
         "checkedAt": "2027-01-01",
-        "note": "около десяти карри, сколько захотите",
+        "note": "около десяти карри, сколько захочется",
         "dish": "rice-and-curry"
       }
     ],
@@ -4909,9 +4972,16 @@
     "whenToCome": "По часам работы",
     "bring": [],
     "pitfalls": [
-      "Часы расходятся: на Tripadvisor до 15:00, в гидах до 18:00. Идти утром"
+      "Часы расходятся: на Tripadvisor до 15:00, в гидах до 18:00. Идти утром",
+      "На одном сайте помечено «временно закрыто» — проверить в Google Maps",
+      "Только наличные"
     ],
-    "contacts": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94768074123"
+      }
+    ],
     "photos": [],
     "sources": "Tripadvisor, HappyCow, srilankasouthcoast.com — веб-поиск 01.01.2027",
     "cuisine": "завтраки",
@@ -4931,7 +5001,7 @@
       "avocado-toast",
       "poke-bowl"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "travelTimeMin": 6,
     "hours": "09:00–15:00, Вс выходной",
     "rating": {
@@ -4942,18 +5012,18 @@
   },
   {
     "id": "zephyr",
-    "name": "Zephyr",
-    "nameLocal": "Zephyr Ceylon Mirissa",
+    "name": "Zephyr, Камбуругамува",
+    "nameLocal": "Zephyr Ceylon Kamburugamuwa",
     "category": "food",
     "tier": "good",
     "emoji": "🌅",
     "coords": null,
     "coordsVerified": false,
-    "gmapsQuery": "Zephyr Ceylon Mirissa, Sri Lanka",
+    "gmapsQuery": "Zephyr Ceylon, Kamburugamuwa, Sri Lanka",
     "why": [
       "Столики прямо на песке, хороший вариант на закат"
     ],
-    "howToGet": "Пешком или тук-тук, точка — в Google Maps.",
+    "howToGet": "Тук-тук или PickMe в сторону Матары: ресторан переехал из Мириссы.",
     "transport": "tuktuk",
     "whatToDo": [],
     "whenToCome": "По часам работы",
@@ -4962,7 +5032,12 @@
       "Обслуживают небыстро, дороже соседей",
       "На закат столик лучше забронировать"
     ],
-    "contacts": [],
+    "contacts": [
+      {
+        "kind": "phone",
+        "value": "+94777723223"
+      }
+    ],
     "photos": [],
     "sources": "Tripadvisor (2026), srilankasouthcoast.com — веб-поиск 01.01.2027",
     "cuisine": "европейская, морепродукты",
@@ -5041,7 +5116,7 @@
     "avoid": false,
     "region": "Мирисса",
     "inPlan": false,
-    "area": "Мирисса",
+    "area": "Матара и Хирикетия",
     "order": [
       "Стейк из тунца",
       "Карри из краба по-негомбски с хлебом, далом и самболом (остро)",
@@ -5108,12 +5183,13 @@
       "hot-butter-cuttlefish",
       "grilled-fish"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "rating": {
       "source": "lankaraj.com",
       "value": 4.7,
       "count": 3594
-    }
+    },
+    "hours": "08:00–22:30"
   },
   {
     "id": "ikiri",
@@ -5153,12 +5229,13 @@
       "kottu",
       "fried-rice"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "rating": {
       "source": "lankaraj.com",
       "value": 4.8,
       "count": 495
-    }
+    },
+    "hours": "08:00–23:00"
   },
   {
     "id": "donna",
@@ -5198,8 +5275,9 @@
         "nameRu": "Пинца «Джулия»",
         "priceLkr": 2200,
         "checkedAt": "2027-01-01",
-        "note": "черри, крем из рикотты, цукини, песто",
-        "dish": "pizza"
+        "note": "черри, крем из рикотты, цукини, песто; в песто обычно орехи, при аллергии спросить",
+        "dish": "pizza",
+        "noPhoto": true
       },
       {
         "name": "Pinsa Rossa Isabella",
@@ -5215,14 +5293,22 @@
         "priceLkr": 3080,
         "checkedAt": "2027-01-01",
         "note": "моцарелла, голубой сыр, скаморца, пармезан, песто из вяленых томатов, грецкий орех",
-        "dish": "pizza"
+        "dish": "pizza",
+        "photo": {
+          "src": "photos/menu/four-cheese.webp",
+          "thumb": "photos/menu/four-cheese-thumb.webp",
+          "author": "Shreya13jain",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Four_cheese_pizza.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Focaccia Caterina",
         "nameRu": "Фокачча «Катерина»",
         "priceLkr": 2300,
         "checkedAt": "2027-01-01",
-        "note": "помидоры, моцарелла, песто, оливковое масло",
+        "note": "помидоры, моцарелла, песто, оливковое масло; в песто обычно орехи, при аллергии спросить",
         "dish": "focaccia"
       },
       {
@@ -5231,7 +5317,15 @@
         "priceLkr": 3100,
         "checkedAt": "2027-01-01",
         "note": "пармская ветчина, помидоры, моцарелла, майонез, руккола",
-        "dish": "focaccia"
+        "dish": "focaccia",
+        "photo": {
+          "src": "photos/menu/focaccia-ham.webp",
+          "thumb": "photos/menu/focaccia-ham-thumb.webp",
+          "author": "Andy Li",
+          "license": "CC0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bologna_-_Fabio%27s_2026-09-09.jpg",
+          "provider": "wikimedia"
+        }
       }
     ],
     "avoid": false,
@@ -5270,7 +5364,7 @@
     "coordsVerified": true,
     "gmapsQuery": "DelTano's Wood Fired Pizza Pasta Mirissa, Sri Lanka",
     "why": [
-      "Лучшая пицца Мириссы по Tripadvisor: 4,9 при 1648 отзывах",
+      "Лучшая пицца Мириссы по Tripadvisor: 4,9 при 1704 отзывах",
       "Около 5 минут от отеля"
     ],
     "howToGet": "От отеля пешком ~6 мин.",
@@ -5312,7 +5406,7 @@
     "rating": {
       "source": "Tripadvisor",
       "value": 4.9,
-      "count": 1648
+      "count": 1704
     }
   },
   {
@@ -5329,7 +5423,7 @@
     "coordsVerified": true,
     "gmapsQuery": "Ceylon Curry House Mirissa, Sri Lanka",
     "why": [
-      "Карри-сет совсем рядом с отелем: выбираете основу, к ней приносят 4–5 мисочек"
+      "Карри-сет совсем рядом с отелем: выбираем основу, к ней приносят 4–5 мисочек"
     ],
     "howToGet": "От отеля пешком ~2 мин.",
     "transport": "walk",
@@ -5426,7 +5520,8 @@
     "whenToCome": "Часы — в Google Maps",
     "bring": [],
     "pitfalls": [
-      "Рыба на вес: цену узнать до того, как её положат на гриль"
+      "Рыба на вес: цену узнать до того, как её положат на гриль",
+      "Есть отзыв об отравлении рыбным карри: брать рыбу с гриля"
     ],
     "contacts": [],
     "photos": [],
@@ -5445,8 +5540,9 @@
       "tuna-steak",
       "grilled-fish"
     ],
-    "checkedAt": "2027-01-01",
-    "travelTimeMin": 7
+    "checkedAt": "2027-01-02",
+    "travelTimeMin": 7,
+    "hours": "08:30–00:00"
   },
   {
     "id": "cinnamon-cafe",
@@ -5470,7 +5566,9 @@
     "whatToDo": [],
     "whenToCome": "Часы — в Google Maps",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "На одном сайте помечено «временно закрыто» — проверить в Google Maps"
+    ],
     "contacts": [],
     "photos": [],
     "sources": "girlonazebra.com — веб-поиск 01.01.2027",
@@ -5489,7 +5587,8 @@
       "pancakes",
       "ceylon-tea"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "hours": "09:00–17:00"
   },
   {
     "id": "lolami",
@@ -5512,7 +5611,8 @@
     "bring": [],
     "pitfalls": [
       "На одном сайте помечено «временно закрыто» — проверить в Google Maps",
-      "Панини в марте 2026 ругали: маленькие и сухие"
+      "Панини в марте 2026 ругали: маленькие и сухие",
+      "Часы расходятся: в Instagram до 17:00, в других местах до 18:00 и 20:00"
     ],
     "contacts": [
       {
@@ -5621,7 +5721,15 @@
         "nameRu": "Колд брю",
         "priceLkr": 1000,
         "checkedAt": "2027-01-01",
-        "dish": "coffee"
+        "dish": "coffee",
+        "photo": {
+          "src": "photos/menu/cold-brew.webp",
+          "thumb": "photos/menu/cold-brew-thumb.webp",
+          "author": "Arnaud 25",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_glac%C3%A9.jpg",
+          "provider": "wikimedia"
+        }
       }
     ],
     "avoid": false,
@@ -5649,7 +5757,7 @@
       "fresh-juice",
       "lemonade"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "rating": {
       "source": "Tripadvisor",
       "value": 4.9,
@@ -5657,11 +5765,11 @@
     },
     "menuNote": "Меню со страницы заказов кафе",
     "menuUrl": "https://take.app/lolamicafe",
-    "hours": "09:00–20:00"
+    "hours": "09:00–17:00"
   },
   {
     "id": "lava",
-    "name": "Lava — НЕ идём",
+    "name": "Lava",
     "nameLocal": "Lava Mirissa",
     "category": "food",
     "tier": "optional",
@@ -5694,7 +5802,7 @@
   },
   {
     "id": "blackgold",
-    "name": "Blackgold — НЕ идём",
+    "name": "Blackgold",
     "nameLocal": "Blackgold Mirissa restaurant",
     "category": "food",
     "tier": "optional",
@@ -5727,7 +5835,7 @@
   },
   {
     "id": "adora",
-    "name": "Adora Beach — НЕ идём",
+    "name": "Adora Beach",
     "nameLocal": "Adora Mirissa Beach Restaurant Bar",
     "category": "food",
     "tier": "optional",
@@ -5848,7 +5956,16 @@
         "priceLkr": 2900,
         "checkedAt": "2027-01-01",
         "note": "просить без чили",
-        "dish": "pasta"
+        "dish": "pasta",
+        "stomach": "spicy",
+        "photo": {
+          "src": "photos/menu/arrabbiata.webp",
+          "thumb": "photos/menu/arrabbiata-thumb.webp",
+          "author": "DC",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penne_all%27arrabbiata.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Smashed Beef Burger Especial",
@@ -5923,7 +6040,8 @@
       "club-sandwich",
       "grilled-chicken",
       "brownie",
-      "fruit"
+      "fruit",
+      "sri-lankan-breakfast"
     ],
     "checkedAt": "2027-01-01",
     "hours": "07:30–23:00",
@@ -6064,7 +6182,16 @@
         "priceLkr": 3100,
         "checkedAt": "2027-01-01",
         "note": "чеддер, руккола, соленья; халапеньо попросить убрать",
-        "dish": "burger"
+        "dish": "burger",
+        "stomach": "spicy",
+        "photo": {
+          "src": "photos/menu/chicken-burger.webp",
+          "thumb": "photos/menu/chicken-burger-thumb.webp",
+          "author": "Raj1818913",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_burgers.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Tiramisu",
@@ -6275,7 +6402,7 @@
     "bring": [],
     "pitfalls": [
       "Столик не бронируют",
-      "По одному источнику, с 15:00 до 18:00 перерыв. 19.03 сначала проверить, открыто ли"
+      "Днём перерыв с 15:00 до 18:00: 19.03 на обед не успеваем, только на ужин"
     ],
     "contacts": [],
     "photos": [],
@@ -6297,8 +6424,8 @@
       "pumpkin-curry",
       "dhal"
     ],
-    "checkedAt": "2027-01-01",
-    "hours": "12:00–21:30",
+    "checkedAt": "2027-01-02",
+    "hours": "12:30–15:00, 18:00–22:00",
     "rating": {
       "source": "Tripadvisor",
       "value": 4.5,
@@ -6327,7 +6454,9 @@
     "whatToDo": [],
     "whenToCome": "По часам работы",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "В пятницу перерыв 12:00–13:30"
+    ],
     "contacts": [],
     "photos": [],
     "sources": "srilankatourisminfo.com, wanderlog.com — веб-поиск 01.01.2027",
@@ -6347,7 +6476,9 @@
         "priceLkr": 5070,
         "checkedAt": "2027-01-01",
         "dish": "pizza",
-        "note": "говяжья салями, есть чили"
+        "note": "говяжья салями, есть чили",
+        "stomach": "spicy",
+        "noPhoto": true
       },
       {
         "name": "Spaghetti Carbonara",
@@ -6355,14 +6486,23 @@
         "priceLkr": 5270,
         "checkedAt": "2027-01-01",
         "dish": "pasta",
-        "note": "с копчёной курицей"
+        "note": "с копчёной курицей",
+        "photo": {
+          "src": "photos/menu/carbonara.webp",
+          "thumb": "photos/menu/carbonara-thumb.webp",
+          "author": "Ed Hawco",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Classic-spaghetti-carbonara.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Penne Garlic Mushroom",
         "nameRu": "Пенне с грибами и чесноком",
         "priceLkr": 4930,
         "checkedAt": "2027-01-01",
-        "dish": "pasta"
+        "dish": "pasta",
+        "noPhoto": true
       },
       {
         "name": "Club Sandwich",
@@ -6386,8 +6526,8 @@
       "coffee",
       "club-sandwich"
     ],
-    "checkedAt": "2027-01-01",
-    "menuNote": "Цены доставки Uber Eats. В гиде 2026 года средний счёт в самом кафе 2000–5000 ₨ с человека",
+    "checkedAt": "2027-01-02",
+    "menuNote": "Цены доставки Uber Eats. В гиде 2026 года средний счёт в самом кафе 73 500–184 000 сум с человека",
     "menuUrl": "https://www.ubereats.com/lk/store/pedlars-inn-galle/wq6L99iaUl-kseOpVZn9OQ",
     "hours": "08:00–22:00",
     "rating": {
@@ -6531,21 +6671,38 @@
         "nameRu": "Яйца с копчёным лососем",
         "priceLkr": 3600,
         "checkedAt": "2027-01-01",
-        "dish": "eggs-benedict"
+        "dish": "eggs-benedict",
+        "photo": {
+          "src": "photos/menu/eggs-royale.webp",
+          "thumb": "photos/menu/eggs-royale-thumb.webp",
+          "author": "Karen Blakeman from Caversham, UK",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eggs_Royale.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Eggs Nicosia",
         "nameRu": "Яйца с сыром халуми",
         "priceLkr": 2500,
         "checkedAt": "2027-01-01",
-        "dish": "eggs-benedict"
+        "dish": "eggs-benedict",
+        "noPhoto": true
       },
       {
         "name": "Eggs Jambon",
         "nameRu": "Яйца с копчёной ветчиной",
         "priceLkr": 2600,
         "checkedAt": "2027-01-01",
-        "dish": "eggs-benedict"
+        "dish": "eggs-benedict",
+        "photo": {
+          "src": "photos/dishes/eggs-benedict/2.webp",
+          "thumb": "photos/dishes/eggs-benedict/2-thumb.webp",
+          "author": "Mark Miller",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Classic hoppers",
@@ -6658,7 +6815,9 @@
     "whatToDo": [],
     "whenToCome": "Часы — в Google Maps",
     "bring": [],
-    "pitfalls": [],
+    "pitfalls": [
+      "Вечером часы в источниках расходятся"
+    ],
     "contacts": [],
     "photos": [],
     "sources": "girlonazebra.com (2026), Tripadvisor — веб-поиск 01.01.2027",
@@ -6712,8 +6871,9 @@
       "mango-lassi",
       "fresh-juice"
     ],
-    "checkedAt": "2027-01-01",
-    "menuNote": "Цены с Tripadvisor и обзора 2026 года. Кофе 800–1200 ₨"
+    "checkedAt": "2027-01-02",
+    "menuNote": "Цены с Tripadvisor и обзора 2026 года. Кофе 29 500–44 000 сум",
+    "hours": "08:00–17:00"
   },
   {
     "id": "dunis-hoppers",
@@ -6756,7 +6916,8 @@
       "egg-hopper",
       "smoothie-bowl"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "hours": "08:00–15:00"
   },
   {
     "id": "malu-poke",
@@ -6798,7 +6959,8 @@
     "dishes": [
       "poke-bowl"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "hours": "11:00–19:00"
   },
   {
     "id": "doctors-house",
@@ -6822,9 +6984,10 @@
     "whenToCome": "По часам работы",
     "bring": [],
     "pitfalls": [
-      "С 11:00 до 12:00 кухня на перерыве",
+      "Осенью 2026 ресторан был закрыт на сезон, дату открытия не объявили. Проверить до 21.03. Кофейня внизу работает",
       "Только наличные",
-      "В среду и субботу вечером музыка и толпа, вход платный"
+      "В среду и субботу вечером музыка и толпа, вход платный",
+      "Перерыв на кухне 11:00–12:00: по старым данным"
     ],
     "contacts": [
       {
@@ -6857,14 +7020,30 @@
         "nameRu": "Бургер с хрустящей курицей",
         "priceLkr": 3500,
         "checkedAt": "2027-01-01",
-        "dish": "burger"
+        "dish": "burger",
+        "photo": {
+          "src": "photos/menu/crispy-chicken-burger.webp",
+          "thumb": "photos/menu/crispy-chicken-burger-thumb.webp",
+          "author": "சௌந்தர்யா சுந்தரம்",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crispy_chicken_burger.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Pulled Pork Burger",
         "nameRu": "Бургер с рваной свининой",
         "priceLkr": 3800,
         "checkedAt": "2027-01-01",
-        "dish": "burger"
+        "dish": "burger",
+        "photo": {
+          "src": "photos/menu/pulled-pork.webp",
+          "thumb": "photos/menu/pulled-pork-thumb.webp",
+          "author": "Toben",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulled_Pork_Burger.jpg",
+          "provider": "wikimedia"
+        }
       },
       {
         "name": "Banana French Toast",
@@ -6935,7 +7114,12 @@
       "chicken-curry",
       "papadam"
     ],
-    "checkedAt": "2027-01-01"
+    "checkedAt": "2027-01-02",
+    "rating": {
+      "source": "Tripadvisor",
+      "value": 3.9,
+      "count": 90
+    }
   },
   {
     "id": "amba-kola",
@@ -6976,12 +7160,12 @@
       "rice-and-curry",
       "chicken-curry"
     ],
-    "checkedAt": "2027-01-01",
+    "checkedAt": "2027-01-02",
     "hours": "10:00–21:00",
     "rating": {
       "source": "Tripadvisor",
       "value": 5,
-      "count": 58
+      "count": 62
     }
   },
   {
@@ -7036,7 +7220,7 @@
     "rating": {
       "source": "Tripadvisor",
       "value": 4.8,
-      "count": 1200
+      "count": 1334
     }
   }
 ]

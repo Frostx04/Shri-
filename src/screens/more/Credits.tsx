@@ -4,6 +4,12 @@ import { PageHeader, Section } from '../../components/ui';
 import { places, animals, dishes } from '../../lib/data';
 import { photoUrl } from '../../components/PlaceVisual';
 
+/** Фото блюд и отдельных позиций меню, каждое один раз. */
+const food = [...new Map([
+  ...dishes.flatMap((d) => d.photos.map((ph) => ({ name: d.name, ph }))),
+  ...places.flatMap((p) => (p.menu ?? []).flatMap((m) => (m.photo ? [{ name: m.nameRu ?? m.name, ph: m.photo }] : []))),
+].map((x) => [x.ph.src, x] as const)).values()];
+
 export default function Credits() {
   const withPhotos = places.filter((p) => p.photos.length);
   const google = withPhotos.some((p) => p.photos.some((ph) => ph.provider === 'google'));
@@ -40,15 +46,15 @@ export default function Credits() {
           </ul>
         )}
       </Section>
-      <Section title={`Фото блюд (${dishes.reduce((s, d) => s + d.photos.length, 0)})`}>
+      <Section title={`Фото блюд (${food.length})`}>
         <ul className="card divide-y divide-[var(--line)]">
-          {dishes.flatMap((d) => d.photos.map((ph, i) => (
-            <li key={d.id + i} className="flex items-center gap-3 p-2.5 text-sm">
+          {food.map(({ name, ph }) => (
+            <li key={ph.src} className="flex items-center gap-3 p-2.5 text-sm">
               <img src={photoUrl(ph.thumb ?? ph.src)} alt="" loading="lazy" className="h-12 w-16 shrink-0 rounded-lg object-cover" />
-              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><b>{d.name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><b>{name}</b><br /><span className="text-soft">{ph.author} · {ph.license}</span></span>
               <a href={ph.sourceUrl} target="_blank" rel="noreferrer" aria-label="Источник фото" className="grid h-10 w-10 place-items-center text-accent"><ExternalLink size={18} /></a>
             </li>
-          )))}
+          ))}
         </ul>
       </Section>
       {animals.some((a) => a.photos.length) && (

@@ -8,9 +8,9 @@ export function waLink(phone: string, text?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-/** Навигация от текущей точки до места, иначе — поиск по названию. */
-export function gmapsLink(place: Pick<Place, 'coords' | 'gmapsQuery'>): string {
-  if (place.coords) return `https://www.google.com/maps/dir/?api=1&destination=${place.coords[0]},${place.coords[1]}`;
+/** Навигация от текущей точки до места. Точка не проверена — поиск по названию, чтобы не уехать не туда. */
+export function gmapsLink(place: Pick<Place, 'coords' | 'gmapsQuery' | 'coordsVerified'>): string {
+  if (place.coords && place.coordsVerified) return `https://www.google.com/maps/dir/?api=1&destination=${place.coords[0]},${place.coords[1]}`;
   return gmapsSearch(place.gmapsQuery);
 }
 export const gmapsSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;

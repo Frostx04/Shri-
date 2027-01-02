@@ -7,8 +7,9 @@ import { LocateFixed, Navigation, SlidersHorizontal, X } from 'lucide-react';
 import type { Category, Tier } from '../../data/schema';
 import { places, days, dayByDate, dayPlaceIds, hotel } from '../../lib/data';
 import { categoryMeta, tierMeta } from '../../lib/meta';
+import { hasTier } from '../../screens/Places';
 import { gmapsLink } from '../../lib/links';
-import { formatDayRu, formatShort } from '../../lib/time';
+import { formatDayRu, formatShort, plural } from '../../lib/time';
 import { isVisited } from '../../lib/progress';
 import { haversineKm } from '../../lib/geo';
 import { useStoreVersion } from '../../lib/store';
@@ -62,11 +63,11 @@ function PlaceMarkers({ list }: { list: typeof places }) {
           {z >= 15 && <Tooltip permanent direction="bottom" offset={[0, 14]} className="map-label">{p.name.split(/ [—:(] /)[0]}</Tooltip>}
           <Popup>
             <div className="w-56">
-              <div className="mb-1 flex gap-1"><TierBadge tier={p.tier} /></div>
+              {hasTier(p) && <div className="mb-1 flex gap-1"><TierBadge tier={p.tier} /></div>}
               <b className="text-base">{p.emoji} {p.name}</b>
               <div className="mt-2 flex gap-1.5">
-                <Link to={`/place/${p.id}`} className="btn min-h-9 flex-1 px-2 text-sm">Карточка</Link>
-                <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary min-h-9 flex-1 px-2 text-sm"><Navigation size={14} /> Доехать</a>
+                <Link to={`/place/${p.id}`} className="btn flex-1 px-2 text-sm">Карточка</Link>
+                <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn btn-primary flex-1 px-2 text-sm"><Navigation size={14} /> Доехать</a>
               </div>
             </div>
           </Popup>
@@ -136,24 +137,24 @@ export default function MapView() {
         {panel && (
           <div className="card pointer-events-auto space-y-3 p-3">
             <div className="flex items-center justify-between"><b>Фильтры</b>
-              <button onClick={() => setPanel(false)} aria-label="Закрыть"><X size={20} /></button></div>
+              <button onClick={() => setPanel(false)} aria-label="Закрыть" className="-my-2 -mr-2 grid h-11 w-11 place-items-center"><X size={20} /></button></div>
             <div className="flex flex-wrap gap-1.5">
               {cats.map((c) => (
-                <button key={c} onClick={() => toggleCat(c)} aria-pressed={cat.has(c)} className="chip min-h-9"
+                <button key={c} onClick={() => toggleCat(c)} aria-pressed={cat.has(c)} className="chip min-h-11"
                   style={cat.has(c) ? { background: categoryMeta[c].color, color: '#fff' } : undefined}>{categoryMeta[c].emoji} {categoryMeta[c].label}</button>
               ))}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {(Object.keys(tierMeta) as Tier[]).map((t) => (
-                <button key={t} onClick={() => setTier(tier === t ? null : t)} aria-pressed={tier === t} className={`chip min-h-9 ${tier === t ? tierMeta[t].className : ''}`}>{tierMeta[t].label}</button>
+                <button key={t} onClick={() => setTier(tier === t ? null : t)} aria-pressed={tier === t} className={`chip min-h-11 ${tier === t ? tierMeta[t].className : ''}`}>{tierMeta[t].label}</button>
               ))}
             </div>
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1 text-sm font-bold">
               {([['all', 'Все'], ['yes', 'Были ✓'], ['no', 'Не были']] as const).map(([v, l]) => (
-                <button key={v} onClick={() => setSeen(v)} className={`min-h-9 rounded-lg ${seen === v ? 'bg-surface shadow-sm' : 'text-soft'}`}>{l}</button>
+                <button key={v} onClick={() => setSeen(v)} className={`min-h-11 rounded-lg ${seen === v ? 'bg-accent text-[var(--on-accent)]' : 'text-soft'}`}>{l}</button>
               ))}
             </div>
-            <p className="text-xs text-soft">На карте: {shown.length}{noCoords ? ` · без точки: ${noCoords}` : ''}</p>
+            <p className="text-xs text-soft">На карте {shown.length} {plural(shown.length, 'место', 'места', 'мест')}{noCoords ? `, ещё ${noCoords} без точки` : ''}</p>
             {activeFilters > 0 && <button className="btn w-full" onClick={() => { setCat(new Set()); setTier(null); setSeen('all'); }}>Сбросить</button>}
           </div>
         )}

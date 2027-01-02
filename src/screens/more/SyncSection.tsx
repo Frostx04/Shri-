@@ -28,8 +28,8 @@ export function SyncSection() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   const upload = async (f: File) => {
-    try { setMsg(`Импортировано записей: ${importData(JSON.parse(await f.text()))}`); }
-    catch (e) { setMsg(`Ошибка: ${(e as Error).message}`); }
+    try { setMsg(`Добавлено записей: ${importData(JSON.parse(await f.text()))}`); }
+    catch (e) { setMsg(e instanceof SyntaxError ? 'Файл повреждён, скачайте его на первом телефоне заново' : `Ошибка: ${(e as Error).message}`); }
   };
   const share = async () => {
     const f = new File([JSON.stringify(exportData())], `sri-lanka-progress-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
@@ -66,11 +66,11 @@ export function SyncSection() {
               )}
             </>
           ) : (
-            <p className="flex gap-2 text-sm text-soft"><CloudOff size={18} className="shrink-0" /> Синхронизация между телефонами пока не настроена. Пока можно переносить прогресс файлом или ссылкой.</p>
+            <p className="flex gap-2 text-sm text-soft"><CloudOff size={18} className="shrink-0" /> Отметки можно перенести на второй телефон файлом или ссылкой, кнопки ниже.</p>
           )}
         </div>
       </Section>
-      <Section title="Экспорт и импорт">
+      <Section title="Перенос на второй телефон">
         <div className="card grid gap-2 p-4">
           <button className="btn" onClick={share}><Link2 size={18} /> Отправить на второй телефон</button>
           <button className="btn" onClick={download}><Download size={18} /> Скачать файл</button>
@@ -78,7 +78,7 @@ export function SyncSection() {
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; }} />
           {msg && <p className="break-all rounded-xl bg-surface-2 p-2 text-sm">{msg}</p>}
           <p className="text-xs text-soft">На втором телефоне нажмите «Загрузить файл». Останется более свежая запись, старое ничего не затрёт.</p>
-          <button className="btn mt-6 border border-[#e05a5a]/50 text-[#c23a3a]" onClick={async () => { if (confirm('Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
+          <button className="btn mt-6 border border-[#e05a5a]/50 text-[#c23a3a]" onClick={async () => { if (confirm(syncAvailable ? 'Стереть весь прогресс на этом телефоне? Фото останутся. Если включена синхронизация, отметки потом вернутся с сервера.' : 'Стереть весь прогресс на этом телефоне? Фото останутся.')) { await resetAll(); resetSyncMarks(); setMsg('Прогресс сброшен'); } }}>
             <Trash2 size={18} /> Сбросить прогресс
           </button>
         </div>

@@ -44,6 +44,7 @@ const around = ([lat, lng]: [number, number], km: number) => {
 
 export function tileList(): string[] {
   const set = new Set<string>();
+  for (let z = 6; z <= 8; z++) bboxTiles({ south: 5.7, west: 79.4, north: 10, east: 82.1 }, z).forEach((t) => set.add(t));
   for (let z = 9; z <= 13; z++) bboxTiles(AREA_BBOX, z).forEach((t) => set.add(t));
   // детально — вокруг отеля
   for (let z = 14; z <= 16; z++) bboxTiles(around(hotel.coords!, 2.2), z).forEach((t) => set.add(t));
@@ -63,6 +64,7 @@ export function photoList(): string[] {
   const urls = new Set<string>();
   // Превью уже лежат в самом приложении, докачиваем только большие.
   for (const p of [...places, ...animals, ...dishes]) for (const ph of p.photos) urls.add(base + ph.src);
+  for (const p of places) for (const m of p.menu ?? []) if (m.photo) urls.add(base + m.photo.src);
   return [...urls];
 }
 
@@ -71,27 +73,29 @@ export function routeList(): string[] {
   return ['13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24'].map((d) => base + routeFileName(`day-${d}`));
 }
 
-export interface Progress { done: number; total: number; bytes: number; failed: number }
+export interface Progress { done: number; total: number; bytes: number; failed: number; full?: boolean }
 
 /** Качает список в кеш с ограничением параллельности. Уже закешированное пропускает. */
 export async function prefetch(cacheName: string, urls: string[], onProgress: (p: Progress) => void, opts: { concurrency?: number; signal?: AbortSignal } = {}) {
   const cache = await caches.open(cacheName);
   const p: Progress = { done: 0, total: urls.length, bytes: 0, failed: 0 };
+  onProgress({ ...p });
   let i = 0;
   const worker = async () => {
     while (i < urls.length && !opts.signal?.aborted) {
       const url = urls[i++];
       try {
         if (!(await cache.match(url))) {
-          const res = await fetch(url, { mode: 'cors', signal: opts.signal });
+          const res = await fetch(url, { mode: 'cors', signal: AbortSignal.timeout(20_000) });
           if (res.ok) {
             const blob = await res.clone().blob();
             p.bytes += blob.size;
             await cache.put(url, res);
           } else p.failed++;
         }
-      } catch {
+      } catch (e) {
         p.failed++;
+        if ((e as Error).name === 'QuotaExceededError') p.full = true;
       }
       p.done++;
       onProgress({ ...p });
@@ -114,4 +118,4 @@ export async function storageInfo() {
   return { usage: est?.usage ?? 0, quota: est?.quota ?? 0, persisted: !!persisted };
 }
 
-export const fmtMb = (b: number) => `${(b / 1024 / 1024).toFixed(b > 100 * 1024 * 1024 ? 0 : 1)} МБ`;
+export const fmtMb = (b: number) => `${(b / 1024 / 1024).toFixed(b > 100 * 1024 * 1024 ? 0 : 1).replace('.', ',')} МБ`;

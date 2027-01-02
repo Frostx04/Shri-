@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Navigation, MessageCircle, Info, Siren, ChevronLeft, ChevronRight, CloudSun, Moon, Waves, StickyNote, MapPin } from 'lucide-react';
+import { Navigation, MessageCircle, Siren, ChevronLeft, ChevronRight, CloudSun, Moon, Waves, StickyNote, MapPin } from 'lucide-react';
 import type { DayPlan, Step } from '../data/schema';
 import { dayByDate, days, getPlace, specialDay, templateById, placeById } from '../lib/data';
 import { formatDayRu, formatDuration, addMinutes } from '../lib/time';
@@ -35,25 +36,26 @@ function LegRow({ leg }: { leg: Leg & { real?: boolean } }) {
   );
 }
 
-function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: string }) {
+function StepCard({ day, i, n, id, now }: { day: DayPlan; i: number; n?: number; id: string; now?: boolean }) {
   const s = day.steps[i];
   const p = getPlace(s.placeId);
   const tpl = p?.messageTemplateId ? templateById.get(p.messageTemplateId) : undefined;
   const wa = p?.contacts.find((c) => c.kind === 'whatsapp');
   const showPlaceActions = p && p.id !== 'hotel' && day.steps.findIndex((x) => x.placeId === p.id) === i;
   return (
-    <li id={id} className="flex gap-3 scroll-mt-24">
+    <li id={id} className="flex gap-3 scroll-mt-24" aria-current={now ? 'step' : undefined}>
       <div className="w-[2.6rem] shrink-0 pt-3 text-right font-extrabold tabular-nums">{s.time}</div>
-      <div className={`card min-w-0 flex-1 p-3 ${s.kind === 'book' ? 'border-dashed bg-transparent shadow-none' : ''}`}>
+      <div className={`card min-w-0 flex-1 p-3 ${s.kind === 'book' ? 'border-dashed bg-transparent shadow-none' : ''} ${now ? 'outline-3 outline-[var(--accent)]' : ''}`}>
+        {now && <p className="mb-1 text-sm font-extrabold text-accent">Сейчас по плану</p>}
         <div className="flex items-start gap-2">
           {n ? (
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white" style={{ background: categoryMeta[p!.category].color }}>{n}</span>
           ) : (
-            <span className="text-xl leading-7" aria-hidden>{p?.id === 'hotel' ? '🏠' : /^Вылет/.test(s.title) ? '✈️' : kindIcon[s.kind]}</span>
+            <span className="text-xl leading-7" aria-hidden>{p?.id === 'hotel' ? '🏠' : s.kind === 'move' && /^Вылет/.test(s.title) ? '✈️' : kindIcon[s.kind]}</span>
           )}
           <div className="min-w-0 flex-1">
             <h3 className="font-sans font-bold leading-snug">{s.title}</h3>
-            {p && p.id !== 'hotel' && <Link to={`/place/${p.id}`} className="text-sm text-accent">{p.emoji} {p.name}</Link>}
+            {p && p.id !== 'hotel' && <Link to={`/place/${p.id}`} className="-my-1 flex min-h-11 items-center text-sm text-accent">{s.title === p.name ? 'О месте →' : `${p.emoji} ${p.name}`}</Link>}
             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-soft">
               {s.durationMin && <span>⏱ {formatDuration(s.durationMin)} (до {addMinutes(s.time, s.durationMin)})</span>}
               {s.transport && s.kind === 'move' && <span>{transportMeta[s.transport].emoji} {transportMeta[s.transport].label}</span>}
@@ -61,18 +63,17 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
             {s.note && stripPrices(s.note) && <p className="mt-1 text-sm">{stripPrices(s.note)}</p>}
             {s.kind === 'food' && !p && !(s.note && day.steps.some((x) => x.transport === 'car_day')) && (
               <p className="mt-1.5 flex flex-wrap gap-1.5">
-                {foodHints(day.date, s.time).map((f) => <Link key={f.id} to={`/place/${f.id}`} className="chip min-h-11">{f.emoji ?? '🍴'} {f.name.split(/ [—:(]|:/)[0]}</Link>)}
+                {foodHints(day.date, s.time).map((f) => <Link key={f.id} to={`/place/${f.id}`} className="chip min-h-11 max-w-full"><span className="truncate">{f.emoji ?? '🍴'} {f.name.split(/ [—:(]|:/)[0]}</span></Link>)}
               </p>
             )}
           </div>
         </div>
         {showPlaceActions && (
           <div className="mt-2.5 flex flex-wrap items-center gap-1">
-            <Link to={`/place/${p.id}`} className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Карточка места" title="Карточка"><Info size={19} /></Link>
-            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Маршрут в Google Maps" title="Маршрут"><Navigation size={19} /></a>
+            <a href={gmapsLink(p)} target="_blank" rel="noreferrer" className="btn gap-1 px-2.5 text-sm" aria-label="Маршрут в Google Maps"><Navigation size={16} /> Маршрут</a>
             {tpl && (
-              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn min-h-11 w-10 shrink-0 p-0" aria-label="Написать в WhatsApp" title="Написать">
-                <MessageCircle size={19} />
+              <a href={wa ? waLink(wa.value, tpl.text) : `https://wa.me/?text=${encodeURIComponent(tpl.text)}`} target="_blank" rel="noreferrer" className="btn gap-1 px-2.5 text-sm" aria-label="Написать в WhatsApp">
+                <MessageCircle size={16} /> Написать
               </a>
             )}
             {p.category !== 'airport' && <span className="ml-auto"><VisitToggle placeId={p.id} compact /></span>}
@@ -83,7 +84,8 @@ function StepCard({ day, i, n, id }: { day: DayPlan; i: number; n?: number; id: 
   );
 }
 
-export function DayView({ day: base, back = true }: { day: DayPlan; back?: boolean }) {
+/** back=false — экран «Сегодня»: карта свёрнута, текущий шаг выделен и виден сразу. */
+export function DayView({ day: base, back = true, time }: { day: DayPlan; back?: boolean; time?: string }) {
   const [note, setNote] = useValue<string>(K.dayNote(base.date));
   const day = withExtras(base);
   const idx = days.findIndex((d) => d.date === day.date);
@@ -96,6 +98,15 @@ export function DayView({ day: base, back = true }: { day: DayPlan; back?: boole
   const prog = dayProgress(day);
   const hasBeach = day.steps.some((s) => s.placeId && ['beach'].includes(placeById.get(s.placeId)?.category ?? '') || ['turtle-beach', 'thalaramba', 'polhena'].includes(s.placeId ?? ''));
   const mood = moodMeta[day.mood];
+  const current = time ? day.steps.reduce((r, s, i) => (s.time <= time ? i : r), -1) : -1;
+  useEffect(() => {
+    if (current <= 0) return;
+    // Чуть позже общей прокрутки страницы к началу при смене экрана.
+    const id = setTimeout(() => document.getElementById(`step-${current}`)?.scrollIntoView({ block: 'center' }), 60);
+    return () => clearTimeout(id);
+    // Только при открытии экрана, чтобы не дёргать страницу во время чтения.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base.date]);
 
   return (
     <div className="pb-6">
@@ -119,7 +130,7 @@ export function DayView({ day: base, back = true }: { day: DayPlan; back?: boole
         </div>
       </header>
 
-      <DayMapSlot day={day} />
+      <DayMapSlot day={day} folded={!back} />
 
       <div className="space-y-2 px-4 pt-6">
         <p className="flex gap-2 text-sm text-soft"><CloudSun size={18} className="shrink-0" /> {day.weather ?? DEFAULT_WEATHER}</p>
@@ -141,7 +152,7 @@ export function DayView({ day: base, back = true }: { day: DayPlan; back?: boole
           return (
             <div key={i}>
               {leg ? <LegRow leg={leg} /> : i > 0 && <div className="ml-[3.1rem] h-2.5 border-l-2 border-dashed border-[var(--line)]" />}
-              <StepCard day={day} i={i} n={n} id={`step-${i}`} />
+              <StepCard day={day} i={i} n={n} id={`step-${i}`} now={i === current} />
             </div>
           );
         })}

@@ -19,9 +19,15 @@
   },
   {
     "id": "udawalawe-car",
-    "to": "Ресепшн / t.me/Shri_Lanka_Tranfer",
+    "to": "Ресепшн",
+    "lang": "en",
+    "text": "Hello! We need a car with a driver for the whole day on Thursday, 18 March: Mirissa (Aura by Epic Collection) → Udawalawe National Park → Elephant Transit Home → Mirissa. 2 adults, departure at 5:00. The driver waits during the morning safari, we leave Udawalawe between 13:30 and 15:30 and return before dark. What is the total price? We pay cash at the end. Thank you!"
+  },
+  {
+    "id": "udawalawe-car-car",
+    "to": "Чат водителей t.me/Shri_Lanka_Tranfer",
     "lang": "ru",
-    "text": "Нужна машина с водителем на весь день: Мирисса (Aura by Epic Collection) → Удавалаве → Мирисса, Чт 18 марта, 2 взрослых, выезд 5:00, ожидание до 14:00–15:30 (утреннее сафари + Elephant Transit Home), обратно засветло. Предложите цену. Оплата наличными по факту."
+    "text": "Нужна машина с водителем на весь день: Мирисса (Aura by Epic Collection) → Удавалаве → Мирисса, Чт 18 марта, 2 взрослых, выезд 5:00, ожидание до 13:30–15:30 (утреннее сафари + Elephant Transit Home), обратно засветло. Предложите цену. Оплата наличными по факту."
   },
   {
     "id": "massage",
@@ -33,7 +39,7 @@
     "id": "snakes",
     "to": "Snake Farm Weligama",
     "lang": "en",
-    "text": "Hello! We are 2 adults from Mirissa. We would like to visit Snake Farm Weligama (Traditional Farm) on 22 March 2027, in the morning. Is it open then? What is the price per person and how long is the visit? We would like to hold non-venomous snakes only. Thank you!"
+    "text": "Hello! We are 2 adults from Mirissa. We would like to visit Snake Farm Weligama (Traditional Farm) on 22 March 2027, in the morning. Is it open then? What is the price per person and how long is the visit? We would like to watch and learn, without handling or cobra shows. Are your snakes rescued? Thank you!"
   },
   {
     "id": "south-car",
@@ -51,12 +57,18 @@
     "id": "crocs-car",
     "to": "Ресепшн",
     "lang": "en",
-    "text": "Hello! We need a car with a driver on Sunday, 21 March, departure around 5:45: hotel → Matara (Nilwala crocodile safari), 2–3 hours of waiting, a breakfast stop on the way back, then the hotel. 2 adults. What is the price? We pay cash afterwards. Thank you!"
+    "text": "Hello! We need a car with a driver on Sunday, 21 March, departure around 5:45: hotel → Matara (Nilwala crocodile safari, 2–3 hours of waiting) → Dondra lighthouse (short stop) → breakfast at The Doctor's House, Madiha → hotel, back around 11:45. 2 adults. What is the total price? We pay cash afterwards. Thank you!"
   },
   {
     "id": "yoga-rukshan",
     "to": "Chanaka Rukshan",
     "lang": "en",
     "text": "Hello! We are 2 people staying in Mirissa 13–24 March 2027. My girlfriend would like to join your morning yoga and meditation class (beginner level). What days and times do you have classes in March, and what is the price? Is a mat provided? Thank you!"
+  },
+  {
+    "id": "bats",
+    "to": "Ресепшн",
+    "lang": "en",
+    "text": "Hello! We need a car with a driver on Monday, 22 March (Poya day), departure at 14:00: Mirissa (Aura by Epic Collection) → Mulkirigala Rock Temple → Bat Sanctuary, Chamal Rajapaksha Mawatha (sunset, until about 18:45) → Mirissa. 2 adults. The driver waits at each stop. What is the total price? We pay cash at the end. Thank you!"
   }
 ]

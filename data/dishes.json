@@ -77,19 +77,19 @@
     "tip": "Сами по себе пресные: едят с далом и кокосовой подливкой кири ходи",
     "photos": [
       {
-        "src": "photos/dishes/string-hoppers/1.webp",
-        "thumb": "photos/dishes/string-hoppers/1-thumb.webp",
-        "author": "r-z",
-        "license": "CC BY 2.0",
-        "sourceUrl": "https://www.flickr.com/photos/66795748@N00/2252037176",
-        "provider": "openverse"
-      },
-      {
         "src": "photos/dishes/string-hoppers/2.webp",
         "thumb": "photos/dishes/string-hoppers/2-thumb.webp",
         "author": "Rameshng",
         "license": "CC BY-SA 2.0",
         "sourceUrl": "https://www.flickr.com/photos/39107352@N08/5930501145",
+        "provider": "openverse"
+      },
+      {
+        "src": "photos/dishes/string-hoppers/1.webp",
+        "thumb": "photos/dishes/string-hoppers/1-thumb.webp",
+        "author": "r-z",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://www.flickr.com/photos/66795748@N00/2252037176",
         "provider": "openverse"
       }
     ]
@@ -310,18 +310,11 @@
       "лук",
       "чеснок",
       "горчичное семя",
-      "листья карри"
+      "листья карри",
+      "иногда сушёная рыба"
     ],
     "tip": "Самое мягкое карри, с него и начинаем знакомство",
     "photos": [
-      {
-        "src": "photos/dishes/dhal/1.webp",
-        "thumb": "photos/dishes/dhal/1-thumb.webp",
-        "author": "Ji-Elle",
-        "license": "CC BY-SA 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhal-Sri_Lanka_(2).jpg",
-        "provider": "wikimedia"
-      },
       {
         "src": "photos/dishes/dhal/2.webp",
         "thumb": "photos/dishes/dhal/2-thumb.webp",
@@ -329,6 +322,14 @@
         "license": "CC BY 2.0",
         "sourceUrl": "https://www.flickr.com/photos/50902562@N00/5564065900",
         "provider": "openverse"
+      },
+      {
+        "src": "photos/dishes/dhal/1.webp",
+        "thumb": "photos/dishes/dhal/1-thumb.webp",
+        "author": "Ji-Elle",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhal-Sri_Lanka_(2).jpg",
+        "provider": "wikimedia"
       }
     ]
   },
@@ -451,14 +452,6 @@
         "author": "SwingingUvula",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punjabi-style_Jackfruit_curry.JPG",
-        "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/jackfruit-curry/2.webp",
-        "thumb": "photos/dishes/jackfruit-curry/2-thumb.webp",
-        "author": "Yakshitha",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raw_Jackfruit_Curry.jpg",
         "provider": "wikimedia"
       }
     ]
@@ -764,7 +757,8 @@
       "тёртый кокос",
       "лук",
       "лайм",
-      "соль"
+      "соль",
+      "часто сушёная рыба и зелёный чили"
     ],
     "tip": "Зелень сырая, берём только в проверенном месте",
     "photos": [
@@ -905,14 +899,6 @@
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti_kluai_khai_chiang_mai_04.jpg",
         "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/sweet-roti/2.webp",
-        "thumb": "photos/dishes/sweet-roti/2-thumb.webp",
-        "author": "Sumit Surai",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_Chocolate_Pancake.jpg",
-        "provider": "wikimedia"
       }
     ]
   },
@@ -1029,7 +1015,7 @@
       "блинчик",
       "панировка"
     ],
-    "tip": "Если их принесли тарелкой, платят только за съеденное",
+    "tip": "Если их принесли тарелкой, платят только за съеденное. На фото рядом лежат ещё и вадей",
     "photos": [
       {
         "src": "photos/dishes/rolls-cutlets/1.webp",
@@ -1065,7 +1051,7 @@
       "масло",
       "соль"
     ],
-    "tip": "Выбрать рыбу на прилавке, взвесить при вас и узнать цену до готовки. Просить без чили",
+    "tip": "Выбрать рыбу на прилавке, попросить взвесить при нас и узнать цену до готовки. Просить без чили",
     "photos": [
       {
         "src": "photos/dishes/grilled-fish/1.webp",
@@ -1138,7 +1124,7 @@
       "соус чили",
       "соевый соус"
     ],
-    "tip": "«Devilled» в меню всегда значит остро. Мягкая замена: garlic butter prawns",
+    "tip": "«Devilled» в меню всегда значит остро. Мягкая замена: garlic butter prawns. На фото креветки в кляре, нам подадут в соусе",
     "photos": [
       {
         "src": "photos/dishes/devilled-prawns/1.webp",
@@ -1283,14 +1269,6 @@
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fischplatte.JPG",
         "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/seafood-platter/2.webp",
-        "thumb": "photos/dishes/seafood-platter/2-thumb.webp",
-        "author": "Kgbo",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seafood_plater_at_Gold_Coast_Queensland,_Australia,_2019.jpg",
-        "provider": "wikimedia"
       }
     ]
   },
@@ -1375,7 +1353,8 @@
       "лемонграсс",
       "лайм",
       "галангал",
-      "чили"
+      "чили",
+      "рыбный соус"
     ],
     "tip": "Просить «no chili», остальной вкус останется",
     "photos": [
@@ -1568,7 +1547,7 @@
     "inside": [
       "кокосовая вода и ничего больше"
     ],
-    "tip": "Открывают при вас. Лучший напиток в жару. Просить свою трубочку",
+    "tip": "Открывают при нас. Лучший напиток в жару. Просить свою трубочку",
     "photos": [
       {
         "src": "photos/dishes/king-coconut/1.webp",
@@ -1576,14 +1555,6 @@
         "author": "Kalai",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_Coconut.jpg",
-        "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/king-coconut/2.webp",
-        "thumb": "photos/dishes/king-coconut/2-thumb.webp",
-        "author": "Sgroey",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meal_at_Matey_Hut,_Ella,_Sri_Lanka.jpg",
         "provider": "wikimedia"
       }
     ]
@@ -1724,14 +1695,6 @@
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korfiotisches_Ingwerbier_01.jpg",
         "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/ginger-beer/2.webp",
-        "thumb": "photos/dishes/ginger-beer/2-thumb.webp",
-        "author": "GINGEUR",
-        "license": "CC BY-SA 4.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GINGEUR_-_The_french_organic_ginger_beer.jpg",
-        "provider": "wikimedia"
       }
     ]
   },
@@ -1749,7 +1712,8 @@
       "манго, питахайя или асаи",
       "гранола",
       "кокос",
-      "семечки"
+      "семечки",
+      "иногда орехи"
     ],
     "tip": "В ответственный день лучше заменить на горячий завтрак",
     "photos": [
@@ -2005,7 +1969,7 @@
       "сыр",
       "курица или креветки по желанию"
     ],
-    "tip": "«Arrabbiata» — острый соус, остальные мягкие",
+    "tip": "«Arrabbiata» — острый соус, остальные мягкие. В песто обычно орехи: при аллергии спросить",
     "photos": [
       {
         "src": "photos/dishes/pasta/1.webp",
@@ -2077,7 +2041,7 @@
       "песто или ветчина",
       "руккола"
     ],
-    "tip": "Удобно взять с собой на пляж",
+    "tip": "Удобно взять с собой на пляж. В песто обычно орехи: при аллергии спросить",
     "photos": [
       {
         "src": "photos/dishes/focaccia/1.webp",
@@ -2151,19 +2115,19 @@
     "tip": "Самая домашняя еда на острове",
     "photos": [
       {
-        "src": "photos/dishes/schnitzel/1.webp",
-        "thumb": "photos/dishes/schnitzel/1-thumb.webp",
-        "author": "Anagoria",
-        "license": "CC BY 3.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-04-25_Parmesanschnitzel_mit_Kohlrabi_anagoria.JPG",
-        "provider": "wikimedia"
-      },
-      {
         "src": "photos/dishes/schnitzel/2.webp",
         "thumb": "photos/dishes/schnitzel/2-thumb.webp",
         "author": "Deodora333",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8_%D0%BF%D0%B8%D0%BB%D0%B5%D1%88%D0%BA%D0%B8_%D1%88%D0%BD%D0%B8%D1%86%D0%BB%D0%B8.jpg",
+        "provider": "wikimedia"
+      },
+      {
+        "src": "photos/dishes/schnitzel/1.webp",
+        "thumb": "photos/dishes/schnitzel/1-thumb.webp",
+        "author": "Anagoria",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015-04-25_Parmesanschnitzel_mit_Kohlrabi_anagoria.JPG",
         "provider": "wikimedia"
       }
     ]
@@ -2288,7 +2252,7 @@
       "листья салата",
       "пармезан",
       "сухарики",
-      "соус",
+      "соус с анчоусами и яйцом",
       "часто курица"
     ],
     "tip": "Свежая зелень, поэтому только в хорошем кафе",
@@ -2396,7 +2360,8 @@
       "масло",
       "яйцо",
       "сахар",
-      "мука"
+      "мука",
+      "часто орехи"
     ],
     "tip": "Вкуснее с шариком мороженого",
     "photos": [
@@ -3047,14 +3012,6 @@
         "author": "Ravirajdayal",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_Curry.JPG",
-        "provider": "wikimedia"
-      },
-      {
-        "src": "photos/dishes/prawn-curry/2.webp",
-        "thumb": "photos/dishes/prawn-curry/2-thumb.webp",
-        "author": "Joegoaukfishcurry2",
-        "license": "CC BY-SA 2.0",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawns_Curry_from_Goa.jpg",
         "provider": "wikimedia"
       }
     ]

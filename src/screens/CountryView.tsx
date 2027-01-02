@@ -7,7 +7,8 @@ import { formatDuration } from '../lib/time';
 import { photoUrl } from '../components/PlaceVisual';
 import { regionColor, tripTypeMeta } from '../lib/meta';
 import { get, K, useStoreVersion } from '../lib/store';
-import { PlaceRow, distanceFromHotel } from './Places';
+import { PlaceRow, byDistance } from './Places';
+import { NothingFound } from '../components/ui';
 import { PlanButtons } from '../components/PlanButtons';
 
 /** Обложка мини-маршрута — первое фото среди его мест. */
@@ -20,13 +21,15 @@ const itCover = (it: (typeof itineraries)[number]) => {
 };
 
 const CountryMap = lazy(() => import('../components/map/CountryMap'));
+/** Места из списка «Куда не едем»: в план не предлагаем. */
+const NO_PLAN = new Set(['yala']);
 type TT = keyof typeof tripTypeMeta;
 
-export default function CountryView({ q }: { q: string }) {
+export default function CountryView({ q, clearQ }: { q: string; clearQ: () => void }) {
   useStoreVersion();
   const [tt, setTt] = useState<TT | null>(null);
   const [wishOnly, setWishOnly] = useState(false);
-  const country = useMemo(() => places.filter((p) => p.region !== 'Мирисса' && p.category !== 'food'), []);
+  const country = useMemo(() => places.filter((p) => p.region !== 'Мирисса' && p.category !== 'food' && p.category !== 'medical'), []);
   const ql = q.trim().toLowerCase();
   const list = country.filter((p) =>
     (!tt || p.tripType === tt) && (!wishOnly || get(K.wish(p.id))) &&
@@ -43,7 +46,7 @@ export default function CountryView({ q }: { q: string }) {
               {tripTypeMeta[t].emoji} {tripTypeMeta[t].label}
             </button>
           ))}
-          <button onClick={() => setWishOnly(!wishOnly)} aria-pressed={wishOnly} className={`chip min-h-11 ${wishOnly ? 'bg-[var(--color-coral)] text-white' : ''}`}><Heart size={14} /> Вишлист</button>
+          <button onClick={() => setWishOnly(!wishOnly)} aria-pressed={wishOnly} className={`chip min-h-11 ${wishOnly ? 'bg-[var(--color-coral)] text-white' : ''}`}><Heart size={14} /> На потом</button>
         </div>
       </div>
 
@@ -71,19 +74,19 @@ export default function CountryView({ q }: { q: string }) {
         <section key={r} className="px-4 pt-5">
           <h2 className="mb-2 flex items-center gap-2 text-xl"><span className="h-3.5 w-3.5 rounded-full" style={{ background: regionColor(r, info.regions) }} />{r}</h2>
           <ul className="space-y-2.5">
-            {list.filter((p) => p.region === r).sort((a, b) => distanceFromHotel(a) - distanceFromHotel(b)).map((p) => (
+            {list.filter((p) => p.region === r).sort(byDistance).map((p) => (
               <li key={p.id} className="space-y-1.5">
                 <PlaceRow p={p} right={p.tripType ? <span className="shrink-0 text-sm" title={tripTypeMeta[p.tripType].label}>{tripTypeMeta[p.tripType].emoji}</span> : undefined} />
                 <div className="flex items-center gap-2 pl-1">
                   {p.driveHours ? <span className="whitespace-nowrap text-sm text-soft">🚗 ~{formatDuration(Math.round(p.driveHours * 60))}</span> : null}
-                  <div className="ml-auto"><PlanButtons place={p} compact /></div>
+                  {!NO_PLAN.has(p.id) && <div className="ml-auto"><PlanButtons place={p} compact /></div>}
                 </div>
               </li>
             ))}
           </ul>
         </section>
       ))}
-      {list.length === 0 && <p className="p-8 text-center text-soft">Ничего не нашлось</p>}
+      {list.length === 0 && <NothingFound onReset={() => { clearQ(); setTt(null); setWishOnly(false); }} />}
     </div>
   );
 }

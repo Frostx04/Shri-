@@ -14,7 +14,7 @@ export function Gallery({ place, extra = [] }: { place: Place; extra?: Photo[] }
   return (
     <div className="relative">
       <div
-        className="flex aspect-[16/10] w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
+        className="flex aspect-[16/10] max-h-[50dvh] w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
         onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
       >
         {photos.map((ph, k) => (

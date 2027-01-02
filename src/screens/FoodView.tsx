@@ -9,27 +9,28 @@ import { DishesView } from '../components/Dishes';
 import { openNow } from '../lib/hours';
 import { useSession } from '../lib/session';
 import { useToday } from '../lib/settings';
+import { NothingFound } from '../components/ui';
 import { PlaceRow, byDistance } from './Places';
 import { tierMeta } from '../lib/meta';
 import { StomachBadge } from '../components/Badges';
 
 /** Раздел «Еда»: кафе и каталог блюд. */
-export default function FoodView({ q }: { q: string }) {
+export default function FoodView({ q, clearQ }: { q: string; clearQ: () => void }) {
   const [tab, setTab] = useState<'cafes' | 'dishes'>(() => { try { return (localStorage.getItem('sl-foodtab') as 'cafes' | 'dishes') || 'cafes'; } catch { return 'cafes'; } });
   const pick = (t: 'cafes' | 'dishes') => { setTab(t); try { localStorage.setItem('sl-foodtab', t); } catch { /* */ } };
   return (
     <>
       <div className="mx-4 mb-2 mt-1 grid grid-cols-2 gap-1 rounded-2xl bg-surface-2 p-1 font-bold" role="tablist" aria-label="Кафе или блюда">
         {([['cafes', '☕ Кафе'], ['dishes', '🍛 Блюда']] as const).map(([t, l]) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => pick(t)} className={`min-h-11 rounded-xl ${tab === t ? 'bg-surface shadow-sm' : 'text-soft'}`}>{l}</button>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => pick(t)} className={`min-h-11 rounded-xl ${tab === t ? 'bg-accent text-[var(--on-accent)]' : 'text-soft'}`}>{l}</button>
         ))}
       </div>
-      {tab === 'cafes' ? <CafesView q={q} /> : <DishesView q={q} />}
+      {tab === 'cafes' ? <CafesView q={q} clearQ={clearQ} /> : <DishesView q={q} clearQ={clearQ} />}
     </>
   );
 }
 
-function CafesView({ q }: { q: string }) {
+function CafesView({ q, clearQ }: { q: string; clearQ: () => void }) {
   const food = places.filter((p) => p.category === 'food');
   const areas = [...new Set(food.map((p) => p.area ?? p.region))];
   const cuisines = [...new Set(food.flatMap((p) => (p.cuisine ?? '').split(',').map((c) => c.trim())).filter((c) => c && c !== '—'))].sort();
@@ -77,8 +78,8 @@ function CafesView({ q }: { q: string }) {
             {cuisines.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
           <div className="grid shrink-0 grid-cols-2 rounded-xl bg-surface-2 p-0.5" role="tablist" aria-label="Вид">
-            <button role="tab" aria-label="Список" aria-selected={mode === 'list'} onClick={() => setModeSaved('list')} className={`grid min-h-10 w-11 place-items-center rounded-lg ${mode === 'list' ? 'bg-surface shadow-sm' : 'text-soft'}`}><List size={19} /></button>
-            <button role="tab" aria-label="Карта" aria-selected={mode === 'map'} onClick={() => setModeSaved('map')} className={`grid min-h-10 w-11 place-items-center rounded-lg ${mode === 'map' ? 'bg-surface shadow-sm' : 'text-soft'}`}><MapIcon size={19} /></button>
+            <button role="tab" aria-label="Список" aria-selected={mode === 'list'} onClick={() => setModeSaved('list')} className={`grid min-h-10 w-11 place-items-center rounded-lg ${mode === 'list' ? 'bg-accent text-[var(--on-accent)]' : 'text-soft'}`}><List size={19} /></button>
+            <button role="tab" aria-label="Карта" aria-selected={mode === 'map'} onClick={() => setModeSaved('map')} className={`grid min-h-10 w-11 place-items-center rounded-lg ${mode === 'map' ? 'bg-accent text-[var(--on-accent)]' : 'text-soft'}`}><MapIcon size={19} /></button>
           </div>
         </div>
         {open && <p className="text-xs text-soft">Показаны только кафе с известными часами работы — у многих часы ещё не заполнены.</p>}
@@ -106,7 +107,7 @@ function CafesView({ q }: { q: string }) {
           </li>
         ))}
       </ul>
-      {good.length === 0 && <p className="p-8 text-center text-soft">Под фильтры ничего не подошло</p>}
+      {good.length === 0 && <NothingFound onReset={() => { clearQ(); setArea(''); setCuisine(''); setSoft(false); setOpen(false); setEuro(false); setWithMenu(false); }} />}
       {bad.length > 0 && (
         <section className="mx-4 mt-6 rounded-[18px] border-2 border-[#e05a5a] bg-[#e05a5a]/8 p-3">
           <h2 className="text-lg text-[#c23a3a] dark:text-[#ff9a9a]">⛔ Не идём</h2>

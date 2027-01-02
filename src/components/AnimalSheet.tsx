@@ -40,7 +40,7 @@ function AnimalDetails({ a, placeHint }: { a: Animal; placeHint?: string }) {
   const ph = a.photos[0];
   return (
     <div className="space-y-3">
-      <div className="-mx-4 -mt-2 aspect-[4/3] overflow-hidden">
+      <div className="-mx-4 -mt-2 aspect-[4/3] max-h-[50dvh] w-[calc(100%+2rem)] overflow-hidden">
         {ph ? <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(ph.src)} alt={a.name} className="h-full w-full object-cover" /> : <AnimalPhoto a={a} className="h-full w-full" />}
       </div>
       {ph && <p className="-mt-2 truncate text-[0.7rem] text-soft">© {ph.author} · {ph.license} · {PROVIDER[ph.provider ?? 'wikimedia'] ?? ''}</p>}
@@ -53,23 +53,23 @@ function AnimalDetails({ a, placeHint }: { a: Animal; placeHint?: string }) {
       <div>
         <p className="mb-1.5 text-sm font-semibold text-soft">Где можно встретить</p>
         <div className="flex flex-wrap gap-1.5">
-          {a.where.map((w) => { const p = getPlace(w); return p ? <Link key={w} to={`/place/${w}`} className="chip"><MapPin size={14} /> {p.name}</Link> : null; })}
+          {a.where.map((w) => { const p = getPlace(w); return p ? <Link key={w} to={`/place/${w}`} className="chip min-h-11"><MapPin size={14} /> {p.name}</Link> : null; })}
         </div>
       </div>
       <button onClick={() => toggle(placeHint)} aria-pressed={!!seen}
         className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-lg font-bold ${seen ? 'bg-[var(--color-jungle)] text-white' : 'bg-surface-2'}`}>
         <span className={`grid h-8 w-8 place-items-center rounded-lg border-2 ${seen ? 'pop border-white' : 'border-current opacity-60'}`}>{seen && <Check size={20} strokeWidth={3.5} />}</span>
-        {seen ? 'Увидели!' : 'Мы видели!'}
+        {seen ? 'Увидели!' : 'Мы видели?'}
       </button>
       {seen && (
         <div className="space-y-2">
           <label className="flex items-center gap-2 text-sm text-soft">Когда:
             <input type="date" value={seen.at} onChange={(e) => e.target.value && setSeen({ ...seen, at: e.target.value })}
-              className="rounded-lg border border-line bg-surface-2 px-2 py-1 font-semibold text-[var(--fg)]" aria-label="Дата встречи" />
+              className="min-h-11 rounded-lg border border-line bg-surface-2 px-2 font-semibold text-[var(--fg)]" aria-label="Дата встречи" />
           </label>
           <label className="flex items-center gap-2 text-sm text-soft">Где:
             <select value={seen.placeId ?? ''} onChange={(e) => setSeen({ ...seen, placeId: e.target.value || undefined })}
-              className="min-w-0 flex-1 rounded-lg border border-line bg-surface-2 px-2 py-1 font-semibold text-[var(--fg)]" aria-label="Место встречи">
+              className="min-w-0 flex-1 min-h-11 rounded-lg border border-line bg-surface-2 px-2 font-semibold text-[var(--fg)]" aria-label="Место встречи">
               <option value="">— не важно —</option>
               {a.where.map((w) => <option key={w} value={w}>{getPlace(w)?.name ?? w}</option>)}
             </select>

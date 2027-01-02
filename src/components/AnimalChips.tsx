@@ -18,7 +18,7 @@ export function AnimalChips({ placeIds, title = 'Кого можно встре�
     <section className="px-4 py-3">
       <div className="mb-2 flex items-baseline justify-between gap-2">
         <h2 className="text-[1.15rem]">🐾 {title}</h2>
-        <Link to="/animals" className="shrink-0 whitespace-nowrap text-sm font-bold text-accent">{seen}/{list.length} →</Link>
+        <Link to="/animals" className="-my-2 flex min-h-11 shrink-0 items-center whitespace-nowrap pl-3 text-sm font-bold text-accent">{seen}/{list.length} →</Link>
       </div>
       <div className="-mx-4 flex items-start gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {list.map((a) => {

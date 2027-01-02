@@ -31,6 +31,7 @@ export const MenuItem = z.object({
   note: z.string().optional(),
   stomach: z.enum(['ok', 'spicy']).optional(),
   photo: Photo.optional(),
+  noPhoto: z.boolean().optional(),        // фото блюда показало бы не то, что подают
   checkedAt: z.string().optional(),
   dish: z.string().optional(),            // id из dishes.json — картинка и описание
 });

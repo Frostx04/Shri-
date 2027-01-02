@@ -12,6 +12,7 @@ import { useValue, useStoreVersion, K, get, type DishTried } from '../lib/store'
 import { photoUrl } from './PlaceVisual';
 import { Sheet } from './Sheet';
 import { StomachBadge } from './Badges';
+import { NothingFound } from './ui';
 
 const GROUPS: [Dish['group'], string][] = [
   ['cafe', '🍝 Европейское'], ['breakfast', '🍳 Ланкийский завтрак'], ['rice', '🍛 Рис и карри'], ['street', '🫓 Роти и улица'], ['sea', '🦐 Море'],
@@ -56,7 +57,7 @@ function DishDetails({ d }: { d: Dish }) {
     <div className="space-y-3">
       <div className="-mx-4 -mt-2 flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
         {d.photos.map((ph, i) => (
-          <figure key={i} className="relative aspect-[4/3] w-full shrink-0 snap-center">
+          <figure key={i} className="relative aspect-[4/3] max-h-[50dvh] w-full shrink-0 snap-center">
             <img data-thumb={ph.thumb && photoUrl(ph.thumb)} src={photoUrl(ph.src)} alt={d.name} className="h-full w-full object-cover" />
             <figcaption className="absolute bottom-0 right-0 max-w-[85%] truncate rounded-tl-lg bg-black/45 px-2 py-0.5 text-[0.65rem] text-white">{d.photos.length > 1 ? `${i + 1}/${d.photos.length} · ` : ''}© {ph.author} · {ph.license}</figcaption>
           </figure>
@@ -85,14 +86,14 @@ function DishDetails({ d }: { d: Dish }) {
       <button onClick={() => setTried(tried ? null : { at: date })} aria-pressed={!!tried}
         className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-lg font-bold ${tried ? 'bg-[var(--color-jungle)] text-white' : 'bg-surface-2'}`}>
         <span className={`grid h-8 w-8 place-items-center rounded-lg border-2 ${tried ? 'pop border-white' : 'border-current opacity-60'}`}>{tried && <Check size={20} strokeWidth={3.5} />}</span>
-        {tried ? 'Попробовали!' : 'Мы это пробовали'}
+        {tried ? 'Попробовали!' : 'Мы пробовали?'}
       </button>
     </div>
   );
 }
 
 /** Каталог блюд: фото, состав, острота, где попробовать. */
-export function DishesView({ q }: { q: string }) {
+export function DishesView({ q, clearQ }: { q: string; clearQ: () => void }) {
   useStoreVersion();
   const [group, setGroup] = useSession<Dish['group'] | null>('dishgroup', null);
   const [mild, setMild] = useSession('mild', false);
@@ -111,7 +112,7 @@ export function DishesView({ q }: { q: string }) {
           <button key={g} onClick={() => setGroup(group === g ? null : g)} aria-pressed={group === g} className={`chip min-h-11 ${group === g ? 'bg-[var(--color-coral)] text-white' : ''}`}>{l}</button>
         ))}
       </div>
-      <p className="py-2 text-sm text-soft">Пробовали {tried} из {dishes.length}. Фраза для официанта: <b>“Not spicy, no chili, please”</b></p>
+      <p className="py-2 text-sm text-soft">Пробовали {tried} из {dishes.length}. Фраза для официанта: <b>«Not spicy, no chili, please»</b></p>
       {GROUPS.map(([g, l]) => {
         const ds = list.filter((d) => d.group === g);
         return ds.length > 0 && (
@@ -121,7 +122,7 @@ export function DishesView({ q }: { q: string }) {
           </section>
         );
       })}
-      {list.length === 0 && <p className="p-8 text-center text-soft">Такого блюда не нашли</p>}
+      {list.length === 0 && <NothingFound onReset={() => { clearQ(); setGroup(null); setMild(false); }} />}
       <DishSheet d={open} onClose={() => setOpen(null)} />
     </div>
   );
@@ -131,13 +132,14 @@ function MenuRow({ m, n, onOpen }: { m: MenuItem; n: number; onOpen: (d: Dish) =
   const d = m.dish ? dishById.get(m.dish) : undefined;
   const body = (
     <>
-      {d?.photos[0]
+      {m.photo ? <img src={photoUrl(m.photo.thumb ?? m.photo.src)} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+        : d?.photos[0] && !m.noPhoto
         ? <DishPhoto d={d} n={n} className="h-14 w-14 shrink-0 rounded-xl" />
         : <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-surface-2 text-2xl" aria-hidden>🍽️</span>}
       <span className="min-w-0 flex-1">
-        <span className="flex items-baseline justify-between gap-2">
-          <b className="min-w-0 leading-tight">{m.nameRu ?? m.name}{m.stomach === 'spicy' && ' 🌶️'}</b>
-          {m.priceLkr > 0 && <b className="shrink-0 whitespace-nowrap">{formatSum(lkrToUzs(m.priceLkr, info.trip.uzsPerLkr))}</b>}
+        <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <b className="min-w-0 leading-tight [overflow-wrap:anywhere]">{m.nameRu ?? m.name}{m.stomach === 'spicy' && ' 🌶️'}</b>
+          {m.priceLkr > 0 && <b className="ml-auto shrink-0 whitespace-nowrap">{formatSum(lkrToUzs(m.priceLkr, info.trip.uzsPerLkr))}</b>}
         </span>
         <span className="flex items-baseline justify-between gap-2 text-sm text-soft">
           <span className="min-w-0">{m.nameRu && m.name}</span>
@@ -148,7 +150,7 @@ function MenuRow({ m, n, onOpen }: { m: MenuItem; n: number; onOpen: (d: Dish) =
     </>
   );
   return d
-    ? <button onClick={() => onOpen(d)} className="flex w-full items-start gap-3 p-2.5 text-left active:bg-surface-2">{body}</button>
+    ? <button onClick={() => onOpen({ ...d, photos: m.photo ? [m.photo] : m.noPhoto ? [] : d.photos })} className="flex w-full items-start gap-3 p-2.5 text-left active:bg-surface-2">{body}</button>
     : <div className="flex items-start gap-3 p-2.5">{body}</div>;
 }
 

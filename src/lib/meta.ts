@@ -1,14 +1,14 @@
 import type { Category, Tier, Transport, DayPlan } from '../data/schema';
 
 export const categoryMeta: Record<Category, { label: string; color: string; emoji: string }> = {
-  beach: { label: 'Пляжи', color: '#0f8b8d', emoji: '🏖️' },
-  animals: { label: 'Животные', color: '#c9792b', emoji: '🐾' },
+  beach: { label: 'Пляжи', color: '#0c7a7c', emoji: '🏖️' },
+  animals: { label: 'Животные', color: '#a65e17', emoji: '🐾' },
   nature: { label: 'Природа', color: '#2f7d4a', emoji: '🌿' },
   culture: { label: 'Культура', color: '#8a5cb8', emoji: '🛕' },
-  food: { label: 'Еда', color: '#e8684a', emoji: '🍽️' },
-  spa: { label: 'СПА', color: '#c25b8f', emoji: '💆' },
-  yoga: { label: 'Йога', color: '#7a6cc4', emoji: '🧘' },
-  shop: { label: 'Покупки', color: '#b08a2e', emoji: '🛍️' },
+  food: { label: 'Еда', color: '#c94a2c', emoji: '🍽️' },
+  spa: { label: 'СПА', color: '#a94578', emoji: '💆' },
+  yoga: { label: 'Йога', color: '#6c5db8', emoji: '🧘' },
+  shop: { label: 'Покупки', color: '#8a6a1c', emoji: '🛍️' },
   hotel: { label: 'Отель', color: '#1d5f8a', emoji: '🏨' },
   airport: { label: 'Аэропорт', color: '#5b6b78', emoji: '✈️' },
   medical: { label: 'Медицина', color: '#d23b3b', emoji: '🏥' },

@@ -41,3 +41,13 @@ export function Section({ title, icon, children, className = '' }: { title?: Rea
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="card m-4 p-6 text-center text-soft">{children}</div>;
 }
+
+/** Поиск или фильтры ничего не дали — даём выход одной кнопкой. */
+export function NothingFound({ onReset }: { onReset: () => void }) {
+  return (
+    <div className="p-8 text-center">
+      <p className="mb-3 text-soft">Ничего не нашлось</p>
+      <button className="btn" onClick={onReset}>Сбросить поиск и фильтры</button>
+    </div>
+  );
+}

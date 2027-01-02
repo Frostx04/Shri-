@@ -11,6 +11,7 @@ function Bar({ p }: { p: Progress }) {
         <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${(p.done / Math.max(1, p.total)) * 100}%` }} />
       </div>
       <p className="mt-1 text-sm text-soft">{p.done} из {p.total} · {fmtMb(p.bytes)}{p.failed ? ` · не скачалось: ${p.failed}` : ''}</p>
+      {p.full && <p className="mt-1 text-sm font-bold text-[#c23a3a] dark:text-[#ff9a9a]">В телефоне кончилось место. Освободите немного и нажмите «Докачать».</p>}
     </div>
   );
 }
@@ -74,7 +75,7 @@ export function OfflineSection() {
         </div>
         <p className="flex items-start gap-2 text-sm text-soft">
           <HardDrive size={16} className="mt-0.5 shrink-0" />
-          Занято: {fmtMb(info.usage)}{info.quota ? ` из ${fmtMb(info.quota)}` : ''}. Свои фото: {own.count} ({fmtMb(own.bytes)}). {info.persisted ? 'Хранилище защищено от очистки.' : 'Браузер может очистить кеш при нехватке места.'}
+          Занято {fmtMb(info.usage)}. Свои фото: {own.count} ({fmtMb(own.bytes)}). {info.persisted ? 'Хранилище защищено от очистки.' : 'Браузер может очистить кеш при нехватке места.'}
         </p>
       </div>
     </Section>

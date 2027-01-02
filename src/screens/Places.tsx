@@ -8,7 +8,7 @@ import { useSession } from '../lib/session';
 import { haversineKm } from '../lib/geo';
 import { formatShort } from '../lib/time';
 import { formatSum, lkrToUzs, medianLkr } from '../lib/money';
-import { PageHeader } from '../components/ui';
+import { PageHeader, NothingFound } from '../components/ui';
 import { PlaceThumb } from '../components/PlaceVisual';
 import { TierBadge, StomachBadge } from '../components/Badges';
 import FoodView from './FoodView';
@@ -32,6 +32,9 @@ function firstDay(p: Place) {
   return daysForPlace.get(p.id)?.[0] ?? '9999';
 }
 
+/** Метка «топ / хорошо» — только для мест, которые выбирают: не для больниц, отеля и «не идём». */
+export const hasTier = (p: Place) => !p.avoid && !['medical', 'airport', 'hotel'].includes(p.category);
+
 export function PlaceRow({ p, right }: { p: Place; right?: React.ReactNode }) {
   const d = daysForPlace.get(p.id);
   const dist = distanceFromHotel(p);
@@ -46,14 +49,14 @@ export function PlaceRow({ p, right }: { p: Place; right?: React.ReactNode }) {
           {right}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[0.8rem]">
-          <TierBadge tier={p.tier} />
+          {hasTier(p) && <TierBadge tier={p.tier} />}
           {p.stomach && p.category === 'food' && <span title={stomachMeta[p.stomach].label}>{stomachMeta[p.stomach].emoji}</span>}
           {d && <span className="chip bg-[var(--accent)]/15 text-accent">📅 {d.map(formatShort).join(', ')}</span>}
         </div>
         <div className="mt-1 flex flex-wrap gap-x-3 text-[0.82rem] text-soft">
           {p.category === 'food' && !p.avoid && dishesOf(p).length > 0 && <span className="w-full truncate">{dishesOf(p).slice(0, 3).map((x) => x.name).join(' · ')}</span>}
           {dishSum && <span className="w-full font-semibold text-accent">📋 Блюдо в среднем {dishSum}</span>}
-          {isFinite(dist) && p.id !== 'hotel' && <span>{dist < 10 ? dist.toFixed(1) : Math.round(dist)} км</span>}
+          {isFinite(dist) && p.id !== 'hotel' && <span>{dist < 10 ? dist.toFixed(1).replace('.', ',') : Math.round(dist)} км</span>}
         </div>
       </div>
     </Link>
@@ -75,7 +78,7 @@ export default function Places() {
     let l = places.filter((p) => p.region === 'Мирисса' && p.category !== 'food' || p.inPlan || p.category === 'yoga');
     if (cat) l = l.filter((p) => p.category === cat);
     if (tier) l = l.filter((p) => p.tier === tier);
-    if (ql) l = l.filter((p) => [p.name, p.nameLocal, p.region, p.cuisine, ...p.why].join(' ').toLowerCase().includes(ql));
+    if (ql) l = l.filter((p) => [p.name, p.nameLocal, p.region, p.cuisine, categoryMeta[p.category].label, ...p.why].join(' ').toLowerCase().includes(ql));
     const cmp: Record<Sort, (a: Place, b: Place) => number> = {
       day: (a, b) => firstDay(a).localeCompare(firstDay(b)) || tierMeta[a.tier].order - tierMeta[b.tier].order,
       tier: (a, b) => tierMeta[a.tier].order - tierMeta[b.tier].order || byDistance(a, b),
@@ -94,20 +97,21 @@ export default function Places() {
         <div className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1 text-sm font-bold">
           {([['trip', '🌴 Поездка'], ['food', '🍽️ Еда'], ['country', '🇱🇰 Страна']] as const).map(([v, l]) => (
             <button key={v} onClick={() => setSp(v === 'trip' ? {} : { view: v }, { replace: true })}
-              className={`min-h-10 rounded-xl ${view === v ? 'bg-surface shadow-sm' : 'text-soft'}`}>{l}</button>
+              className={`min-h-11 rounded-xl ${view === v ? 'bg-accent text-[var(--on-accent)]' : 'text-soft'}`}>{l}</button>
           ))}
         </div>
         <label className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-3">
           <Search size={18} className="text-soft" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск: черепахи, кафе, Галле…"
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={{ trip: 'Черепахи, пляж, Галле…', food: 'Пицца, роти, Mila…', country: 'Сигирия, Элла, слоны…' }[view]}
             className="min-h-11 w-full bg-transparent outline-none" aria-label="Поиск мест" />
           {q && <button onClick={() => setQ('')} aria-label="Очистить" className="-mr-2 grid h-11 w-11 shrink-0 place-items-center"><X size={18} /></button>}
         </label>
-        {view === 'trip' && <>
+      </div>
+      {view === 'trip' && <div className="space-y-2 px-4 pt-1">
         <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none]">
           {cats.filter((c) => places.some((p) => p.category === c)).map((c) => (
             <button key={c} onClick={() => setCat(cat === c ? null : c)}
-              className="chip min-h-9" aria-pressed={cat === c}
+              className="chip min-h-11" aria-pressed={cat === c}
               style={cat === c ? { background: categoryMeta[c].color, color: '#fff' } : undefined}>
               {categoryMeta[c].emoji} {categoryMeta[c].label}
             </button>
@@ -117,20 +121,19 @@ export default function Places() {
           <div className="flex min-w-0 gap-1 overflow-x-auto [mask-image:linear-gradient(90deg,#000_85%,transparent)] pr-4 [scrollbar-width:none]">
             {(Object.keys(tierMeta) as Tier[]).map((t) => (
               <button key={t} onClick={() => setTier(tier === t ? null : t)} aria-pressed={tier === t}
-                className={`chip min-h-9 ${tier === t ? tierMeta[t].className + ' border-current' : ''}`}>{tierMeta[t].label}</button>
+                className={`chip min-h-11 ${tier === t ? tierMeta[t].className + ' border-current' : ''}`}>{tierMeta[t].label}</button>
             ))}
           </div>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Сортировка"
-            className="min-h-9 w-[7.2rem] shrink-0 rounded-xl border border-line bg-surface px-1.5 font-semibold">
+            className="min-h-11 w-[7.2rem] shrink-0 rounded-xl border border-line bg-surface px-1.5 font-semibold">
             <option value="day">По дням</option>
             <option value="tier">Топ сначала</option>
             <option value="distance">Ближе</option>
           </select>
         </div>
-        </>}
-      </div>
-      {view === 'food' && <FoodView q={q} />}
-      {view === 'country' && <CountryView q={q} />}
+      </div>}
+      {view === 'food' && <FoodView q={q} clearQ={() => setQ('')} />}
+      {view === 'country' && <CountryView q={q} clearQ={() => setQ('')} />}
       {view === 'trip' && <>
       {cat === 'yoga' && !!info.yogaTips?.length && (
         <section className="mx-4 mt-2 rounded-2xl border border-[#7a6cc4]/40 bg-[#7a6cc4]/10 p-3 text-sm">
@@ -151,7 +154,7 @@ export default function Places() {
           </ul>
         </section>
       )}
-      {list.length === 0 && <p className="p-8 text-center text-soft">Ничего не нашлось</p>}
+      {list.length === 0 && <NothingFound onReset={() => { setQ(''); setCat(null); setTier(null); }} />}
       </>}
     </div>
   );

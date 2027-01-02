@@ -2,9 +2,11 @@ import { useRef, useState } from 'react';
 import { ImagePlus, Trash2, X } from 'lucide-react';
 import { addPhotos, deletePhoto, useOwnPhotos, type OwnPhoto } from '../lib/photos';
 import { createPortal } from 'react-dom';
+import { useBackClose } from './Sheet';
 
 export function PhotoGrid({ photos, onDelete }: { photos: OwnPhoto[]; onDelete?: (id: string) => void }) {
   const [open, setOpen] = useState<OwnPhoto | null>(null);
+  useBackClose(!!open, () => setOpen(null));
   return (
     <>
       <div className="grid grid-cols-3 gap-1.5">
@@ -34,7 +36,7 @@ export function OwnPhotos({ placeId }: { placeId: string }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(0);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" data-busy={busy || undefined}>
       {photos.length > 0 && <PhotoGrid photos={photos} onDelete={deletePhoto} />}
       <input ref={input} type="file" accept="image/*" multiple hidden
         onChange={async (e) => { if (e.target.files?.length) { setBusy(true); try { setFailed(await addPhotos(placeId, e.target.files)); } finally { setBusy(false); e.target.value = ''; } } }} />

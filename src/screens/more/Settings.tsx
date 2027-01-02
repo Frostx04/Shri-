@@ -20,7 +20,7 @@ export default function Settings() {
 
       <Section>
         <details className="card p-4">
-          <summary className="cursor-pointer font-bold">Посмотреть приложение «как будто сегодня»</summary>
+          <summary className="cursor-pointer font-bold">Посмотреть приложение другим днём</summary>
           <div className="mt-3">
           <select value={settings.devDate ?? ''} onChange={(e) => update({ devDate: e.target.value || null })}
             className="min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 font-semibold" aria-label="Подменить дату">

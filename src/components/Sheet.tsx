@@ -2,6 +2,23 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
+/** «Назад» закрывает шторку или просмотр фото, а не уводит с экрана. */
+export function useBackClose(open: boolean, onClose: () => void) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const id = Math.random().toString(36).slice(2);
+    history.pushState({ ...history.state, sheet: id }, '');
+    const pop = () => { if (history.state?.sheet !== id) closeRef.current(); };
+    addEventListener('popstate', pop);
+    return () => {
+      removeEventListener('popstate', pop);
+      if (history.state?.sheet === id) history.back(); // закрыли кнопкой — убираем свою запись из истории
+    };
+  }, [open]);
+}
+
 /**
  * Нижняя шторка. Закрывается: свайпом вниз (когда содержимое прокручено к началу),
  * кнопкой ✕, тапом по фону и клавишей Esc. Пока открыта — страница под ней не прокручивается.
@@ -20,18 +37,7 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
     return () => { removeEventListener('keydown', k); document.body.style.overflow = prevOverflow; };
   }, [open]);
 
-  // «Назад» закрывает шторку, а не уводит с экрана.
-  useEffect(() => {
-    if (!open) return;
-    const id = Math.random().toString(36).slice(2);
-    history.pushState({ ...history.state, sheet: id }, '');
-    const pop = () => { if (history.state?.sheet !== id) closeRef.current(); };
-    addEventListener('popstate', pop);
-    return () => {
-      removeEventListener('popstate', pop);
-      if (history.state?.sheet === id) history.back(); // закрыли кнопкой — убираем свою запись из истории
-    };
-  }, [open]);
+  useBackClose(open, onClose);
 
   // Фокус: внутрь при открытии, по кругу клавишей Tab, обратно при закрытии.
   useEffect(() => {
@@ -109,7 +115,7 @@ export function Sheet({ open, onClose, children, label }: { open: boolean; onClo
             <X size={24} />
           </button>
         </div>
-        {children}
+        <div onClick={(e) => { if ((e.target as Element).closest('a[href^="#/"]')) onClose(); }}>{children}</div>
       </div>
     </div>,
     document.body,
